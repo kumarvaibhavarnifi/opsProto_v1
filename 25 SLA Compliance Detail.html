@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SLA Compliance — Operations · Week 4 — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="leadership.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="25 SLA Compliance Detail">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">SLA Compliance — Operations Dept</div>
+          <div class="page-sub">Week 4, January 2026 (Jan 22 – Jan 28) · drilled in from heatmap</div>
+        </div>
+        <div class="page-actions">
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-7m0 0V0m0 7l-3-3m10 14H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2z"/></svg>
+            Dept: Operations
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Week 4 · Jan 22 – Jan 28
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TOP STATS                                     -->
+      <!-- ============================================ -->
+      <div class="dept-stats">
+        <div class="dept-stat">
+          <div class="l">Compliance</div>
+          <div class="v">79.0%</div>
+          <div class="ds" style="color:#991B1B;font-weight:600">Below 85% threshold</div>
+        </div>
+        <div class="dept-stat">
+          <div class="l">Orders Processed</div>
+          <div class="v">47</div>
+          <div class="ds">across 8 Ops execs</div>
+        </div>
+        <div class="dept-stat">
+          <div class="l">Breaches</div>
+          <div class="v" style="color:#991B1B">3</div>
+          <div class="ds">2 vendor-driven · 1 client-driven</div>
+        </div>
+        <div class="dept-stat">
+          <div class="l">At-Risk Stages</div>
+          <div class="v" style="color:#92400E">8</div>
+          <div class="ds">SLA elapses within 24h</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BAR CHART                                     -->
+      <!-- ============================================ -->
+      <div class="barchart">
+        <div class="barchart-head">
+          <div>
+            <div class="barchart-title">Daily Breaches — Week 4</div>
+            <div class="barchart-sub">SLA breaches recorded by day (count). Hover any bar for breakdown.</div>
+          </div>
+          <div class="chip-strip">
+            <span class="ch sel">Breaches</span>
+            <span class="ch">At-risk</span>
+            <span class="ch">Total</span>
+          </div>
+        </div>
+        <div class="barchart-body">
+          <div class="barchart-yaxis">
+            <div>4</div>
+            <div>3</div>
+            <div>2</div>
+            <div>1</div>
+            <div>0</div>
+          </div>
+          <div class="barchart-bars">
+            <div class="bc-bar">
+              <div class="b" style="height:25%"><span class="vb">1</span></div>
+              <div class="lbl">Mon<span class="ds">Jan 22</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b" style="height:0%"><span class="vb" style="top:-16px">0</span></div>
+              <div class="lbl">Tue<span class="ds">Jan 23</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b amber" style="height:50%"><span class="vb">2</span></div>
+              <div class="lbl">Wed<span class="ds">Jan 24</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b red" style="height:75%"><span class="vb">3</span></div>
+              <div class="lbl">Thu<span class="ds">Jan 25</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b amber" style="height:50%"><span class="vb">2</span></div>
+              <div class="lbl">Fri<span class="ds">Jan 26</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b" style="height:25%"><span class="vb">1</span></div>
+              <div class="lbl">Sat<span class="ds">Jan 27</span></div>
+            </div>
+            <div class="bc-bar">
+              <div class="b" style="height:25%"><span class="vb">1</span></div>
+              <div class="lbl">Sun<span class="ds">Jan 28</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BREACHED ORDERS DETAIL                        -->
+      <!-- ============================================ -->
+      <div class="lead-section-head">
+        <div class="lead-section-title">Breached Orders — Week 4</div>
+        <div class="lead-section-meta">3 breaches · 1 critical, 2 high</div>
+      </div>
+      <div class="breach-table-wrap">
+        <table class="breach-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Stage Breached</th>
+              <th>Assignee</th>
+              <th>Severity</th>
+              <th>Time Over</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr class="crit">
+              <td><span class="ord-id" style="color:#1E1B4B;font-weight:600">SO-00148</span></td>
+              <td>TechFlow LLC</td>
+              <td>IFZA Employment Visa Outside</td>
+              <td><strong>Stage 3 · Medical Test</strong> <span style="color:#6B7280;font-size:11px">(Bab Al Falah)</span></td>
+              <td><div class="who"><div class="av av-ri">RI</div>Ripon Islam</div></td>
+              <td><span class="sev-pill crit">Critical</span></td>
+              <td style="color:#991B1B;font-weight:600;font-feature-settings:'tnum'">2d 4h</td>
+              <td><span class="esc-stat act">Escalated</span></td>
+              <td><div class="esc-actions"><button class="miniact primary">Intervene</button><button class="miniact">View</button></div></td>
+            </tr>
+
+            <tr>
+              <td><span class="ord-id" style="color:#1E1B4B;font-weight:600">SO-00141</span></td>
+              <td>Mehta Holdings</td>
+              <td>Attestation India to UAE</td>
+              <td><strong>Stage 3 · MEA Attestation</strong> <span style="color:#6B7280;font-size:11px">(Top Mark Global)</span></td>
+              <td><div class="who"><div class="av av-ah">AH</div>Ahmed Hassan</div></td>
+              <td><span class="sev-pill high">High</span></td>
+              <td style="color:#991B1B;font-weight:600;font-feature-settings:'tnum'">1d 2h</td>
+              <td><span class="esc-stat aging">Aging</span></td>
+              <td><div class="esc-actions"><button class="miniact primary">Intervene</button><button class="miniact">View</button></div></td>
+            </tr>
+
+            <tr>
+              <td><span class="ord-id" style="color:#1E1B4B;font-weight:600">SO-00153</span></td>
+              <td>Al Maktoum Trading</td>
+              <td>MEYDAN FZ Business License</td>
+              <td><strong>Stage 5 · License Issuance</strong> <span style="color:#6B7280;font-size:11px">(Internal)</span></td>
+              <td><div class="who"><div class="av av-vj">VJ</div>Vikram Joshi</div></td>
+              <td><span class="sev-pill high">High</span></td>
+              <td style="color:#991B1B;font-weight:600;font-feature-settings:'tnum'">3d 0h</td>
+              <td><span class="esc-stat rev">In review</span></td>
+              <td><div class="esc-actions"><button class="miniact primary">Intervene</button><button class="miniact">View</button></div></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- PERFORMANCE BY OPS EXEC                       -->
+      <!-- ============================================ -->
+      <div class="lead-section-head" style="margin-top:24px">
+        <div class="lead-section-title">Performance by Ops Executive — Week 4</div>
+        <div class="lead-section-meta">Sortable · click any column header</div>
+      </div>
+      <div class="breach-table-wrap">
+        <table class="perf-table">
+          <thead>
+            <tr>
+              <th>Exec</th>
+              <th class="num">Stages handled</th>
+              <th class="num">Breaches</th>
+              <th class="num" style="text-align:right;width:160px">Compliance</th>
+              <th class="num">Avg processing</th>
+              <th class="num">At-risk now</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <td><div class="who"><div class="av av-ri" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#1E1B4B;margin-right:6px;vertical-align:middle">RI</div>Ripon Islam</div></td>
+              <td class="num">12</td>
+              <td class="num" style="color:#991B1B;font-weight:600">1</td>
+              <td class="num"><div class="compbar"><div class="bar"><i class="warn" style="width:91%"></i></div><span class="pct">91.6%</span></div></td>
+              <td class="num">2.3d</td>
+              <td class="num" style="color:#92400E;font-weight:600">2</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-sk" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#BE185D;margin-right:6px;vertical-align:middle">PS</div>Priyanka Sharma</div></td>
+              <td class="num">9</td>
+              <td class="num">0</td>
+              <td class="num"><div class="compbar"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div></td>
+              <td class="num">1.8d</td>
+              <td class="num">1</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-ah" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#047857;margin-right:6px;vertical-align:middle">AH</div>Ahmed Hassan</div></td>
+              <td class="num">8</td>
+              <td class="num" style="color:#991B1B;font-weight:600">1</td>
+              <td class="num"><div class="compbar"><div class="bar"><i class="warn" style="width:87%"></i></div><span class="pct">87.5%</span></div></td>
+              <td class="num">2.6d</td>
+              <td class="num" style="color:#92400E;font-weight:600">2</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-sk" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#BE185D;margin-right:6px;vertical-align:middle">SK</div>Sana Khan</div></td>
+              <td class="num">11</td>
+              <td class="num">0</td>
+              <td class="num"><div class="compbar"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div></td>
+              <td class="num">2.1d</td>
+              <td class="num" style="color:#92400E;font-weight:600">3</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-vj" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#4338CA;margin-right:6px;vertical-align:middle">VJ</div>Vikram Joshi</div></td>
+              <td class="num">7</td>
+              <td class="num" style="color:#991B1B;font-weight:600">1</td>
+              <td class="num"><div class="compbar"><div class="bar"><i class="warn" style="width:85%"></i></div><span class="pct">85.7%</span></div></td>
+              <td class="num">3.0d</td>
+              <td class="num">1</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-lr" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#047857;margin-right:6px;vertical-align:middle">LR</div>Layla Rahman</div></td>
+              <td class="num">8</td>
+              <td class="num">0</td>
+              <td class="num"><div class="compbar"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div></td>
+              <td class="num">1.6d</td>
+              <td class="num">0</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-km" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#6B21A8;margin-right:6px;vertical-align:middle">KM</div>Karthik Menon</div></td>
+              <td class="num">6</td>
+              <td class="num">0</td>
+              <td class="num"><div class="compbar"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div></td>
+              <td class="num">2.0d</td>
+              <td class="num">0</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+            <tr>
+              <td><div class="who"><div class="av av-fa" style="width:24px;height:24px;border-radius:50%;font-size:10px;font-weight:600;color:#fff;display:inline-grid;place-items:center;background:#1D4ED8;margin-right:6px;vertical-align:middle">FB</div>Fatima Al Bloushi</div></td>
+              <td class="num">2</td>
+              <td class="num">0</td>
+              <td class="num"><div class="compbar"><div class="bar"><i style="width:100%"></i></div><span class="pct">100%</span></div></td>
+              <td class="num">1.0d</td>
+              <td class="num">0</td>
+              <td><a href="#" class="detail-link" style="color:#4338CA;font-weight:500;text-decoration:none">View</a></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:14px;padding:12px 16px;background:#FEF7F7;border:1px solid #FCA5A5;border-radius:8px;display:flex;gap:10px;align-items:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#991B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        <div style="font-size:13px;color:#991B1B"><strong>Department compliance fell to 79% this week — below 85% threshold.</strong> Root cause: vendor Bab Al Falah unresponsive (driving 2 of 3 breaches) + 1 internal license issuance delay. Recommend vendor escalation and capacity review for Vikram's queue.</div>
+        <a href="#" style="margin-left:auto;font-size:12px;font-weight:600;color:#991B1B;text-decoration:none;white-space:nowrap">Open vendor escalation →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="leadership-shell.js"></script>
+<script>renderLeadershipShell({active:"console", crumbs:["Leadership","Reports","SLA Compliance — Operations"]});</script>
+</body>
+</html>

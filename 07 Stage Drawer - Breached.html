@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stage Detail · Medical Test (Breached) — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=1777375140311" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Stage Detail — Breached" id="app-bg"></div>
+
+<div class="drawer-overlay"></div>
+<aside class="drawer lg" role="dialog" aria-label="Stage detail">
+  <div class="drawer-stage-head" style="position:relative">
+    <button class="iconbtn" style="position:absolute;right:12px;top:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button>
+    <div class="drawer-bcrumb">
+      <span>TechFlow LLC</span><span class="sep">/</span>
+      <span class="tnum">SO-00148</span><span class="sep">/</span>
+      <span>IFZA Employment Visa Outside</span><span class="sep">/</span>
+      <span class="cur tnum">Stage 3</span>
+    </div>
+    <div class="drawer-stage-title">Medical Test</div>
+    <div class="drawer-stage-pills">
+      <span class="pill pill-pending"><span class="pdot"></span>In Progress</span>
+      <span class="pill pill-error"><span class="pdot"></span>Breached · 2d overdue</span>
+      <span class="chip tnum">Sub-order 4 of 9</span>
+      <span class="chip tnum">Stage 3 of 6</span>
+    </div>
+  </div>
+
+  <div class="drawer-section" style="padding:14px 24px">
+    <div class="banner error" style="margin:0">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+      <div>This stage breached its SLA on <strong>Jan 24</strong>. Vendor <strong>Bab Al Falah</strong> has not responded to last 2 follow-ups.</div>
+      <button class="btn btn-destruct btn-sm right">Escalate to Manager</button>
+    </div>
+  </div>
+
+  <div class="qbar">
+    <button class="btn btn-primary btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Mark Complete</button>
+    <button class="btn btn-secondary btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Upload Document</button>
+    <button class="btn btn-secondary btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Add Comment</button>
+    <button class="btn btn-ghost btn-sm">Reassign</button>
+    <button class="btn btn-ghost btn-sm" style="color:#991B1B">Escalate</button>
+  </div>
+
+  <div class="drawer-body">
+
+    <div class="drawer-section">
+      <h4>Stage Info</h4>
+      <div class="kv">
+        <div>
+          <div class="k">Vendor</div>
+          <div class="v">Bab Al Falah <span class="pill pill-success" style="height:18px"><span class="pdot"></span>Default · cheapest</span></div>
+        </div>
+        <div>
+          <div class="k">Assigned to</div>
+          <div class="v"><span class="avatar" style="width:22px;height:22px;font-size:10px">RI</span> Ripon Islam</div>
+        </div>
+        <div>
+          <div class="k">Original SLA</div>
+          <div class="v tnum">1 day</div>
+        </div>
+        <div>
+          <div class="k">Started</div>
+          <div class="v tnum">Jan 23, 10:14 AM <span style="color:#6B7280">(2 days ago)</span></div>
+        </div>
+        <div>
+          <div class="k">Deadline</div>
+          <div class="v tnum">Jan 24, 10:14 AM</div>
+        </div>
+        <div>
+          <div class="k">Time consumed</div>
+          <div class="v danger tnum">2d 4h · over by 1d 4h</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Dependencies</h4>
+      <div class="timeline-mini">
+        <div class="tm-step"><div class="tm-box done"><span class="tm-num">Stage 1</span><span class="tm-label">Entry Permit</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box done"><span class="tm-num">Stage 2</span><span class="tm-label">Status Change</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box current-breach"><span class="tm-num">Stage 3 · Now</span><span class="tm-label">Medical Test</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box future"><span class="tm-num">Stage 4</span><span class="tm-label">Biometrics</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box future"><span class="tm-num">Stage 5</span><span class="tm-label">Visa Stamping</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box future"><span class="tm-num">Stage 6</span><span class="tm-label">Emirates ID</span></div></div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Required Documents</h4>
+      <div class="doc-row">
+        <div class="doc-icon uploaded"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="doc-name">Passport scan</div>
+        <div class="doc-meta tnum">Uploaded Jan 22 · 2.4 MB</div>
+        <button class="btn btn-ghost btn-sm">View</button>
+      </div>
+      <div class="doc-row">
+        <div class="doc-icon uploaded"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="doc-name">Photo (white background)</div>
+        <div class="doc-meta tnum">Uploaded Jan 22 · 312 KB</div>
+        <button class="btn btn-ghost btn-sm">View</button>
+      </div>
+      <div class="doc-row">
+        <div class="doc-icon missing"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></div>
+        <div class="doc-name">Visa entry permit</div>
+        <div class="doc-meta">Required · not uploaded</div>
+        <button class="btn btn-primary btn-sm">Upload now</button>
+      </div>
+      <div class="dropzone">
+        <strong>Drop files here</strong> or click to upload · PDF, JPG, PNG up to 10 MB
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4 style="display:flex;align-items:center">Activity Timeline <span style="margin-left:auto;display:flex;gap:6px">
+        <button class="filter-pill active" style="height:24px;font-size:11px">All</button>
+        <button class="filter-pill" style="height:24px;font-size:11px">Comments</button>
+        <button class="filter-pill" style="height:24px;font-size:11px">Status</button>
+        <button class="filter-pill" style="height:24px;font-size:11px">Documents</button>
+      </span></h4>
+      <div class="act-tl">
+        <div class="act-event error">
+          <div class="act-time tnum">Jan 25 · 2:30 PM</div>
+          <div class="act-text"><strong>System</strong> sent SLA breach alert to Ops Manager (Karthik Menon)</div>
+        </div>
+        <div class="act-event user">
+          <div class="act-time tnum">Jan 24 · 4:15 PM</div>
+          <div class="act-text"><strong>Priyanka Sharma</strong> commented: "Vendor confirmed appointment but client did not show up. Rescheduling for tomorrow morning."</div>
+        </div>
+        <div class="act-event error">
+          <div class="act-time tnum">Jan 24 · 10:14 AM</div>
+          <div class="act-text"><strong>System</strong> · SLA deadline passed</div>
+        </div>
+        <div class="act-event user">
+          <div class="act-time tnum">Jan 23 · 10:14 AM</div>
+          <div class="act-text"><strong>Ripon Islam</strong> started this stage</div>
+        </div>
+        <div class="act-event system">
+          <div class="act-time tnum">Jan 23 · 10:00 AM</div>
+          <div class="act-text"><strong>System</strong> assigned vendor: <strong>Bab Al Falah</strong> (default — cheapest)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Comments</h4>
+      <div class="comment">
+        <div class="avatar">PS</div>
+        <div class="comment-body">
+          <div class="comment-head"><span class="comment-author">Priyanka Sharma</span><span class="comment-time tnum">Jan 24 · 4:15 PM</span></div>
+          <div class="comment-text">Vendor confirmed appointment but client did not show up. Rescheduling for tomorrow morning.</div>
+        </div>
+      </div>
+      <div class="comment">
+        <div class="avatar">RI</div>
+        <div class="comment-body">
+          <div class="comment-head"><span class="comment-author">Ripon Islam</span><span class="comment-time tnum">Jan 23 · 11:02 AM</span></div>
+          <div class="comment-text">Documents collected. Sent appointment booking request to <strong style="color:#1E1B4B">@Bab Al Falah</strong>.</div>
+        </div>
+      </div>
+      <div class="reply" style="margin-top:8px">
+        <textarea placeholder="Write a comment… use @ to mention assignees"></textarea>
+        <div class="reply-foot">
+          <span style="font-size:12px;color:#6B7280;display:flex;align-items:center;gap:6px"><span class="cb on" style="width:14px;height:14px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Mention assignee</span>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" style="padding:0 20px">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151"><span class="switch"></span> Pause SLA</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn btn-ghost">Save Note</button>
+      <button class="btn btn-primary">Mark Complete</button>
+    </div>
+  </div>
+</aside>
+
+<script src="ops-shell.js"></script>
+<script src="stages-bg.js"></script>
+<script>
+renderStagesBg();
+renderOpsShell({active:"stages", crumbs:["Operations","My Stages"]});
+</script>
+</body>
+</html>

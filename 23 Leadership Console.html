@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Leadership Console — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="leadership.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="23 Leadership Console">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Leadership Console</div>
+          <div class="page-sub">Operations overview · January 2026 · Tue, Jan 28, 9:14 AM</div>
+        </div>
+        <div class="page-actions">
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Jan 1 – Jan 28, 2026
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export Report
+          </button>
+          <button class="iconbtn" title="Configure dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ROW 1: HEADLINE KPIs                          -->
+      <!-- ============================================ -->
+      <div class="lead-kpi-grid">
+        <!-- Active Orders -->
+        <div class="lead-kpi up">
+          <div class="lab">Active Orders</div>
+          <div class="row">
+            <div class="val">147</div>
+            <div class="delta up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              +12 vs Dec
+            </div>
+          </div>
+          <div class="spark">
+            <span style="height:30%"></span>
+            <span style="height:42%"></span>
+            <span style="height:38%"></span>
+            <span style="height:55%"></span>
+            <span style="height:50%"></span>
+            <span style="height:62%"></span>
+            <span style="height:58%"></span>
+            <span style="height:72%"></span>
+            <span style="height:70%"></span>
+            <span style="height:80%"></span>
+            <span style="height:75%"></span>
+            <span class="last" style="height:92%"></span>
+          </div>
+          <div class="ds">85 sub-orders in flight · 412 stages open</div>
+        </div>
+
+        <!-- SLA Compliance -->
+        <div class="lead-kpi up">
+          <div class="lab">SLA Compliance</div>
+          <div class="row">
+            <div class="val">94.2%</div>
+            <div class="delta up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              +2.1pp
+            </div>
+          </div>
+          <div class="spark">
+            <span style="height:60%"></span>
+            <span style="height:55%"></span>
+            <span style="height:65%"></span>
+            <span style="height:58%"></span>
+            <span style="height:70%"></span>
+            <span style="height:68%"></span>
+            <span style="height:75%"></span>
+            <span style="height:72%"></span>
+            <span style="height:80%"></span>
+            <span style="height:78%"></span>
+            <span style="height:85%"></span>
+            <span class="last" style="height:92%"></span>
+          </div>
+          <div class="ds"><span class="pill ok">On target</span> · target 92%</div>
+        </div>
+
+        <!-- Open Escalations -->
+        <div class="lead-kpi attention warn">
+          <div class="lab">Open Escalations</div>
+          <div class="row">
+            <div class="val">8</div>
+            <div class="delta down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>
+              +3 vs last wk
+            </div>
+          </div>
+          <div class="spark">
+            <span style="height:30%"></span>
+            <span style="height:25%"></span>
+            <span style="height:20%"></span>
+            <span style="height:35%"></span>
+            <span style="height:28%"></span>
+            <span style="height:40%"></span>
+            <span style="height:32%"></span>
+            <span style="height:50%"></span>
+            <span style="height:45%"></span>
+            <span style="height:55%"></span>
+            <span style="height:60%"></span>
+            <span class="last" style="height:78%"></span>
+          </div>
+          <div class="ds"><span class="pill warn">Attention</span> · 3 critical, 5 warning</div>
+        </div>
+
+        <!-- Revenue this month -->
+        <div class="lead-kpi up">
+          <div class="lab">Revenue · January</div>
+          <div class="row">
+            <div class="val">AED 1.85M</div>
+            <div class="delta up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              +18%
+            </div>
+          </div>
+          <div class="spark">
+            <span style="height:42%"></span>
+            <span style="height:48%"></span>
+            <span style="height:45%"></span>
+            <span style="height:55%"></span>
+            <span style="height:52%"></span>
+            <span style="height:60%"></span>
+            <span style="height:58%"></span>
+            <span style="height:65%"></span>
+            <span style="height:72%"></span>
+            <span style="height:78%"></span>
+            <span style="height:82%"></span>
+            <span class="last" style="height:95%"></span>
+          </div>
+          <div class="ds">87 orders closed · AED 21.2K avg deal</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ROW 2: ESCALATIONS + HEATMAP                 -->
+      <!-- ============================================ -->
+      <div class="lead-grid">
+
+        <!-- Escalations -->
+        <section class="lead-card">
+          <div class="lead-card-head">
+            <div>
+              <div class="lead-card-title">Open Escalations</div>
+              <div class="lead-card-sub">Live · refreshed 14s ago</div>
+            </div>
+            <div class="chip-strip">
+              <span class="ch sel">All<span class="ct">8</span></span>
+              <span class="ch">Critical<span class="ct">3</span></span>
+              <span class="ch">Warning<span class="ct">5</span></span>
+              <span class="ch">Resolved<span class="ct">14</span></span>
+            </div>
+          </div>
+          <div class="lead-card-body">
+            <ul class="esc-list">
+
+              <!-- 1. CRITICAL -->
+              <li class="esc-item crit">
+                <div class="esc-sev crit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Vendor Bab Al Falah unresponsive — 5 days, 3 follow-ups</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-vk">VJ</span>Vikram Joshi · Ops Mgr</span>
+                    <span>·</span>
+                    <span class="age old">Open 5d</span>
+                    <span>·</span>
+                    <span>Affects SO-00148, SO-00153, SO-00161 (3 stages breached)</span>
+                  </div>
+                </div>
+                <span class="esc-stat act">Action needed</span>
+                <div class="esc-actions">
+                  <button class="miniact primary">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 2. CRITICAL -->
+              <li class="esc-item crit">
+                <div class="esc-sev crit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Client TechFlow LLC threatening cancellation</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-sk">SK</span>Sana Khan · Sales</span>
+                    <span>·</span>
+                    <span class="age old">Open 2d</span>
+                    <span>·</span>
+                    <span>SO-00148 · AED 21,450 · escalated by Sales after 4th delay</span>
+                  </div>
+                </div>
+                <span class="esc-stat act">Action needed</span>
+                <div class="esc-actions">
+                  <button class="miniact primary">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 3. CRITICAL -->
+              <li class="esc-item crit">
+                <div class="esc-sev crit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Compliance breach risk on Olivia Carter file — Emirates ID expiry conflict</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-km">KM</span>Karthik Menon · Legal</span>
+                    <span>·</span>
+                    <span class="age old">Open 1d</span>
+                    <span>·</span>
+                    <span>Visa stamping clashes with EID renewal cycle</span>
+                  </div>
+                </div>
+                <span class="esc-stat rev">In review</span>
+                <div class="esc-actions">
+                  <button class="miniact primary">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 4. WARNING -->
+              <li class="esc-item warn">
+                <div class="esc-sev warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Allen Wake Studios — handoff disputed by Visa team</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-fa">FA</span>Layla Rahman · Visa</span>
+                    <span>·</span>
+                    <span class="age">Open 2d</span>
+                    <span>·</span>
+                    <span>Passport scan never uploaded by Sales POC Sana Khan</span>
+                  </div>
+                </div>
+                <span class="esc-stat aging">Aging</span>
+                <div class="esc-actions">
+                  <button class="miniact">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 5. WARNING -->
+              <li class="esc-item warn">
+                <div class="esc-sev warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">2 orphaned Cash Collections — Finance investigating</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-ma">MA</span>Mira Al Zaabi · Finance</span>
+                    <span>·</span>
+                    <span class="age">Open 18h</span>
+                    <span>·</span>
+                    <span>CCR-00037, CCR-00038 · AED 30,800 unmatched</span>
+                  </div>
+                </div>
+                <span class="esc-stat rev">In review</span>
+                <div class="esc-actions">
+                  <button class="miniact">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 6. WARNING -->
+              <li class="esc-item warn">
+                <div class="esc-sev warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Mehta Holdings — overdue invoice, threatening service pause</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-rk">RK</span>Rajesh Kumar · Finance</span>
+                    <span>·</span>
+                    <span class="age">Open 3d</span>
+                    <span>·</span>
+                    <span>INV-00109 · AED 24,200 · 5d past due</span>
+                  </div>
+                </div>
+                <span class="esc-stat aging">Aging</span>
+                <div class="esc-actions">
+                  <button class="miniact">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 7. WARNING -->
+              <li class="esc-item warn">
+                <div class="esc-sev warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Workload imbalance — Sana Khan at 11 stages, capacity exceeded</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-vk">VJ</span>Vikram Joshi · Ops Mgr</span>
+                    <span>·</span>
+                    <span class="age">Open 6h</span>
+                    <span>·</span>
+                    <span>Auto-assignment override recommended for next 4 incoming</span>
+                  </div>
+                </div>
+                <span class="esc-stat rev">In review</span>
+                <div class="esc-actions">
+                  <button class="miniact">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+              <!-- 8. WARNING -->
+              <li class="esc-item warn">
+                <div class="esc-sev warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                </div>
+                <div class="esc-main">
+                  <div class="esc-title">Vivek Sethi VAT exception — input VAT mismatch flagged by Billimoria</div>
+                  <div class="esc-meta">
+                    <span class="who"><span class="av av-ma">MA</span>Mira Al Zaabi · Finance</span>
+                    <span>·</span>
+                    <span class="age">Open 1d</span>
+                    <span>·</span>
+                    <span>Mismatch AED 2,470 traced to vendor TRN gaps</span>
+                  </div>
+                </div>
+                <span class="esc-stat rev">In review</span>
+                <div class="esc-actions">
+                  <button class="miniact">Resolve</button>
+                  <button class="miniact">View</button>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+          <div class="lead-card-foot">
+            <a href="#">View full escalation log →</a>
+          </div>
+        </section>
+
+        <!-- SLA Heatmap -->
+        <section class="lead-card">
+          <div class="lead-card-head">
+            <div>
+              <div class="lead-card-title">SLA Compliance — Dept × Week</div>
+              <div class="lead-card-sub">January 2026 · % on-track</div>
+            </div>
+          </div>
+          <div class="heatmap">
+            <div class="heatmap-grid">
+              <!-- Header row -->
+              <div class="hm-corner">Dept</div>
+              <div class="hm-col-head">Week 1</div>
+              <div class="hm-col-head">Week 2</div>
+              <div class="hm-col-head">Week 3</div>
+              <div class="hm-col-head">Week 4</div>
+
+              <!-- Sales -->
+              <div class="hm-row-head">Sales</div>
+              <div class="hm-cell green">96%</div>
+              <div class="hm-cell green">94%</div>
+              <div class="hm-cell green">97%</div>
+              <div class="hm-cell green">95%</div>
+
+              <!-- Ops -->
+              <div class="hm-row-head">Ops</div>
+              <div class="hm-cell greenish">91%</div>
+              <div class="hm-cell amber">86%</div>
+              <div class="hm-cell amber">88%</div>
+              <div class="hm-cell red">79%</div>
+
+              <!-- Visa -->
+              <div class="hm-row-head">Visa</div>
+              <div class="hm-cell green">94%</div>
+              <div class="hm-cell green">93%</div>
+              <div class="hm-cell amber">87%</div>
+              <div class="hm-cell green">92%</div>
+
+              <!-- Legal -->
+              <div class="hm-row-head">Legal</div>
+              <div class="hm-cell green">98%</div>
+              <div class="hm-cell green">97%</div>
+              <div class="hm-cell green">96%</div>
+              <div class="hm-cell green">98%</div>
+
+              <!-- Finance -->
+              <div class="hm-row-head">Finance</div>
+              <div class="hm-cell green">95%</div>
+              <div class="hm-cell green">94%</div>
+              <div class="hm-cell greenish">91%</div>
+              <div class="hm-cell amber">88%</div>
+
+              <!-- Service Ops -->
+              <div class="hm-row-head">Service Ops</div>
+              <div class="hm-cell green">96%</div>
+              <div class="hm-cell green">95%</div>
+              <div class="hm-cell green">96%</div>
+              <div class="hm-cell green">94%</div>
+
+              <!-- Marketing -->
+              <div class="hm-row-head">Marketing</div>
+              <div class="hm-cell empty">—</div>
+              <div class="hm-cell empty">—</div>
+              <div class="hm-cell empty">—</div>
+              <div class="hm-cell empty">—</div>
+            </div>
+            <div class="hm-legend">
+              <span class="lg"><span class="sw green"></span>≥ 92% on target</span>
+              <span class="lg"><span class="sw amber"></span>85–91% at risk</span>
+              <span class="lg"><span class="sw red"></span>&lt; 85% breached</span>
+              <span style="margin-left:auto;font-style:italic">Hover any cell for breakdown</span>
+            </div>
+          </div>
+          <div class="lead-card-foot">
+            <a href="#">View department detail →</a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ROW 3: ACTIVITY FEED                          -->
+      <!-- ============================================ -->
+      <section class="lead-card">
+        <div class="lead-card-head">
+          <div>
+            <div class="lead-card-title">High-Impact Activity · Last 7 days</div>
+            <div class="lead-card-sub">Status reversals, manager overrides, high-value orders, audit events</div>
+          </div>
+          <div class="chip-strip">
+            <span class="ch sel">All<span class="ct">42</span></span>
+            <span class="ch">Status reversals<span class="ct">6</span></span>
+            <span class="ch">Manager overrides<span class="ct">11</span></span>
+            <span class="ch">High-value orders<span class="ct">9</span></span>
+            <span class="ch">Audit events<span class="ct">16</span></span>
+          </div>
+        </div>
+        <div class="lead-card-body">
+          <ul class="activity-list">
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 25</span><span class="t">4:30 PM</span></div>
+              <div class="activity-av av-lr">LR</div>
+              <div class="activity-body">
+                <span class="ti">Layla Rahman</span> <span class="verb">approved vendor SLA extension on</span> <span class="ord">SO-00148</span> <span class="tag override">Override</span>
+                <div class="reason">Reason: vendor capacity — Bab Al Falah confirmed appointment slip due to MOH backlog. New deadline Jan 30.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 25</span><span class="t">2:15 PM</span></div>
+              <div class="activity-av av-km">KM</div>
+              <div class="activity-body">
+                <span class="ti">Karthik Menon</span> <span class="verb">overrode auto-assignment on</span> <span class="ord">SO-00152</span> <span class="tag override">Override</span>
+                <div class="reason">Reason: legal-sensitive client — manually routed to senior associate instead of round-robin.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 25</span><span class="t">10:00 AM</span></div>
+              <div class="activity-av av-sk">SK</div>
+              <div class="activity-body">
+                <span class="ti">Sana Khan</span> <span class="verb">reverted lead Allen Wake Studios from Won → Negotiating</span> <span class="tag reversal">Reversal</span>
+                <div class="reason">Manager-approved reversal: client requested package change before final signature.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 24</span><span class="t">3:45 PM</span></div>
+              <div class="activity-av av-sk">SK</div>
+              <div class="activity-body">
+                <span class="ti">High-value order created:</span> <span class="ord">Aurora Designs FZE</span> <span class="verb">— DMCC Jump Start Package — </span><span class="ord">AED 48,780</span> <span class="tag high">High value</span>
+                <div class="reason">First package &gt; AED 40K this quarter from Aurora group. Sales POC: Sana Khan.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 24</span><span class="t">11:20 AM</span></div>
+              <div class="activity-av av-vk">VJ</div>
+              <div class="activity-body">
+                <span class="ti">Vikram Joshi</span> <span class="verb">reassigned 4 stages from Sana Khan to Ahmed Hassan</span> <span class="tag override">Override</span>
+                <div class="reason">Workload rebalance — Sana at 11 stages, exceeding capacity threshold of 9.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 23</span><span class="t">5:55 PM</span></div>
+              <div class="activity-av av-fa">FA</div>
+              <div class="activity-body">
+                <span class="ti">Fatima Al Bloushi</span> <span class="verb">resolved escalation:</span> <span class="ord">SO-00141</span> <span class="verb">— Mehta Holdings DMCC license re-issuance</span> <span class="tag audit">Audit</span>
+                <div class="reason">Director sign-off after vendor reimbursement of AED 1,200 fee.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 23</span><span class="t">2:08 PM</span></div>
+              <div class="activity-av av-ma">MA</div>
+              <div class="activity-body">
+                <span class="ti">Mira Al Zaabi</span> <span class="verb">flagged orphan Cash Collection</span> <span class="ord">CCR-00037</span> <span class="tag audit">Audit</span>
+                <div class="reason">AED 12,300 received from unidentified bank ref. No matching PI / SO. Investigation opened.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 22</span><span class="t">4:42 PM</span></div>
+              <div class="activity-av av-ah">RI</div>
+              <div class="activity-body">
+                <span class="ti">Ripon Islam</span> <span class="verb">paused SLA on</span> <span class="ord">SO-00150 / Stage 3 (Medical Test)</span> <span class="tag audit">Audit</span>
+                <div class="reason">Reason: client did not show up at vendor appointment. Awaiting reschedule.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 22</span><span class="t">9:30 AM</span></div>
+              <div class="activity-av av-sk">SK</div>
+              <div class="activity-body">
+                <span class="ti">High-value order created:</span> <span class="ord">Crescent Bay Capital</span> <span class="verb">— SHAMS + 2 visa pack — </span><span class="ord">AED 41,500</span> <span class="tag high">High value</span>
+                <div class="reason">Referral from existing client Allen Wake. Sales POC: Vikram Joshi.</div>
+              </div>
+            </li>
+
+            <li class="activity-item">
+              <div class="activity-time"><span class="d">Jan 21</span><span class="t">3:15 PM</span></div>
+              <div class="activity-av av-fa">FA</div>
+              <div class="activity-body">
+                <span class="ti">Fatima Al Bloushi</span> <span class="verb">approved manager override:</span> <span class="ord">SO-00144</span> <span class="verb">— vendor swap from Cosmo to Twaiba mid-flow</span> <span class="tag override">Override</span>
+                <div class="reason">Reason: cost overrun on Cosmo invoice (+18%). Twaiba quoted AED 480 less.</div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+        <div class="lead-card-foot">
+          <a href="#">View full audit trail →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="leadership-shell.js"></script>
+<script>renderLeadershipShell({active:"console", crumbs:["Leadership","Console"]});</script>
+</body>
+</html>

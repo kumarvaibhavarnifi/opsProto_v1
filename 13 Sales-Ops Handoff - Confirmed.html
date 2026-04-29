@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hand off to Operations — Confirmed</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="sales.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Sales→Ops Handoff — Confirmed state">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">My Pipeline</div>
+          <div class="page-sub tnum">12 active leads · AED 387,000 pipeline value</div>
+        </div>
+      </div>
+      <div style="opacity:0.4;pointer-events:none">
+        <div class="kanban">
+          <div class="kcol"><div class="kcol-head"><div class="kcol-title">New</div><div class="kcol-count">3</div></div></div>
+          <div class="kcol"><div class="kcol-head"><div class="kcol-title">Contacted</div><div class="kcol-count">4</div></div></div>
+          <div class="kcol"><div class="kcol-head"><div class="kcol-title">Qualified</div><div class="kcol-count">2</div></div></div>
+          <div class="kcol"><div class="kcol-head"><div class="kcol-title">Quote Sent</div><div class="kcol-count">3</div></div></div>
+          <div class="kcol won"><div class="kcol-head"><div class="kcol-title">Won</div><div class="kcol-count">2</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Hand off to Operations</div>
+        <div class="modal-sub">Allen Wake Studios · IFZA Business License - 1 Visa - 1 Year · <span class="tnum" style="font-weight:600;color:#111827">AED 21,450</span></div>
+      </div>
+      <span style="cursor:pointer;color:#6B7280">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </span>
+    </div>
+
+    <div class="modal-body">
+      <div class="ho-section-head">Before handoff</div>
+      <div class="ho-checklist">
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Client information complete</span>
+        </div>
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Service selected and confirmed</span>
+        </div>
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Payment received <span style="color:#6B7280;font-size:12px">(Proforma PI-00033)</span></span>
+        </div>
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Jurisdiction confirmed <span style="color:#6B7280;font-size:12px">(IFZA)</span></span>
+        </div>
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Notes &amp; deliverables provided</span>
+        </div>
+        <div class="ho-item ok">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Order type tagged (Client-facing)</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Notes for Ops Team<span class="req">*</span></label>
+        <textarea class="form-textarea">Client signed today. Wants license issued by Feb 14 to align with leasing start. Owner Allen Wake — prefers WhatsApp on +971 50 411 8203 over email. Passport already on file. No medical or Emirates ID dependencies — visa stage will be straightforward. Vendor preference: Bab Al Falah for medical, Cosmo for visa stamping.</textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Order type<span class="req">*</span></label>
+        <div class="radio-row">
+          <div class="radio-pill on">
+            <div class="rdot"></div>
+            <div>
+              <div>Client-facing</div>
+              <div style="font-size:11px;color:#6B7280;font-weight:400">Billed to client</div>
+            </div>
+          </div>
+          <div class="radio-pill">
+            <div class="rdot"></div>
+            <div>
+              <div>Internal</div>
+              <div style="font-size:11px;color:#6B7280;font-weight:400">Arnifi-led work</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Priority</label>
+        <select class="form-select">
+          <option>Express — 7 day SLA</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Assigned Ops POC</label>
+        <select class="form-select">
+          <option>Ripon Islam — auto-selected by routing rules</option>
+        </select>
+        <div class="form-helper">Auto-routed by jurisdiction (IFZA) and service type. <a href="#">Override</a></div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-primary">Hand off to Ops</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation toast -->
+<div class="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span>Order handed to Ops POC: <span class="so">Ripon Islam</span> — <span class="so tnum">SO-00149</span> created</span>
+</div>
+
+<script src="sales-shell.js?v=2"></script>
+<script>
+renderSalesShell({active:"handoffs", crumbs:["Sales","Handoffs","Allen Wake Studios"]});
+</script>
+
+</body>
+</html>

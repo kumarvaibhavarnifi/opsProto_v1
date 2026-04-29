@@ -1,0 +1,180 @@
+/* ===== Finance Executive desk styles ===== */
+
+.avatar.fin { background: #065F46; }
+
+/* ---------- Date filter pill (reused pattern) ---------- */
+.datefilter { height: 36px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #111827; background: #fff; border: 1px solid #D1D5DB; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.datefilter:hover { background: #F9FAFB; }
+.datefilter svg { width: 14px; height: 14px; color: #6B7280; }
+.datefilter .chev { color: #9CA3AF; }
+
+/* ---------- Filter bar (scoped — same as visa) ---------- */
+.filterbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; padding: 10px 12px; background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; }
+.fb-search { flex: 1; min-width: 240px; height: 32px; background: #F3F4F6; border-radius: 6px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #6B7280; font-size: 13px; }
+.fb-search svg { width: 14px; height: 14px; }
+.fb-select { height: 32px; padding: 0 12px; font-size: 12px; font-weight: 500; color: #111827; background: #fff; border: 1px solid #D1D5DB; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.fb-select:hover { background: #F9FAFB; }
+.fb-select .lbl { color: #6B7280; font-weight: 400; }
+.fb-select svg { width: 12px; height: 12px; color: #9CA3AF; }
+
+/* ---------- 2-column desk layout ---------- */
+.fin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+
+/* ---------- Main WIP table ---------- */
+.fin-table-wrap { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; }
+.fin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fin-table thead th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; background: #F9FAFB; border-bottom: 1px solid #E5E7EB; padding: 10px 12px; text-align: left; white-space: nowrap; }
+.fin-table thead th.num { text-align: right; }
+.fin-table thead th .sortmark { display: inline-flex; align-items: center; gap: 4px; }
+.fin-table thead th .sortmark svg { width: 10px; height: 10px; opacity: 0.5; }
+.fin-table tbody tr { border-bottom: 1px solid #F1F3F6; }
+.fin-table tbody tr:last-child { border-bottom: none; }
+.fin-table tbody tr:hover { background: #FAFBFC; }
+.fin-table tbody tr.row-warn { background: #FFFBEB; }
+.fin-table tbody tr.row-warn:hover { background: #FEF3C7; }
+.fin-table tbody tr.row-danger { background: #FEF2F2; }
+.fin-table tbody tr.row-danger:hover { background: #FEE2E2; }
+.fin-table tbody tr.row-cancel { color: #9CA3AF; }
+.fin-table tbody tr.row-cancel td { color: #9CA3AF; }
+.fin-table tbody tr.row-cancel td .ord-id, .fin-table tbody tr.row-cancel td .client-nm { text-decoration: line-through; color: #9CA3AF; }
+.fin-table td { padding: 12px 12px; vertical-align: middle; color: #111827; }
+.fin-table td.num { text-align: right; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; }
+.fin-table td.actions { text-align: right; white-space: nowrap; }
+
+.ord-id { font-weight: 500; color: #1E1B4B; font-feature-settings: 'tnum'; font-size: 12px; letter-spacing: -0.01em; }
+.ord-id.orphan { color: #991B1B; }
+.client-nm { font-weight: 500; color: #111827; }
+.client-nm .sub { font-size: 11px; color: #6B7280; font-weight: 400; display: block; margin-top: 1px; }
+.svc-name { color: #4B5563; font-size: 12px; }
+
+/* Type pill (Invoice / PI / CCR) */
+.type-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.type-pill.inv { background: #EEF2FF; color: #4338CA; }
+.type-pill.pi  { background: #ECFDF5; color: #047857; }
+.type-pill.ccr { background: #FFF7ED; color: #9A3412; }
+
+/* Currency-aligned amount */
+.amt { display: inline-flex; align-items: baseline; gap: 6px; justify-content: flex-end; font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; }
+.amt .cur { font-size: 10px; font-weight: 600; color: #6B7280; letter-spacing: 0.02em; }
+.amt .val { font-weight: 600; color: #111827; }
+
+/* Due-date cell */
+.due { font-feature-settings: 'tnum'; color: #111827; }
+.due .ds { display: block; font-size: 11px; color: #6B7280; margin-top: 1px; }
+.due.over .ds { color: #991B1B; font-weight: 600; }
+.due.soon .ds { color: #92400E; font-weight: 600; }
+
+/* Status pills (finance-specific palette) */
+.fst { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.fst::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.fst.awaiting { background: #FEF3C7; color: #92400E; }
+.fst.awaiting::before { background: #F59E0B; }
+.fst.paid { background: #D1FAE5; color: #065F46; }
+.fst.paid::before { background: #10B981; }
+.fst.overdue { background: #FEE2E2; color: #991B1B; }
+.fst.overdue::before { background: #EF4444; }
+.fst.cancelled { background: #F1F3F6; color: #4B5563; }
+.fst.cancelled::before { background: #9CA3AF; }
+.fst.reconciled { background: #DBEAFE; color: #1E40AF; }
+.fst.reconciled::before { background: #1E40AF; }
+.fst.match { background: #FEE2E2; color: #991B1B; }
+.fst.match::before { background: #EF4444; }
+.fst.flag { background: #FFE4E6; color: #9F1239; }
+.fst.flag::before { background: #E11D48; }
+.fst.progress { background: #DBEAFE; color: #1E40AF; }
+.fst.progress::before { background: #2563EB; }
+.fst.docs { background: #FEF3C7; color: #92400E; }
+.fst.docs::before { background: #F59E0B; }
+.fst.signoff { background: #FEF3C7; color: #92400E; }
+.fst.signoff::before { background: #D97706; }
+
+/* Assignee mini-cell */
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.who .av { width: 22px; height: 22px; border-radius: 50%; background: #1E1B4B; color: #fff; font-size: 10px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; }
+.who .av.fin { background: #065F46; }
+.who .av.rk  { background: #B45309; }
+.who .av.km  { background: #6B21A8; }
+.who .nm { color: #111827; font-weight: 500; font-size: 12px; }
+
+/* Row inline actions */
+.row-actions-inline { display: inline-flex; gap: 4px; flex-wrap: nowrap; }
+.row-actions-inline .miniact { font-size: 11px; height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid #D1D5DB; background: #fff; color: #374151; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.row-actions-inline .miniact:hover { background: #F9FAFB; border-color: #1E1B4B; color: #1E1B4B; }
+.row-actions-inline .miniact.primary { background: #1E1B4B; color: #fff; border-color: #1E1B4B; }
+.row-actions-inline .miniact.primary:hover { background: #2D2A5C; }
+.row-actions-inline .miniact.danger { color: #991B1B; border-color: #FCA5A5; }
+.row-actions-inline .miniact.danger:hover { background: #FEE2E2; color: #991B1B; border-color: #EF4444; }
+.row-actions-inline .miniact svg { width: 11px; height: 11px; }
+
+.kebab { width: 26px; height: 26px; border-radius: 5px; border: 1px solid transparent; background: transparent; color: #6B7280; display: inline-grid; place-items: center; cursor: pointer; }
+.kebab:hover { background: #F3F4F6; color: #111827; border-color: #E5E7EB; }
+.kebab svg { width: 14px; height: 14px; }
+
+/* ---------- Reconciliation panel (right rail) ---------- */
+.recon-panel { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+.recon-head { padding: 0 4px; }
+.recon-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6B7280; }
+.recon-sub { font-size: 12px; color: #9CA3AF; margin-top: 3px; }
+
+.alert-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.alert-card .ai { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; flex-shrink: 0; }
+.alert-card .ai svg { width: 16px; height: 16px; }
+.alert-card .ab { flex: 1; min-width: 0; }
+.alert-card .at { font-size: 13px; font-weight: 600; color: #111827; line-height: 1.3; }
+.alert-card .ac { font-size: 12px; color: #6B7280; margin-top: 4px; line-height: 1.4; }
+.alert-card .ac code { font-family: inherit; font-feature-settings: 'tnum'; font-weight: 500; color: #4B5563; }
+.alert-card .actrow { display: flex; gap: 6px; margin-top: 10px; }
+.alert-card .actrow .miniact { font-size: 11px; height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid #D1D5DB; background: #fff; color: #374151; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.alert-card .actrow .miniact.primary { background: #1E1B4B; color: #fff; border-color: #1E1B4B; }
+.alert-card .actrow .miniact.danger { background: #fff; color: #991B1B; border-color: #FCA5A5; }
+.alert-card .actrow .miniact.danger:hover { background: #FEE2E2; }
+
+.alert-card.urgent { border-left: 3px solid #EF4444; background: #FEF7F7; }
+.alert-card.urgent .ai { background: #FEE2E2; color: #991B1B; }
+.alert-card.warn { border-left: 3px solid #F59E0B; background: #FFFBF0; }
+.alert-card.warn .ai { background: #FEF3C7; color: #92400E; }
+.alert-card.info { border-left: 3px solid #2563EB; }
+.alert-card.info .ai { background: #DBEAFE; color: #1E40AF; }
+.alert-card.success { border-left: 3px solid #10B981; }
+.alert-card.success .ai { background: #D1FAE5; color: #065F46; }
+
+.alert-card .mini-list { font-size: 11px; color: #4B5563; margin-top: 6px; padding-left: 12px; line-height: 1.5; }
+.alert-card .mini-list li { list-style: disc; }
+.alert-card .mini-list li code { font-family: inherit; color: #1E1B4B; font-weight: 500; }
+
+/* ---------- Stats banner (3 small tiles atop table) ---------- */
+.fin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.fin-stat { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 14px; }
+.fin-stat .lab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; }
+.fin-stat .val { font-size: 18px; font-weight: 700; color: #111827; margin-top: 4px; font-feature-settings: 'tnum'; letter-spacing: -0.01em; }
+.fin-stat .delta { font-size: 11px; margin-top: 4px; color: #6B7280; }
+.fin-stat .delta.up { color: #065F46; }
+.fin-stat .delta.down { color: #991B1B; }
+.fin-stat.warn { border-left: 3px solid #F59E0B; }
+.fin-stat.danger { border-left: 3px solid #EF4444; }
+
+/* ---------- Billimoria contract strip ---------- */
+.contract-strip { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.contract-strip .vlogo { width: 40px; height: 40px; border-radius: 8px; background: #F3E8FF; color: #6B21A8; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex-shrink: 0; letter-spacing: -0.01em; }
+.contract-strip .vbloc { flex: 1; min-width: 0; }
+.contract-strip .vname { font-size: 13px; font-weight: 600; color: #111827; }
+.contract-strip .vmeta { font-size: 11px; color: #6B7280; margin-top: 2px; }
+.contract-strip .vdiv { width: 1px; height: 32px; background: #E5E7EB; }
+.contract-strip .vstat { display: flex; flex-direction: column; gap: 2px; }
+.contract-strip .vstat .l { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; }
+.contract-strip .vstat .v { font-size: 13px; font-weight: 600; color: #111827; font-feature-settings: 'tnum'; }
+.contract-strip .vstat .v.ok { color: #065F46; }
+.contract-strip .scope { display: flex; gap: 4px; flex-wrap: wrap; }
+.contract-strip .scope .sc { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #F3E8FF; color: #6B21A8; font-weight: 600; letter-spacing: 0.02em; }
+.contract-strip .vlink { font-size: 12px; color: #4338CA; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.contract-strip .vlink:hover { text-decoration: underline; }
+
+/* Approval status with sub-text */
+.approval-cell { font-size: 12px; color: #111827; }
+.approval-cell .sub { display: block; font-size: 11px; color: #6B7280; margin-top: 2px; line-height: 1.35; }
+
+/* Notes cell — wrap-safe */
+.notes-cell { font-size: 12px; color: #4B5563; line-height: 1.4; max-width: 240px; }
+
+/* Period chip */
+.period-chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px; background: #F1F3F6; color: #374151; font-size: 11px; font-weight: 600; font-feature-settings: 'tnum'; letter-spacing: 0.02em; }

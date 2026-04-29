@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>New Lead — Arnifi Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="sales.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="New Lead Quick Capture">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">My Pipeline</div>
+          <div class="page-sub tnum">12 active leads · AED 387,000 pipeline value</div>
+        </div>
+        <div class="page-actions">
+          <div class="viewtoggle">
+            <button class="active">Kanban</button>
+            <button>Table</button>
+          </div>
+          <button class="btn btn-secondary">Filter</button>
+          <button class="btn btn-primary">+ New Lead</button>
+        </div>
+      </div>
+
+      <!-- background pipeline (dimmed) -->
+      <div style="opacity:0.35;pointer-events:none">
+        <div class="kanban">
+          <div class="kcol">
+            <div class="kcol-head"><div class="kcol-title">New</div><div class="kcol-count">3</div></div>
+            <div class="kcards">
+              <div class="kcard"><div class="kcard-top"><div class="kcard-client">TechFlow LLC</div><div class="kcard-age">1d</div></div><div class="kcard-svc">IFZA Employment Visa Outside</div></div>
+              <div class="kcard"><div class="kcard-top"><div class="kcard-client">Olivia Carter</div><div class="kcard-age">2d</div></div><div class="kcard-svc">Mainland LLC + 2 visas</div></div>
+            </div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><div class="kcol-title">Contacted</div><div class="kcol-count">4</div></div>
+            <div class="kcards">
+              <div class="kcard"><div class="kcard-top"><div class="kcard-client">Crescent Bay</div><div class="kcard-age">4d</div></div><div class="kcard-svc">RAKEZ Business License</div></div>
+              <div class="kcard"><div class="kcard-top"><div class="kcard-client">Falcon Heights</div><div class="kcard-age">3d</div></div><div class="kcard-svc">Mainland LLC + 5 visas</div></div>
+            </div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><div class="kcol-title">Qualified</div><div class="kcol-count">2</div></div>
+            <div class="kcards">
+              <div class="kcard"><div class="kcard-top"><div class="kcard-client">Mehta Holdings</div><div class="kcard-age">10d</div></div><div class="kcard-svc">IFZA 1 Visa Package</div></div>
+            </div>
+          </div>
+          <div class="kcol">
+            <div class="kcol-head"><div class="kcol-title">Quote Sent</div><div class="kcol-count">3</div></div>
+          </div>
+          <div class="kcol won">
+            <div class="kcol-head"><div class="kcol-title">Won</div><div class="kcol-count">2</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Quick-capture modal — slides up from bottom -->
+<div class="modal-overlay bottom">
+  <div class="modal sm">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">New Lead</div>
+        <div class="modal-sub">Quick capture — fill the basics, fill the rest later</div>
+      </div>
+      <span style="cursor:pointer;color:#6B7280">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </span>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-row">
+        <label>Lead source<span class="req">*</span></label>
+        <select class="form-select">
+          <option>Inbound — Website form</option>
+          <option>Referral</option>
+          <option>Direct — Walk-in / phone</option>
+          <option>Marketing campaign</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Company name<span class="req">*</span></label>
+        <input class="form-input" placeholder="e.g. Bright Path Consulting FZE" />
+      </div>
+
+      <div class="form-row cols-2">
+        <label style="grid-column:1/-1">Contact details<span class="req">*</span></label>
+        <input class="form-input" placeholder="Contact name" />
+        <input class="form-input" placeholder="Email" />
+      </div>
+
+      <div class="form-row">
+        <label>Phone</label>
+        <div class="input-group">
+          <select class="form-select">
+            <option>🇦🇪 +971</option>
+            <option>🇮🇳 +91</option>
+            <option>🇸🇦 +966</option>
+            <option>🇬🇧 +44</option>
+          </select>
+          <input class="form-input tnum" placeholder="50 442 8901" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Service interest<span class="req">*</span></label>
+        <select class="form-select">
+          <option>— Search services —</option>
+          <option>IFZA Business License — 1 Visa — 1 Year</option>
+          <option>IFZA Employment Visa Outside Country</option>
+          <option>RAKEZ Saver Plus + 1 Visa</option>
+          <option>Mainland LLC + 2 visas</option>
+          <option>MEYDAN FZ Business License</option>
+          <option>ANCFZ 2 Visa Package</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Estimated value</label>
+        <div class="input-group">
+          <select class="form-select">
+            <option>AED</option>
+            <option>USD</option>
+            <option>SAR</option>
+          </select>
+          <input class="form-input tnum" placeholder="21,450" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Initial notes</label>
+        <textarea class="form-textarea" placeholder="What did the client ask for? Any deadlines, sensitivities, decision-makers…"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-primary">Save &amp; Create</button>
+    </div>
+  </div>
+</div>
+
+<script src="sales-shell.js?v=2"></script>
+<script>
+renderSalesShell({active:"pipeline", crumbs:["Sales","My Pipeline","New Lead"]});
+</script>
+
+</body>
+</html>

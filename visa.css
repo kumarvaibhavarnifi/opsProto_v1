@@ -1,0 +1,207 @@
+/* ===== Visa Executive workspace styles ===== */
+
+.avatar.visa { background: #0E7490; }
+
+/* Filter bar */
+.filterbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; padding: 10px 12px; background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; }
+.fb-search { flex: 1; min-width: 240px; height: 32px; background: #F3F4F6; border-radius: 6px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #6B7280; font-size: 13px; }
+.fb-search svg { width: 14px; height: 14px; }
+.fb-select { height: 32px; padding: 0 12px; font-size: 12px; font-weight: 500; color: #111827; background: #fff; border: 1px solid #D1D5DB; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.fb-select:hover { background: #F9FAFB; }
+.fb-select .lbl { color: #6B7280; font-weight: 400; }
+.fb-select svg { width: 12px; height: 12px; color: #9CA3AF; }
+.fb-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; height: 32px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; color: #92400E; }
+.fb-toggle:hover { background: #FEF3C7; }
+.fb-toggle .togdot { width: 6px; height: 6px; border-radius: 50%; background: #F59E0B; }
+
+/* Segmented control (for Show: Iqama/Visa/Both) */
+.segctl { display: inline-flex; height: 32px; background: #F3F4F6; border-radius: 6px; padding: 3px; }
+.segctl button { padding: 0 12px; font-size: 12px; font-weight: 500; color: #6B7280; background: transparent; border: none; border-radius: 4px; cursor: pointer; }
+.segctl button.active { background: #fff; color: #111827; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* ====== CLIENT INFO HEALTH STRIP ====== */
+.health-strip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 6px; background: #F9FAFB; border: 1px solid #E5E7EB; flex-shrink: 0; position: relative; }
+.health-strip.warn { background: #FFFBEB; border-color: #FCD34D; }
+.health-strip.bad { background: #FEF2F2; border-color: #FCA5A5; }
+.hs-doc { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; position: relative; }
+.hs-doc svg { width: 14px; height: 14px; }
+.hs-doc .badge { position: absolute; bottom: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #fff; font-size: 8px; font-weight: 700; color: #fff; }
+.hs-doc.ok { background: #D1FAE5; color: #065F46; }
+.hs-doc.ok .badge { background: #10B981; }
+.hs-doc.warn { background: #FEF3C7; color: #92400E; }
+.hs-doc.warn .badge { background: #F59E0B; }
+.hs-doc.bad { background: #FEE2E2; color: #991B1B; }
+.hs-doc.bad .badge { background: #EF4444; }
+
+.hs-tip { position: absolute; top: calc(100% + 6px); right: 0; background: #1F2937; color: #fff; font-size: 11px; padding: 8px 10px; border-radius: 6px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,0.18); z-index: 20; min-width: 220px; }
+.hs-tip::before { content: ''; position: absolute; top: -4px; right: 16px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #1F2937; }
+.hs-tip-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.hs-tip-row .lab { color: #D1D5DB; }
+.hs-tip-row.ok .val { color: #6EE7B7; }
+.hs-tip-row.warn .val { color: #FCD34D; }
+.hs-tip-row.bad .val { color: #FCA5A5; }
+
+/* Stage-row enhancements for visa */
+.stage-row.sla-paused { background: #FFFBEB; }
+.stage-row.sla-paused:hover { background: #FEF3C7; }
+.stage-row.sla-paused .stage-bar { background: #F59E0B; }
+.handoff-issue-btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px; background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.handoff-issue-btn:hover { background: #FDE68A; }
+.handoff-issue-btn svg { width: 11px; height: 11px; }
+
+.stage-meta { width: 200px; flex-shrink: 0; font-size: 12px; color: #6B7280; }
+.stage-meta .ml { font-weight: 500; color: #111827; }
+.stage-meta .ms { font-size: 11px; color: #6B7280; margin-top: 2px; }
+.stage-health-cell { width: 168px; flex-shrink: 0; display: flex; justify-content: flex-end; }
+.stage-flag-cell { width: 200px; flex-shrink: 0; }
+
+/* Light tag chips (for service/jurisdiction/visa-type) */
+.tagchip { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 4px; background: #F1F3F6; color: #374151; font-size: 11px; font-weight: 500; }
+.tagchip.ifza { background: #EEF2FF; color: #4338CA; }
+.tagchip.dmcc { background: #FFEDD5; color: #9A3412; }
+.tagchip.mainland { background: #DCFCE7; color: #166534; }
+.tagchip.ksa { background: #E0F2FE; color: #075985; }
+.tagchip.adgm { background: #F3E8FF; color: #6B21A8; }
+
+/* ====== CALENDAR ====== */
+.cal-wrap { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cal-month { min-width: 0; }
+.cal-month-head { font-size: 12px; font-weight: 600; color: #111827; padding: 0 4px 10px; display: flex; align-items: center; justify-content: space-between; }
+.cal-month-head .mo { letter-spacing: -0.01em; }
+.cal-month-head .ct { font-size: 11px; color: #6B7280; font-weight: 500; }
+.cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 0 0 4px; }
+.cal-dow span { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #9CA3AF; text-align: center; }
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-day { aspect-ratio: 1; border-radius: 4px; background: #F9FAFB; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 3px 4px; font-size: 10px; color: #6B7280; cursor: pointer; border: 1px solid transparent; position: relative; }
+.cal-day:hover { border-color: #1E1B4B; }
+.cal-day.empty { visibility: hidden; }
+.cal-day .d { font-weight: 500; line-height: 1; }
+.cal-day .ct { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; align-self: flex-end; line-height: 1.1; }
+
+.cal-day.zero { background: #F9FAFB; }
+.cal-day.green { background: #D1FAE5; color: #065F46; }
+.cal-day.green .ct { background: #10B981; color: #fff; }
+.cal-day.amber { background: #FEF3C7; color: #92400E; }
+.cal-day.amber .ct { background: #F59E0B; color: #fff; }
+.cal-day.red { background: #FEE2E2; color: #991B1B; }
+.cal-day.red .ct { background: #EF4444; color: #fff; }
+.cal-day.today { box-shadow: inset 0 0 0 2px #1E1B4B; color: #1E1B4B; font-weight: 700; }
+
+.cal-legend { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E5E7EB; font-size: 11px; color: #6B7280; }
+.cal-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend .sw { width: 10px; height: 10px; border-radius: 2px; }
+.cal-legend .sw.zero { background: #F9FAFB; border: 1px solid #E5E7EB; }
+.cal-legend .sw.green { background: #10B981; }
+.cal-legend .sw.amber { background: #F59E0B; }
+.cal-legend .sw.red { background: #EF4444; }
+
+/* Renewals list (compact table) */
+.renewals-table-wrap { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; }
+.renewals-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.renewals-table thead th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; background: #F9FAFB; border-bottom: 1px solid #E5E7EB; padding: 10px 14px; text-align: left; white-space: nowrap; }
+.renewals-table tbody tr { border-bottom: 1px solid #F1F3F6; }
+.renewals-table tbody tr:last-child { border-bottom: none; }
+.renewals-table tbody tr:hover { background: #FAFBFC; }
+.renewals-table td { padding: 11px 14px; vertical-align: middle; color: #111827; }
+.renewals-table td .auto-cap { font-size: 11px; color: #4B5563; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px; }
+.renewals-table td .auto-cap svg { width: 11px; height: 11px; }
+
+.days-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; font-feature-settings: 'tnum'; }
+.days-pill.urgent { background: #FEE2E2; color: #991B1B; }
+.days-pill.soon { background: #FEF3C7; color: #92400E; }
+.days-pill.ok { background: #D1FAE5; color: #065F46; }
+.days-pill.overdue { background: #1F2937; color: #fff; }
+
+.row-actions-inline { display: flex; gap: 4px; flex-wrap: nowrap; }
+.row-actions-inline .miniact { font-size: 11px; height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid #D1D5DB; background: #fff; color: #374151; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.row-actions-inline .miniact:hover { background: #F9FAFB; border-color: #1E1B4B; color: #1E1B4B; }
+.row-actions-inline .miniact.primary { background: #1E1B4B; color: #fff; border-color: #1E1B4B; }
+.row-actions-inline .miniact.primary:hover { background: #2D2A5C; }
+.row-actions-inline .miniact svg { width: 11px; height: 11px; }
+
+/* ====== Top stats banner (for watchlist) ====== */
+.stats-banner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.stat-tile { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; }
+.stat-tile.urgent { background: #FEF2F2; border-color: #FCA5A5; }
+.stat-tile.warn { background: #FFFBEB; border-color: #FCD34D; }
+.stat-tile .lab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; }
+.stat-tile.urgent .lab { color: #991B1B; }
+.stat-tile.warn .lab { color: #92400E; }
+.stat-tile .val { font-size: 22px; font-weight: 700; color: #111827; letter-spacing: -0.02em; margin-top: 6px; font-feature-settings: 'tnum'; }
+.stat-tile .ds { font-size: 11px; color: #6B7280; margin-top: 4px; }
+
+/* Watchlist table — wider, document-y */
+.watch-table-wrap { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; }
+.watch-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.watch-table thead th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; background: #F9FAFB; border-bottom: 1px solid #E5E7EB; padding: 10px 14px; text-align: left; white-space: nowrap; }
+.watch-table thead th .sort { display: inline-flex; align-items: center; gap: 4px; }
+.watch-table thead th .sort svg { width: 10px; height: 10px; opacity: 0.6; }
+.watch-table tbody tr { border-bottom: 1px solid #F1F3F6; }
+.watch-table tbody tr:last-child { border-bottom: none; }
+.watch-table tbody tr:hover { background: #FAFBFC; }
+.watch-table tbody tr.urgent { background: #FEF2F2; }
+.watch-table tbody tr.urgent:hover { background: #FEE2E2; }
+.watch-table tbody tr.urgent td:first-child { box-shadow: inset 3px 0 0 #EF4444; }
+.watch-table td { padding: 11px 14px; color: #111827; vertical-align: middle; }
+.watch-table td .pp-icon { display: inline-flex; align-items: center; gap: 6px; }
+.watch-table td .pp-icon .ic { width: 22px; height: 22px; border-radius: 4px; background: #1F2937; color: #fff; display: grid; place-items: center; font-size: 9px; font-weight: 700; }
+.watch-table td .country { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.watch-table td .country .flag { width: 16px; height: 12px; border-radius: 2px; background: #6B7280; display: inline-block; }
+
+.action-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; background: #EEF2FF; color: #4338CA; font-size: 12px; font-weight: 500; }
+.action-chip svg { width: 11px; height: 11px; }
+.action-chip.danger { background: #FEE2E2; color: #991B1B; }
+
+.watch-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+.watch-status.sent { background: #DBEAFE; color: #1E40AF; }
+.watch-status.awaiting { background: #FEF3C7; color: #92400E; }
+.watch-status.progress { background: #D1FAE5; color: #065F46; }
+.watch-status.none { background: #F3F4F6; color: #6B7280; }
+
+/* ====== Raise Handoff Issue modal ====== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal-560 { width: 560px; max-width: 100%; max-height: calc(100vh - 48px); background: #fff; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden; }
+.modal-head { padding: 18px 22px 14px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.modal-title { font-size: 16px; font-weight: 600; color: #111827; letter-spacing: -0.01em; }
+.modal-sub { font-size: 12px; color: #6B7280; margin-top: 4px; line-height: 1.4; }
+.modal-sub .poc { color: #4338CA; font-weight: 500; }
+.modal-close { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; cursor: pointer; color: #6B7280; background: transparent; border: none; }
+.modal-close:hover { background: #F3F4F6; color: #111827; }
+.modal-body { padding: 18px 22px; overflow-y: auto; }
+.modal-foot { padding: 14px 22px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: #FAFBFC; }
+
+.fld { margin-bottom: 18px; }
+.fld:last-child { margin-bottom: 0; }
+.fld-label { font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px; }
+.fld-help { font-size: 11px; color: #6B7280; margin-bottom: 8px; }
+
+.radio-list { display: flex; flex-direction: column; gap: 6px; }
+.radio-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #E5E7EB; border-radius: 6px; cursor: pointer; font-size: 13px; color: #111827; }
+.radio-row:hover { border-color: #4338CA; }
+.radio-row.sel { border-color: #1E1B4B; background: #EEF2FF; }
+.radio-row .rd { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #D1D5DB; background: #fff; flex-shrink: 0; }
+.radio-row.sel .rd { border-color: #1E1B4B; background: #1E1B4B; box-shadow: inset 0 0 0 3px #fff; }
+
+.chip-multi { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #D1D5DB; background: #fff; font-size: 12px; color: #4B5563; cursor: pointer; }
+.chip:hover { border-color: #1E1B4B; }
+.chip.sel { background: #1E1B4B; color: #fff; border-color: #1E1B4B; }
+.chip.sel svg { color: #fff; }
+.chip svg { width: 11px; height: 11px; }
+
+.textarea { width: 100%; min-height: 84px; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font: inherit; font-size: 13px; color: #111827; resize: vertical; background: #fff; }
+.textarea:focus { outline: none; border-color: #1E1B4B; box-shadow: 0 0 0 3px rgba(30,27,75,0.08); }
+
+.tog-row-amber { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #FCD34D; background: #FFFBEB; border-radius: 6px; }
+.tog-row-amber .tog-text { flex: 1; }
+.tog-row-amber .nm { font-size: 13px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 6px; }
+.tog-row-amber .nm .rec { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: #92400E; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+.tog-row-amber .ds { font-size: 11px; color: #92400E; margin-top: 2px; }
+.tog { width: 32px; height: 18px; border-radius: 999px; background: #D1D5DB; position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.15s; }
+.tog::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.15); transition: transform 0.15s; }
+.tog.on { background: #F59E0B; }
+.tog.on::after { transform: translateX(14px); }
+
+/* Group head spacing tweak when used with stage rows in visa */
+.group-head .gh-extra { margin-left: auto; font-size: 11px; color: #6B7280; font-weight: 500; }

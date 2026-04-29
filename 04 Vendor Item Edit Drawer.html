@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Edit Vendor Item — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Vendor Items + Edit Drawer">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Service Catalog</div>
+          <div class="page-sub">Manage vendor items, services, and workflow templates</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">Bulk Import</button>
+          <button class="btn btn-primary">+ Add Vendor Item</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">Vendor Items <span class="count tnum">247</span></div>
+        <div class="tab">Services <span class="count tnum">132</span></div>
+        <div class="tab">Stage Templates <span class="count tnum">18</span></div>
+      </div>
+
+      <div class="filterbar" style="margin-bottom:12px">
+        <div class="search-input" style="width:320px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <input placeholder="Search vendor items..." />
+        </div>
+        <button class="filter-pill">Vendor</button>
+        <button class="filter-pill">Country</button>
+        <button class="filter-pill">Jurisdiction</button>
+        <button class="filter-pill">Category</button>
+        <div class="filter-meta"><span class="tnum">Showing 25 of 247 items</span></div>
+      </div>
+
+      <div class="card" style="overflow:hidden">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="min-width:280px">Item Name</th>
+              <th style="width:160px">Vendor</th>
+              <th style="width:140px">Country / Jurisdiction</th>
+              <th style="width:110px" class="num">Govt Fee</th>
+              <th style="width:110px" class="num">Vendor Fee</th>
+              <th style="width:110px" class="num">Arnifi Fee</th>
+              <th style="width:110px" class="num">Total</th>
+              <th style="width:90px">SLA</th>
+              <th style="width:110px">Status</th>
+              <th style="width:40px"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Drawer overlay -->
+<div class="drawer-overlay"></div>
+<aside class="drawer" role="dialog" aria-label="Edit vendor item">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title">Edit Vendor Item</div>
+      <div class="drawer-sub tnum">VI-00142 · Created Jan 12, 2026 by Priyanka Sharma</div>
+    </div>
+    <button class="iconbtn" title="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+
+    <div class="drawer-section">
+      <h4>Basic Info</h4>
+      <div class="field">
+        <label>Item Name <span class="req">*</span></label>
+        <input type="text" value="Medical Test (Bab Al Falah)" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Category</label>
+          <select><option>Visa</option><option>Attestation</option><option>Legal</option><option>Company Setup</option><option>KSA Services</option></select>
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select><option>Medical</option><option>Stamping</option><option>Emirates ID</option><option>Entry Permit</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea rows="3">Standard medical test required for UAE residency visa processing. Performed at Bab Al Falah typing centers across all emirates.</textarea>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Vendor &amp; Geography</h4>
+      <div class="field">
+        <label>Vendor <span class="req">*</span></label>
+        <select>
+          <option>Bab Al Falah</option>
+          <option>MAF</option>
+          <option>Cosmo</option>
+          <option>Twaiba</option>
+          <option>+ Add new vendor</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Country</label>
+          <select><option>🇦🇪 United Arab Emirates</option><option>🇸🇦 Saudi Arabia</option><option>🇮🇳 India</option></select>
+        </div>
+        <div class="field">
+          <label>Jurisdiction</label>
+          <select><option>Mainland + Freezone</option><option>Mainland only</option><option>Freezone only</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Pricing</h4>
+      <div class="field-row">
+        <div class="field">
+          <label>Currency</label>
+          <select><option>AED — UAE Dirham</option><option>SAR — Saudi Riyal</option><option>USD — US Dollar</option><option>INR — Indian Rupee</option></select>
+        </div>
+        <div class="field">
+          <label>VAT %</label>
+          <input type="text" class="tnum" value="5" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Government Fee</label>
+          <input type="text" class="tnum" value="AED 322.50" />
+        </div>
+        <div class="field">
+          <label>Vendor Fee</label>
+          <input type="text" class="tnum" value="AED 0.00" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Arnifi Fee</label>
+        <input type="text" class="tnum" value="AED 77.50" />
+      </div>
+      <div class="totalbox">
+        <div>
+          <div class="label">Total Price</div>
+          <div class="field-help" style="margin-top:2px">Govt Fee + Vendor Fee + Arnifi Fee</div>
+        </div>
+        <div class="val tnum">AED 400.00</div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>SLA</h4>
+      <div class="field-row">
+        <div class="field">
+          <label>SLA Min</label>
+          <input type="text" class="tnum" value="1 day" />
+        </div>
+        <div class="field">
+          <label>SLA Max</label>
+          <input type="text" class="tnum" value="1 day" />
+        </div>
+      </div>
+      <div class="field-help">Stage-level SLA. If sold standalone, this is the service SLA.</div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Status</h4>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Active</div>
+          <div class="s">Available for new orders</div>
+        </div>
+        <div class="switch on" role="switch" aria-checked="true"></div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="t">Default Vendor</div>
+          <div class="s">This is the default vendor for similar services</div>
+        </div>
+        <div class="switch" role="switch" aria-checked="false"></div>
+      </div>
+      <div class="field-help" style="margin-top:10px">When multiple vendors offer the same service, the cheapest is auto-selected as default.</div>
+    </div>
+
+  </div>
+
+  <div class="drawer-foot">
+    <button class="btn btn-ghost">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      Delete
+    </button>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-primary">Save Changes</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+const ROWS = [
+  {n:"Notary Attestation (India)", c:"Attestation · Personal Documents", v:"Best Attestation Services", va:1, ctry:"IN", jur:"All India", g:"INR 250", ve:"INR 450", a:"INR 100", t:"INR 800", sla:"2-3 days", st:"active"},
+  {n:"MOFA Attestation — Personal Documents", c:"Attestation · UAE", v:"Al-Ahram", va:1, ctry:"AE", jur:"Mainland", g:"AED 150", ve:"AED 200", a:"AED 50", t:"AED 400", sla:"2-3 days", st:"active"},
+  {n:"MEA Attestation", c:"Attestation · India to UAE", v:"Best Attestation Services", va:1, ctry:"IN", jur:"Delhi", g:"INR 200", ve:"INR 350", a:"INR 100", t:"INR 650", sla:"2 days", st:"active"},
+  {n:"UAE Embassy Attestation", c:"Attestation · India", v:"ALTAMIMI", va:1, ctry:"IN", jur:"New Delhi", g:"INR 1,400", ve:"INR 600", a:"INR 200", t:"INR 2,200", sla:"9-10 days", st:"price"},
+  {n:"Power of Attorney — MOJ Notary", c:"Legal · Ministry of Justice", v:"ALTAMIMI", va:1, ctry:"AE", jur:"Mainland", g:"AED 450", ve:"AED 0", a:"AED 100", t:"AED 550", sla:"1-2 days", st:"active"},
+  {n:"IFZA Annual License Registration Fee", c:"Visa · License", v:"IFZA", va:1, ctry:"AE", jur:"IFZA", g:"AED 12,500", ve:"AED 0", a:"AED 1,250", t:"AED 13,750", sla:"4-5 days", st:"active"},
+  {n:"Medical Test (Bab Al Falah)", c:"Visa · Medical", v:"Bab Al Falah", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 322.50", ve:"AED 0", a:"AED 77.50", t:"AED 400", sla:"1 day", st:"active", selected:true},
+  {n:"Medical Test (MAF VIP)", c:"Visa · Medical · VIP", v:"MAF", va:1, ctry:"AE", jur:"Dubai", g:"AED 480", ve:"AED 100", a:"AED 120", t:"AED 700", sla:"1 day", st:"active"},
+  {n:"Visa Stamping — Employee (Cosmo)", c:"Visa · Stamping", v:"Cosmo", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 625", ve:"AED 175", a:"AED 100", t:"AED 900", sla:"1 day", st:"active"},
+  {n:"Emirates ID Application (Twaiba)", c:"Visa · Emirates ID", v:"Twaiba", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 370", ve:"AED 50", a:"AED 80", t:"AED 500", sla:"4 days", st:"active"},
+];
+
+const flagOf = c => ({AE:"🇦🇪", IN:"🇮🇳", SA:"🇸🇦"})[c] || "🌐";
+const ctryName = c => ({AE:"UAE", IN:"India", SA:"KSA"})[c] || c;
+const pillClass = st => ({active:"pill pill-success", inactive:"pill pill-neutral", price:"pill pill-info"})[st];
+const pillLabel = st => ({active:"Active", inactive:"Inactive", price:"Price Updated"})[st];
+
+const tbody = document.getElementById('rows');
+ROWS.forEach((r) => {
+  const tr = document.createElement('tr');
+  if (r.selected) tr.classList.add('selected');
+  tr.innerHTML = `
+    <td>
+      <div class="cell-primary">${r.n}</div>
+      <div class="cell-sub">${r.c}</div>
+    </td>
+    <td><span class="vendor-dot ${r.va ? 'dot-active' : 'dot-inactive'}"></span>${r.v}</td>
+    <td>
+      <div class="flag"><span class="flag-emoji">${flagOf(r.ctry)}</span> <span style="font-size:12px;color:#111827">${ctryName(r.ctry)}</span></div>
+      <div class="cell-sub">${r.jur}</div>
+    </td>
+    <td class="num tnum">${r.g}</td>
+    <td class="num tnum">${r.ve}</td>
+    <td class="num tnum">${r.a}</td>
+    <td class="num tnum" style="font-weight:600;color:#111827">${r.t}</td>
+    <td class="tnum">${r.sla}</td>
+    <td><span class="${pillClass(r.st)}"><span class="pdot"></span>${pillLabel(r.st)}</span></td>
+    <td><button class="iconbtn" style="width:28px;height:28px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></td>`;
+  tbody.appendChild(tr);
+});
+</script>
+
+<script src="svc-shell.js"></script>
+<script>renderSvcShell({crumbs:["Service Catalog","Vendor Items","Medical Test (Bab Al Falah)"]});</script>
+</body>
+</html>

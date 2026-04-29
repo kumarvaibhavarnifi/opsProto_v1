@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>My Pipeline — Arnifi Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="sales.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="My Pipeline — Kanban">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">My Pipeline</div>
+          <div class="page-sub tnum">12 active leads · AED 387,000 pipeline value</div>
+        </div>
+        <div class="page-actions">
+          <div class="viewtoggle">
+            <button class="active">Kanban</button>
+            <button>Table</button>
+          </div>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+            Filter
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            New Lead
+          </button>
+        </div>
+      </div>
+
+      <!-- Action queue strip -->
+      <div class="action-strip">
+        <div class="action-strip-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+          Requires action · 3
+        </div>
+        <div class="action-rows">
+          <div class="action-row">
+            <div class="ar-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="ar-text">
+              <div class="ar-title">Quote pending response &gt; 5 days</div>
+              <div class="ar-sub">Mehta Holdings · EST-00012 · AED 21,450</div>
+            </div>
+            <button class="btn btn-secondary">Follow up</button>
+          </div>
+          <div class="action-row">
+            <div class="ar-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <div class="ar-text">
+              <div class="ar-title">Won lead not handed off to Ops</div>
+              <div class="ar-sub">Allen Wake Studios · IFZA Business · AED 21,450</div>
+            </div>
+            <button class="btn btn-primary">Hand off →</button>
+          </div>
+          <div class="action-row">
+            <div class="ar-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg></div>
+            <div class="ar-text">
+              <div class="ar-title">Stale lead — no activity in 3 days</div>
+              <div class="ar-sub">Aurora Designs FZE · Qualified stage</div>
+            </div>
+            <button class="btn btn-secondary">Update status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanban -->
+      <div class="kanban" id="kanban"></div>
+    </div>
+  </main>
+</div>
+
+<script src="sales-shell.js?v=2"></script>
+<script>
+renderSalesShell({active:"pipeline", crumbs:["Sales","My Pipeline"]});
+
+const card = (c) => `
+  <div class="kcard ${c.rejected ? 'rejected' : ''}">
+    <div class="kcard-top">
+      <div class="kcard-client">${c.client}</div>
+      <div class="kcard-age">${c.age}</div>
+    </div>
+    <div class="kcard-svc">${c.svc}</div>
+    <div class="kcard-bot">
+      <div class="kcard-val tnum">AED ${c.val}</div>
+      ${c.atrisk
+        ? `<div class="age-flag atrisk"><span class="age-dot stale"></span>${c.atrisk}</div>`
+        : `<span class="age-dot ${c.dot}"></span>`}
+    </div>
+    ${c.handoff ? `
+      <div class="handoff-cta">
+        <span>Ready for handoff</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>` : ''}
+  </div>`;
+
+const col = (title, cls, cards, value) => `
+  <div class="kcol ${cls||''}">
+    <div class="kcol-head">
+      <div class="kcol-title">${title}</div>
+      <div class="kcol-count tnum">${cards.length}</div>
+    </div>
+    ${value ? `<div class="kcol-value tnum">${value}</div>` : ''}
+    <div class="kcards">${cards.map(card).join('')}</div>
+  </div>`;
+
+const lostCol = `
+  <div class="kcol lost">
+    <div class="kcol-head"><div class="kcol-title">Lost · 8</div></div>
+  </div>`;
+
+const board = [
+  col('New', '', [
+    {client:'TechFlow LLC', age:'1d', svc:'IFZA Employment Visa Outside', val:'8,400', dot:'fresh'},
+    {client:'Olivia Carter', age:'2d', svc:'Mainland LLC + 2 visas', val:'34,200', dot:'fresh'},
+    {client:'Bright Path Consulting', age:'2d', svc:'IFZA 1 Visa Package', val:'21,450', dot:'fresh'},
+  ], 'AED 64,050'),
+  col('Contacted', '', [
+    {client:'Crescent Bay Trading', age:'4d', svc:'RAKEZ Business License', val:'18,900', dot:'warm'},
+    {client:'Falcon Heights FZE', age:'3d', svc:'Mainland LLC + 5 visas', val:'52,800', dot:'warm', rejected:true},
+    {client:'Vivek Sethi & Assoc.', age:'2d', svc:'IFZA 1 Visa + Saver Plus', val:'24,600', dot:'fresh'},
+    {client:'Maliketh Holdings', age:'5d', svc:'Mainland Activity License', val:'14,300', dot:'warm'},
+  ], 'AED 110,600'),
+  col('Qualified', '', [
+    {client:'Mehta Holdings', age:'10d', svc:'IFZA 1 Visa Package', val:'21,450', dot:'warm'},
+    {client:'Aurora Designs FZE', age:'14d', svc:'ANCFZ 2 Visa', val:'32,900', dot:'stale'},
+  ], 'AED 54,350'),
+  col('Quote Sent', '', [
+    {client:'Allen Wake Studios', age:'5d', svc:'IFZA Business License + 1 Visa', val:'21,450', atrisk:'5d • follow up'},
+    {client:'Noor Capital', age:'2d', svc:'Mainland 1 Visa Activity License', val:'19,800', dot:'fresh'},
+    {client:'Al Maktoum Trading', age:'3d', svc:'MEYDAN FZ Business License', val:'27,400', dot:'warm'},
+  ], 'AED 68,650'),
+  col('Negotiating', '', [
+    {client:'Rohan Mehta Holdings', age:'10d', svc:'IFZA 5-Visa Package + PRO', val:'58,900', atrisk:'10d • stalled'},
+  ], 'AED 58,900'),
+  col('Won', 'won', [
+    {client:'Allen Wake Studios', age:'Today', svc:'IFZA Business License - 1 Visa', val:'21,450', dot:'fresh', handoff:true},
+    {client:'Cosmic Ventures', age:'2d', svc:'RAKEZ Saver Plus + 1 Visa', val:'18,750', dot:'fresh', handoff:true},
+  ], 'AED 40,200'),
+];
+
+document.getElementById('kanban').innerHTML = board.join('') + lostCol;
+</script>
+
+</body>
+</html>

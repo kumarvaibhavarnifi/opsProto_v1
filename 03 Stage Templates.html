@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Service Catalog · Stage Templates — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Stage Templates">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Service Catalog</div>
+          <div class="page-sub">Manage vendor items, services, and workflow templates</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Bulk Import
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            New Template
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab">Vendor Items <span class="count tnum">247</span></div>
+        <div class="tab">Services <span class="count tnum">132</span></div>
+        <div class="tab active">Stage Templates <span class="count tnum">18</span></div>
+      </div>
+
+      <div class="filterbar" style="margin-bottom:16px">
+        <div class="search-input" style="width:280px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <input placeholder="Search templates..." />
+        </div>
+        <button class="filter-pill">Service Type
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill">Stage Count
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill">Total SLA
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-meta">
+          <span class="tnum">5 of 18 templates</span>
+        </div>
+      </div>
+
+      <div class="tmpl-grid" id="tmpl-grid"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const TMPLS = [
+  {name:"Visa — Outside Country", uses:12, type:"Visa Workflow", locale:"Outside Country", total:"~13–17 days", stages:[
+    ["Entry Permit (eVisa)", "2-3 days"],
+    ["Entry Inside UAE", "4-5 days"],
+    ["Medical Test", "1 day"],
+    ["Biometrics", "1 day"],
+    ["Visa Stamping", "1 day"],
+    ["Emirates ID Processing", "4 days"],
+  ]},
+  {name:"Visa — Inside Country", uses:8, type:"Visa Workflow", locale:"Inside UAE", total:"~10–12 days", stages:[
+    ["Entry Permit (eVisa)", "2-3 days"],
+    ["Status Change", "1-2 days"],
+    ["Medical Test", "1 day"],
+    ["Biometrics", "1 day"],
+    ["Visa Stamping", "1 day"],
+    ["Emirates ID Processing", "4 days"],
+  ]},
+  {name:"Attestation — India to UAE", uses:6, type:"Attestation", locale:"India → UAE", total:"~18–22 days", stages:[
+    ["Notary Attestation", "2-3 days"],
+    ["State HRD", "3-4 days"],
+    ["MEA Attestation", "2 days"],
+    ["UAE Embassy", "9-10 days"],
+    ["MOFA UAE", "2-3 days"],
+  ]},
+  {name:"Liquidation — DED Mainland", uses:1, type:"Liquidation", locale:"Dubai Mainland", total:"~88+ days", stages:[
+    ["Liquidator Report", "6 days"],
+    ["CT Filing", "30 days"],
+    ["Publication Notice", "45 days"],
+    ["Board Resolution", "2 days"],
+    ["Bank Closure", "Variable"],
+    ["License Cancellation", "3 days"],
+    ["Final Submission", "2 days"],
+  ]},
+  {name:"Company Setup — Standard Freezone", uses:15, type:"Company Setup", locale:"Freezone", total:"~8–10 days", stages:[
+    ["KYC + Application", "1 day"],
+    ["Initial Approval", "2 days"],
+    ["Legal Document Signing", "1-2 days"],
+    ["License Issuance", "1 day"],
+    ["Establishment Card", "3-4 days"],
+  ]},
+];
+
+const grid = document.getElementById('tmpl-grid');
+TMPLS.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'tmpl-card';
+  const stages = t.stages.map((s,i) => `
+    <div class="timeline-row">
+      <div class="timeline-circle tnum">${i+1}</div>
+      <div class="timeline-name">${s[0]}</div>
+      <span class="timeline-sla tnum">${s[1]}</span>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="tmpl-head">
+      <div>
+        <div class="tmpl-name">${t.name}</div>
+        <div class="tmpl-meta tnum" style="margin-top:2px">Used by ${t.uses} ${t.uses===1?'service':'services'}</div>
+      </div>
+      <button class="iconbtn" style="width:28px;height:28px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+    </div>
+    <div class="tmpl-tags">
+      <span class="chip">${t.type}</span>
+      <span class="chip" style="background:#EEF2FF;color:#1E1B4B">${t.locale}</span>
+      <span class="chip tnum">${t.stages.length} stages</span>
+    </div>
+    <div class="timeline">${stages}</div>
+    <div class="svc-divider"></div>
+    <div class="svc-foot" style="border-top:none;padding-top:0;margin-top:0">
+      <div class="tnum" style="font-size:12px;color:#6B7280">Total: ${t.total}, sequential</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Duplicate
+        </button>
+        <button class="btn btn-secondary btn-sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+          Edit
+        </button>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+</script>
+
+<script src="svc-shell.js"></script>
+<script>renderSvcShell({crumbs:["Service Catalog","Stage Templates"]});</script>
+</body>
+</html>

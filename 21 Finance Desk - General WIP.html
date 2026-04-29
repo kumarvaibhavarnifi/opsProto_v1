@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Finance Desk · General WIP — Arnifi Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="finance.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="21 Finance Desk — General WIP">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Finance Desk</div>
+          <div class="page-sub">Active workflows + reconciliation · Tue, Jan 28, 2026</div>
+        </div>
+        <div class="page-actions">
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Jan 1 – Jan 28, 2026
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            New Invoice
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TABS                                          -->
+      <!-- ============================================ -->
+      <div class="tabs">
+        <div class="tab active">General Finance WIP <span class="count">47</span></div>
+        <div class="tab">Billimoria Pipeline <span class="count">12</span></div>
+        <div class="tab">SGC Pipeline <span class="count">8</span></div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- STATS BANNER                                  -->
+      <!-- ============================================ -->
+      <div class="fin-stats">
+        <div class="fin-stat">
+          <div class="lab">Outstanding</div>
+          <div class="val tnum">AED 487,300</div>
+          <div class="delta">across 23 invoices</div>
+        </div>
+        <div class="fin-stat warn">
+          <div class="lab">Overdue</div>
+          <div class="val tnum">AED 92,650</div>
+          <div class="delta down">5 invoices · avg 6d late</div>
+        </div>
+        <div class="fin-stat">
+          <div class="lab">Reconciled this month</div>
+          <div class="val tnum">AED 1.24M</div>
+          <div class="delta up">+18% vs Dec</div>
+        </div>
+        <div class="fin-stat danger">
+          <div class="lab">Orphaned CCRs</div>
+          <div class="val tnum">2</div>
+          <div class="delta down">AED 30,800 unmatched</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- FILTER BAR                                    -->
+      <!-- ============================================ -->
+      <div class="filterbar">
+        <div class="fb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <span>Search by client, order ID, invoice number…</span>
+        </div>
+        <button class="fb-select"><span class="lbl">Type:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Status:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Due:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Currency:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Assignee:</span> Mira Al Zaabi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 2-COLUMN: TABLE + RECONCILIATION PANEL        -->
+      <!-- ============================================ -->
+      <div class="fin-grid">
+
+        <!-- ====== LEFT: WIP TABLE ====== -->
+        <div class="fin-table-wrap">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Type</th>
+                <th class="num">Amount</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th>Assignee</th>
+                <th class="num"></th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- 1. TechFlow LLC — Awaiting Payment -->
+              <tr>
+                <td><span class="ord-id">SO-00148</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00118</div></td>
+                <td><span class="client-nm">TechFlow LLC</span><span class="sub">Mainland · UAE</span></td>
+                <td><span class="svc-name">IFZA Business License – 1 Visa</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">21,450.00</span></span></td>
+                <td class="due"><div>Jan 30</div><div class="ds">2d</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions">
+                  <div class="row-actions-inline">
+                    <button class="miniact">View</button>
+                    <button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 2. Allen Wake — Paid -->
+              <tr>
+                <td><span class="ord-id">SO-00149</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">PI-00033</div></td>
+                <td><span class="client-nm">Allen Wake Studios</span><span class="sub">UAE</span></td>
+                <td><span class="svc-name">IFZA Business License – 1 Visa – 1 Year</span></td>
+                <td><span class="type-pill pi">PI</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">18,750.00</span></span></td>
+                <td class="due"><div>Jan 25</div><div class="ds">Paid Jan 24</div></td>
+                <td><span class="fst paid">Paid</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 3. Mehta Holdings — Overdue 5d -->
+              <tr class="row-warn">
+                <td><span class="ord-id">SO-00150</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00109</div></td>
+                <td><span class="client-nm">Mehta Holdings</span><span class="sub">DMCC · UAE</span></td>
+                <td><span class="svc-name">IFZA Investor Visa</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">24,200.00</span></span></td>
+                <td class="due over"><div>Jan 20</div><div class="ds">5d overdue</div></td>
+                <td><span class="fst overdue">Overdue</span></td>
+                <td><div class="who"><div class="av rk">RK</div><span class="nm">Rajesh Kumar</span></div></td>
+                <td class="actions">
+                  <div class="row-actions-inline">
+                    <button class="miniact primary">Send reminder</button>
+                    <button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 4. Olivia Carter — Awaiting -->
+              <tr>
+                <td><span class="ord-id">SO-00151</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">PI-00034</div></td>
+                <td><span class="client-nm">Olivia Carter Consulting</span><span class="sub">UAE</span></td>
+                <td><span class="svc-name">RAKEZ 1 Visa Package</span></td>
+                <td><span class="type-pill pi">PI</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">15,800.00</span></span></td>
+                <td class="due"><div>Jan 28</div><div class="ds" style="color:#92400E;font-weight:600">Today</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 5. Noor Capital — Reconciled -->
+              <tr>
+                <td><span class="ord-id">SO-00152</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00110</div></td>
+                <td><span class="client-nm">Noor Capital</span><span class="sub">DMCC · UAE</span></td>
+                <td><span class="svc-name">DMCC Jump Start Package</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">32,500.00</span></span></td>
+                <td class="due"><div>Jan 22</div><div class="ds">Recon Jan 23</div></td>
+                <td><span class="fst reconciled">Reconciled</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 6. CCR-00037 — ORPHAN -->
+              <tr class="row-danger">
+                <td><span class="ord-id orphan">CCR-00037</span><div class="sub" style="font-size:11px;color:#991B1B;margin-top:2px;font-weight:600">No matching SO</div></td>
+                <td><span class="client-nm" style="color:#991B1B">— unmatched —</span><span class="sub">Bank deposit ref: 4456-2231</span></td>
+                <td><span class="svc-name" style="color:#9CA3AF">—</span></td>
+                <td><span class="type-pill ccr">CCR</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">12,300.00</span></span></td>
+                <td class="due"><div>Jan 22</div><div class="ds">Received</div></td>
+                <td><span class="fst match">Awaiting Match</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions">
+                  <div class="row-actions-inline">
+                    <button class="miniact danger">Investigate</button>
+                    <button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 7. Vivek Sethi — Awaiting -->
+              <tr>
+                <td><span class="ord-id">SO-00154</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00112</div></td>
+                <td><span class="client-nm">Vivek Sethi & Associates</span><span class="sub">RAKEZ · UAE</span></td>
+                <td><span class="svc-name">RAKEZ Biz Saver Plus One – 1 Visa</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">14,650.00</span></span></td>
+                <td class="due"><div>Feb 5</div><div class="ds">8d</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 8. Crescent Bay — Paid -->
+              <tr>
+                <td><span class="ord-id">SO-00155</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00113</div></td>
+                <td><span class="client-nm">Crescent Bay Capital</span><span class="sub">SHAMS · UAE</span></td>
+                <td><span class="svc-name">SHAMS Standard Package – 1 Visa</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">17,900.00</span></span></td>
+                <td class="due"><div>Jan 27</div><div class="ds">Paid Jan 26</div></td>
+                <td><span class="fst paid">Paid</span></td>
+                <td><div class="who"><div class="av rk">RK</div><span class="nm">Rajesh Kumar</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 9. Maliketh — Overdue 1d -->
+              <tr class="row-warn">
+                <td><span class="ord-id">SO-00156</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">PI-00035</div></td>
+                <td><span class="client-nm">Maliketh Industries</span><span class="sub">Mainland · UAE</span></td>
+                <td><span class="svc-name">Dubai Mainland Standard Activity License</span></td>
+                <td><span class="type-pill pi">PI</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">28,400.00</span></span></td>
+                <td class="due over"><div>Jan 27</div><div class="ds">1d overdue</div></td>
+                <td><span class="fst overdue">Overdue</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact primary">Send reminder</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 10. Aurora Designs — Awaiting -->
+              <tr>
+                <td><span class="ord-id">SO-00157</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00115</div></td>
+                <td><span class="client-nm">Aurora Designs FZE</span><span class="sub">ANCFZ · UAE</span></td>
+                <td><span class="svc-name">ANCFZ Business License – 2 Visa – 1 Year</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">38,750.00</span></span></td>
+                <td class="due"><div>Feb 8</div><div class="ds">11d</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av rk">RK</div><span class="nm">Rajesh Kumar</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 11. Bright Path — Cancelled -->
+              <tr class="row-cancel">
+                <td><span class="ord-id">SO-00158</span><div class="sub" style="font-size:11px;color:#9CA3AF;margin-top:2px">PI-00036 (void)</div></td>
+                <td><span class="client-nm">Bright Path Logistics</span><span class="sub">JAFZA · UAE</span></td>
+                <td><span class="svc-name">JAFZA Trading License – 0 Visa</span></td>
+                <td><span class="type-pill pi" style="opacity:0.6">PI</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">26,300.00</span></span></td>
+                <td class="due"><div>Jan 26</div><div class="ds">Voided Jan 25</div></td>
+                <td><span class="fst cancelled">Cancelled</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 12. Falcon Heights — Reconciled -->
+              <tr>
+                <td><span class="ord-id">SO-00159</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00116</div></td>
+                <td><span class="client-nm">Falcon Heights Trading</span><span class="sub">Innovation City · UAE</span></td>
+                <td><span class="svc-name">Innovation City License Seed – 1 Visa</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">19,950.00</span></span></td>
+                <td class="due"><div>Feb 1</div><div class="ds">Recon Jan 28</div></td>
+                <td><span class="fst reconciled">Reconciled</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 13. TechFlow VAT recurring -->
+              <tr>
+                <td><span class="ord-id">SO-00148</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00117</div></td>
+                <td><span class="client-nm">TechFlow LLC</span><span class="sub">Recurring · monthly</span></td>
+                <td><span class="svc-name">VAT Filing — Small Company</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">AED</span><span class="val">4,200.00</span></span></td>
+                <td class="due"><div>Jan 31</div><div class="ds">3d</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av fin">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 14. Al Maktoum — KSA SAR -->
+              <tr>
+                <td><span class="ord-id">SO-00160</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">INV-00119</div></td>
+                <td><span class="client-nm">Al Maktoum Trading</span><span class="sub">Riyadh · KSA</span></td>
+                <td><span class="svc-name">MISA Foreign Investment License</span></td>
+                <td><span class="type-pill inv">Invoice</span></td>
+                <td class="num"><span class="amt"><span class="cur">SAR</span><span class="val">45,000.00</span></span></td>
+                <td class="due"><div>Feb 3</div><div class="ds">6d</div></td>
+                <td><span class="fst awaiting">Awaiting Payment</span></td>
+                <td><div class="who"><div class="av km">KM</div><span class="nm">Karthik Menon</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 15. Rohan Mehta KSA — Paid -->
+              <tr>
+                <td><span class="ord-id">SO-00161</span><div class="sub" style="font-size:11px;color:#6B7280;margin-top:2px">PI-00037</div></td>
+                <td><span class="client-nm">Rohan Mehta Ventures</span><span class="sub">Jeddah · KSA</span></td>
+                <td><span class="svc-name">IQAMA Issuance — Employment</span></td>
+                <td><span class="type-pill pi">PI</span></td>
+                <td class="num"><span class="amt"><span class="cur">SAR</span><span class="val">18,500.00</span></span></td>
+                <td class="due"><div>Jan 29</div><div class="ds">Paid Jan 27</div></td>
+                <td><span class="fst paid">Paid</span></td>
+                <td><div class="who"><div class="av km">KM</div><span class="nm">Karthik Menon</span></div></td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+            </tbody>
+          </table>
+          <div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6B7280;border-top:1px solid #E5E7EB;background:#FAFBFC">
+            <div>Showing 15 of 47</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <button class="miniact" style="height:26px;padding:0 8px;font-size:11px;border-radius:5px;border:1px solid #D1D5DB;background:#fff">Prev</button>
+              <span class="tnum">1 / 4</span>
+              <button class="miniact" style="height:26px;padding:0 8px;font-size:11px;border-radius:5px;border:1px solid #D1D5DB;background:#fff">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== RIGHT: RECONCILIATION PANEL ====== -->
+        <aside class="recon-panel">
+          <div class="recon-head">
+            <div class="recon-title">Reconciliation Alerts</div>
+            <div class="recon-sub">Items needing attention</div>
+          </div>
+
+          <!-- Urgent: orphaned CCRs -->
+          <div class="alert-card urgent">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">2 Cash Collections orphaned</div>
+              <div class="ac"><code>CCR-00037</code> (AED 12,300) and <code>CCR-00038</code> (AED 18,500) have no matching PI / SO.</div>
+              <div class="actrow">
+                <button class="miniact danger">Investigate</button>
+                <button class="miniact">Snooze</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warn: 5 PIs unpaid > 7d -->
+          <div class="alert-card warn">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">5 PIs unpaid &gt; 7 days</div>
+              <div class="ac">Reminder due to:</div>
+              <ul class="mini-list">
+                <li>Mehta Holdings <code>PI-00029</code></li>
+                <li>Maliketh Industries <code>PI-00035</code></li>
+                <li>Aurora Designs <code>PI-00031</code></li>
+                <li>Vivek Sethi <code>PI-00030</code></li>
+                <li>Bright Path <code>PI-00028</code></li>
+              </ul>
+              <div class="actrow">
+                <button class="miniact primary">Send reminder · all</button>
+                <button class="miniact">Review</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warn: 1 invoice not sent -->
+          <div class="alert-card warn">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">1 invoice generated, not sent</div>
+              <div class="ac"><code>INV-00121</code> drafted Jan 25 (Crescent Bay Capital · AED 8,400) — never delivered to client.</div>
+              <div class="actrow">
+                <button class="miniact primary">Send now</button>
+                <button class="miniact">Open</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warn: Zoho sync errors -->
+          <div class="alert-card warn">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.7 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">3 Zoho sync errors</div>
+              <div class="ac">Last sync attempt 2h ago. Items affected: <code>INV-00118</code>, <code>INV-00115</code>, <code>PI-00033</code>.</div>
+              <div class="actrow">
+                <button class="miniact">View errors</button>
+                <button class="miniact">Retry sync</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success: 12 reconciled -->
+          <div class="alert-card success">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">12 reconciled today</div>
+              <div class="ac">Total <code>AED 287,400</code> matched to bank statement and posted to Zoho.</div>
+              <div class="actrow">
+                <button class="miniact">View log</button>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="finance-shell.js"></script>
+<script>renderFinanceShell({active:"desk", crumbs:["Finance","Desk","General WIP"]});</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Visa Workspace · Renewals — Arnifi Visa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="visa.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="18 Visa Workspace — Renewals Calendar">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <div class="page-title">Visa Workspace</div>
+          <div class="page-sub">42 renewals across the next 4 months · 8 due in January</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Sync to calendar
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            Bulk renewal email
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab">New Orders <span class="count">23</span></div>
+        <div class="tab active">Renewals <span class="count">42</span></div>
+        <div class="tab">Passport Expiry Watchlist <span class="count" style="background:#FEE2E2;color:#991B1B">12</span></div>
+      </div>
+
+      <div class="filterbar">
+        <div class="fb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <span>Search by client, holder name…</span>
+        </div>
+        <div class="segctl">
+          <button class="active">Both</button>
+          <button>Iqama</button>
+          <button>Visa</button>
+          <button>MISA</button>
+        </div>
+        <button class="fb-select"><span class="lbl">Jurisdiction:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Assigned:</span> Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- CALENDAR (4 months)                          -->
+      <!-- ============================================ -->
+      <div class="cal-wrap">
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <span class="lg"><span class="sw zero"></span>0 renewals</span>
+          <span class="lg"><span class="sw green"></span>1–2</span>
+          <span class="lg"><span class="sw amber"></span>3–4</span>
+          <span class="lg"><span class="sw red"></span>5+ or breached</span>
+          <span style="margin-left:auto">Today: Jan 28, 2026 · Click any cell to view that day's renewals</span>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- RENEWALS THIS MONTH                          -->
+      <!-- ============================================ -->
+      <div class="section-head" style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 10px">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#6B7280">Renewals due this month — January 2026</div>
+        <div style="font-size:12px;color:#6B7280">8 renewals · 5 with auto-reminders sent</div>
+      </div>
+
+      <div class="renewals-table-wrap">
+        <table class="renewals-table tnum">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Renewal Type</th>
+              <th>Due Date</th>
+              <th>Days Until</th>
+              <th>Assigned POC</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Mehta Holdings</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">R. Mehta · DMCC</div>
+              </td>
+              <td><span class="tagchip dmcc">Visa Renewal</span></td>
+              <td>Jan 30, 2026</td>
+              <td><span class="days-pill urgent">2 days</span></td>
+              <td>
+                <div class="poc-chip"><div class="av av-fa" style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><div style="font-size:12px">Priya S. (me)</div></div>
+              </td>
+              <td><span class="watch-status awaiting">Awaiting client</span>
+                <div class="auto-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Auto-reminder sent 7 days ago</div>
+              </td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send</button>
+                  <button class="miniact primary">Mark started</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Riyadh Trading Co.</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">A. Al-Sayed · KSA</div>
+              </td>
+              <td><span class="tagchip ksa">Iqama Renewal</span></td>
+              <td>Feb 02, 2026</td>
+              <td><span class="days-pill urgent">5 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><span style="font-size:12px">Priya S. (me)</span></div>
+              </td>
+              <td><span class="watch-status sent">Email sent</span>
+                <div class="auto-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Auto-reminder sent 14 days ago</div>
+              </td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact">Follow up</button>
+                  <button class="miniact primary">Mark started</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Bright Path Ltd</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">3 visa holders · IFZA</div>
+              </td>
+              <td><span class="tagchip ifza">Visa Renewal</span></td>
+              <td>Feb 08, 2026</td>
+              <td><span class="days-pill soon">11 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#7C3AED;color:#fff;font-size:10px;font-weight:600">RK</div><span style="font-size:12px">Rajiv Kumar</span></div>
+              </td>
+              <td><span class="watch-status progress">Renewal in progress</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact">Reassign</button>
+                  <button class="miniact">Open</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Pinnacle Trading FZE</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">2 visa holders · DMCC</div>
+              </td>
+              <td><span class="tagchip dmcc">Visa Renewal</span></td>
+              <td>Feb 14, 2026</td>
+              <td><span class="days-pill soon">17 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><span style="font-size:12px">Priya S. (me)</span></div>
+              </td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send</button>
+                  <button class="miniact">Mark started</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Jeddah Distributors</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">M. Hassan · KSA MISA</div>
+              </td>
+              <td><span class="tagchip ksa">MISA Renewal</span></td>
+              <td>Feb 18, 2026</td>
+              <td><span class="days-pill soon">21 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><span style="font-size:12px">Priya S. (me)</span></div>
+              </td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Crescent Bay Co.</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">1 visa holder · KSA</div>
+              </td>
+              <td><span class="tagchip ksa">Iqama Renewal</span></td>
+              <td>Feb 22, 2026</td>
+              <td><span class="days-pill ok">25 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#7C3AED;color:#fff;font-size:10px;font-weight:600">RK</div><span style="font-size:12px">Rajiv Kumar</span></div>
+              </td>
+              <td><span class="watch-status sent">Email sent</span>
+                <div class="auto-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Auto-reminder sent 2 days ago</div>
+              </td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact">Follow up</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Allen Wake Studios</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">D. Wake · IFZA Investor</div>
+              </td>
+              <td><span class="tagchip ifza">Visa Renewal</span></td>
+              <td>Feb 25, 2026</td>
+              <td><span class="days-pill ok">28 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><span style="font-size:12px">Priya S. (me)</span></div>
+              </td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Saffron Capital DMCC</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">4 visa holders · DMCC</div>
+              </td>
+              <td><span class="tagchip dmcc">Visa Renewal</span></td>
+              <td>Mar 04, 2026</td>
+              <td><span class="days-pill ok">35 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0E7490;color:#fff;font-size:10px;font-weight:600">PS</div><span style="font-size:12px">Priya S. (me)</span></div>
+              </td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send</button>
+                  <button class="miniact">Reassign</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight:500">Velvet Bloom Boutique</div>
+                <div style="font-size:11px;color:#6B7280;margin-top:2px">N. Begum · Mainland</div>
+              </td>
+              <td><span class="tagchip mainland">Visa Renewal</span></td>
+              <td>Mar 11, 2026</td>
+              <td><span class="days-pill ok">42 days</span></td>
+              <td>
+                <div style="display:inline-flex;align-items:center;gap:6px"><div style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#7C3AED;color:#fff;font-size:10px;font-weight:600">RK</div><span style="font-size:12px">Rajiv Kumar</span></div>
+              </td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td>
+                <div class="row-actions-inline">
+                  <button class="miniact">Send</button>
+                  <button class="miniact">Reassign</button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="visa-shell.js"></script>
+<script>
+  renderVisaShell({ active: 'workspace', crumbs: ['Visa Workspace', 'Renewals'] });
+
+  // ----- Calendar generator -----
+  // Months: Jan 2026 (idx 0) … Apr 2026 (idx 3). Today = Jan 28, 2026.
+  // Counts per (monthIdx, day): 0 (gray), 1-2 (green), 3-4 (amber), 5+ (red)
+  const months = [
+    { name: 'January 2026', total: 8, year: 2026, m: 0, today: 28 },
+    { name: 'February 2026', total: 14, year: 2026, m: 1 },
+    { name: 'March 2026', total: 11, year: 2026, m: 2 },
+    { name: 'April 2026', total: 9, year: 2026, m: 3 },
+  ];
+
+  // Hand-curated counts — mirror the table data + extras for realism
+  // Format: { day: count }
+  const data = {
+    0: { 30: 1 },                                      // Jan: Mehta Jan 30
+    1: { 2: 2, 8: 3, 14: 5, 18: 1, 22: 1, 25: 4, 27: 2 }, // Feb: variety incl. red Feb 14
+    2: { 4: 2, 11: 3, 17: 1, 19: 4, 24: 1 },            // Mar
+    3: { 2: 1, 9: 2, 15: 3, 22: 1, 28: 2 },             // Apr
+  };
+
+  function bucket(c) {
+    if (!c) return 'zero';
+    if (c >= 5) return 'red';
+    if (c >= 3) return 'amber';
+    return 'green';
+  }
+
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function startDow(y, m) { return new Date(y, m, 1).getDay(); } // 0=Sun
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = months.map((mo, mi) => {
+    const dim = daysInMonth(mo.year, mo.m);
+    const start = startDow(mo.year, mo.m);
+    let cells = '';
+    for (let i = 0; i < start; i++) cells += '<div class="cal-day empty"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const c = data[mi]?.[d] || 0;
+      const cls = bucket(c);
+      const isToday = mo.today === d ? ' today' : '';
+      cells += `<div class="cal-day ${cls}${isToday}">
+        <span class="d">${d}</span>
+        ${c ? `<span class="ct">${c}</span>` : ''}
+      </div>`;
+    }
+    const dow = ['S','M','T','W','T','F','S'].map(x => `<span>${x}</span>`).join('');
+    return `<div class="cal-month">
+      <div class="cal-month-head"><span class="mo">${mo.name}</span><span class="ct">${mo.total} renewals</span></div>
+      <div class="cal-dow">${dow}</div>
+      <div class="cal-days">${cells}</div>
+    </div>`;
+  }).join('');
+</script>
+</body>
+</html>

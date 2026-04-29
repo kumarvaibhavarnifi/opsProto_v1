@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ops Manager Console — Coming in V2 — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+<style>
+  .stub-wrap { max-width: 760px; margin: 32px auto; padding: 32px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; }
+  .stub-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
+  .stub-h { font-size: 22px; font-weight: 700; color: #111827; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .stub-sub { font-size: 14px; color: #4B5563; line-height: 1.55; margin-bottom: 24px; }
+  .stub-section { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #F1F3F6; }
+  .stub-section:last-of-type { border-bottom: none; }
+  .stub-section h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6B7280; margin: 0 0 10px; }
+  .stub-section p { font-size: 13px; color: #4B5563; line-height: 1.55; margin: 0 0 8px; }
+  .stub-section ul { font-size: 13px; color: #4B5563; line-height: 1.6; padding-left: 20px; margin: 0; }
+  .stub-section ul li { margin-bottom: 4px; }
+  .stub-cta-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .stub-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .stub-cta.primary { background: #1E1B4B; color: #fff; }
+  .stub-cta.primary:hover { background: #2D2A5C; }
+  .stub-cta.secondary { background: #fff; color: #111827; border: 1px solid #D1D5DB; }
+  .stub-cta.secondary:hover { background: #F9FAFB; border-color: #1E1B4B; color: #1E1B4B; }
+  .stub-cta svg { width: 14px; height: 14px; }
+  .stub-mock { background: #FAFBFC; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; }
+  .stub-mock-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; color: #4B5563; }
+  .stub-mock-row + .stub-mock-row { border-top: 1px dashed #E5E7EB; }
+  .stub-mock-row .v { font-weight: 600; color: #111827; font-feature-settings: 'tnum'; }
+</style>
+</head>
+<body>
+
+<div class="app" data-screen-label="Ops Manager Console — V2 stub">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <div class="stub-wrap">
+        <span class="stub-tag">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+          V2 Placeholder
+        </span>
+        <h1 class="stub-h">Ops Manager Console — Coming in V2</h1>
+        <div class="stub-sub">
+          The full Ops Manager workspace (3 screens) was scoped in the original 7-day plan but deferred to V2 to ship the prototype on time. For Journey 5 (escalation chain), the prototype routes through <strong>Sales Manager Console</strong> as the manager touchpoint and surfaces the same escalation in <strong>Top Management → Leadership Console</strong>.
+        </div>
+
+        <div class="stub-section">
+          <h3>Persona Context</h3>
+          <p><strong>Vikram Joshi · Operations Manager</strong> — runs a team of 5–15 Ops Executives. Doesn't execute stages himself; monitors team load, intervenes on SLA risks, approves auto-assignment overrides, handles escalations.</p>
+          <p>Used 1–2 hours per day, mostly between morning standup and end-of-day review.</p>
+        </div>
+
+        <div class="stub-section">
+          <h3>Planned V2 Screens</h3>
+          <ul>
+            <li><strong>Ops Console Home</strong> — 3 tiles (Team Load · Auto-Assignment Monitor · SLA Risk) + full-width WIP grid</li>
+            <li><strong>Auto-Assignment Detail</strong> — last 50 assignments, success/override/failure breakdown, manual override flow</li>
+            <li><strong>SLA Risk Heatmap</strong> — 8 execs × 30 days, drill-in tooltips, intervene actions</li>
+          </ul>
+        </div>
+
+        <div class="stub-section">
+          <h3>What's available now</h3>
+          <div class="stub-mock">
+            <div class="stub-mock-row"><span>Currently active stages across team</span><span class="v" id="m-stages">—</span></div>
+            <div class="stub-mock-row"><span>Open escalations Vikram owns</span><span class="v" id="m-esc">—</span></div>
+            <div class="stub-mock-row"><span>Breached stages this week</span><span class="v" id="m-breach">—</span></div>
+            <div class="stub-mock-row"><span>Auto-assignment success rate</span><span class="v">92% (last 24h)</span></div>
+          </div>
+        </div>
+
+        <div class="stub-cta-row">
+          <a href="23 Leadership Console.html" class="stub-cta primary">
+            Continue to Leadership Console
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="25 SLA Compliance Detail.html" class="stub-cta secondary">
+            See SLA detail (Director view)
+          </a>
+          <a href="index.html" class="stub-cta secondary">
+            Back to navigator
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  // Pull live counts from app state once it loads
+  (function () {
+    function refresh() {
+      if (!window.appState) return;
+      const stages = appState.get('stages') || [];
+      const escalations = appState.get('escalations') || [];
+      const live = stages.filter(s => !s.deletedAt && s.status !== 'completed');
+      const breached = stages.filter(s => s.slaBucket === 'breached');
+      const vikramEsc = escalations.filter(e => e.ownerId === 'u_vj' && !e.deletedAt);
+      const m1 = document.getElementById('m-stages');
+      const m2 = document.getElementById('m-esc');
+      const m3 = document.getElementById('m-breach');
+      if (m1) m1.textContent = live.length + ' stages';
+      if (m2) m2.textContent = vikramEsc.length;
+      if (m3) m3.textContent = breached.length;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh);
+    else refresh();
+  })();
+</script>
+
+<script src="ops-mgr-shell.js"></script>
+<script>renderOpsMgrShell({crumbs:["Operations","Manager Console"]});</script>
+</body>
+</html>

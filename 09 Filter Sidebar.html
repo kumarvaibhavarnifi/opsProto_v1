@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>My Stages · Filter Sidebar — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=1777375140311" />
+<style>
+.filter-side{position:fixed;top:0;right:0;height:100vh;width:380px;background:#fff;border-left:1px solid #E5E7EB;box-shadow:-12px 0 32px rgba(15,23,42,.08);z-index:60;display:flex;flex-direction:column}
+.fs-head{padding:18px 20px;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;gap:10px}
+.fs-head h3{margin:0;font-size:16px;font-weight:700;color:#0F172A}
+.fs-body{flex:1;overflow:auto;padding:8px 0}
+.fs-grp{padding:14px 20px;border-bottom:1px solid #F1F5F9}
+.fs-grp h5{margin:0 0 10px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;display:flex;align-items:center}
+.fs-grp h5 .clear{margin-left:auto;font-weight:500;text-transform:none;letter-spacing:0;color:#1E1B4B;cursor:pointer;font-size:11px}
+.fs-opt{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;color:#1F2937;cursor:pointer}
+.fs-opt .count{margin-left:auto;font-size:12px;color:#6B7280;font-variant-numeric:tabular-nums}
+.fs-opt:hover{color:#0F172A}
+.cb-line{width:16px;height:16px;border-radius:4px;border:1.5px solid #CBD5E1;display:inline-flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+.cb-line.on{background:#1E1B4B;border-color:#1E1B4B;color:#fff}
+.fs-foot{padding:14px 20px;border-top:1px solid #E5E7EB;display:flex;gap:8px;background:#FAFAFA}
+.fs-search{position:relative;margin-bottom:8px}
+.fs-search input{width:100%;height:30px;border:1px solid #E5E7EB;border-radius:6px;padding:0 10px;font-size:12px;font-family:inherit;background:#fff}
+.activef{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;border-bottom:1px solid #E5E7EB;background:#FAFAFA}
+.afchip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;background:#fff;border:1px solid #E5E7EB;border-radius:999px;font-size:11px;color:#374151}
+.afchip .x{color:#9CA3AF;cursor:pointer}
+.color-dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+</style>
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Filter Sidebar overlay" id="app-bg"></div>
+
+<div class="drawer-overlay" style="background:rgba(15,23,42,.25)"></div>
+<aside class="filter-side" role="dialog" aria-label="Filter stages">
+  <div class="fs-head">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1B4B" stroke-width="2"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+    <h3>Filter Stages</h3>
+    <button class="iconbtn" style="margin-left:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button>
+  </div>
+
+  <div class="activef">
+    <span class="afchip"><span class="color-dot" style="background:#DC2626"></span>Breached <span class="x">×</span></span>
+    <span class="afchip"><span class="color-dot" style="background:#F59E0B"></span>At Risk <span class="x">×</span></span>
+    <span class="afchip">Vendor: Bab Al Falah <span class="x">×</span></span>
+    <span class="afchip" style="border-style:dashed;color:#1E1B4B;cursor:pointer">+ saved view…</span>
+  </div>
+
+  <div class="fs-body">
+
+    <div class="fs-grp">
+      <h5>SLA Status <span class="clear">Clear</span></h5>
+      <label class="fs-opt"><span class="cb-line on"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-dot" style="background:#DC2626"></span>Breached <span class="count">3</span></label>
+      <label class="fs-opt"><span class="cb-line on"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-dot" style="background:#F59E0B"></span>At Risk <span class="count">20</span></label>
+      <label class="fs-opt"><span class="cb-line"></span><span class="color-dot" style="background:#10B981"></span>On Track <span class="count">15</span></label>
+      <label class="fs-opt"><span class="cb-line"></span><span class="color-dot" style="background:#6B7280"></span>Blocked <span class="count">5</span></label>
+      <label class="fs-opt"><span class="cb-line"></span><span class="color-dot" style="background:#3B82F6"></span>Ready to Start <span class="count">4</span></label>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Time to Deadline</h5>
+      <label class="fs-opt"><span class="cb-line"></span>Overdue <span class="count">3</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Due Today <span class="count">8</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Due This Week <span class="count">12</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Due Next Week <span class="count">9</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>No Deadline Set <span class="count">5</span></label>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Vendor <span class="clear">Clear</span></h5>
+      <div class="fs-search"><input placeholder="Search vendors…"/></div>
+      <label class="fs-opt"><span class="cb-line on"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Bab Al Falah <span class="count">9</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Cosmo <span class="count">11</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Twaiba <span class="count">7</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Top Mark Global <span class="count">3</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Billimoria <span class="count">2</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Internal <span class="count">15</span></label>
+      <a href="#" style="font-size:12px;color:#1E1B4B;text-decoration:none">Show 4 more…</a>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Service Type</h5>
+      <label class="fs-opt"><span class="cb-line"></span>Visa <span class="count">22</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>License Setup <span class="count">8</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Attestation <span class="count">6</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Tax / VAT <span class="count">5</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Liquidation <span class="count">3</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Legal <span class="count">3</span></label>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Client</h5>
+      <div class="fs-search"><input placeholder="Search clients…"/></div>
+      <label class="fs-opt"><span class="cb-line"></span>TechFlow LLC <span class="count">4</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Mehta Holdings <span class="count">3</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Olivia Carter Consulting <span class="count">2</span></label>
+      <a href="#" style="font-size:12px;color:#1E1B4B;text-decoration:none">Show 28 more…</a>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Stage Type</h5>
+      <label class="fs-opt"><span class="cb-line"></span>Medical Test <span class="count">6</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Visa Stamping <span class="count">5</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Biometrics <span class="count">4</span></label>
+      <label class="fs-opt"><span class="cb-line"></span>Emirates ID <span class="count">4</span></label>
+      <a href="#" style="font-size:12px;color:#1E1B4B;text-decoration:none">Show 12 more…</a>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Assigned To</h5>
+      <label class="fs-opt"><span class="cb-line on"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="avatar" style="width:18px;height:18px;font-size:9px">RI</span>Me (Ripon Islam) <span class="count">47</span></label>
+      <label class="fs-opt"><span class="cb-line"></span><span class="avatar" style="width:18px;height:18px;font-size:9px;background:#7C3AED">PS</span>Priyanka Sharma <span class="count">32</span></label>
+      <label class="fs-opt"><span class="cb-line"></span><span class="avatar" style="width:18px;height:18px;font-size:9px;background:#059669">SK</span>Sana Khan <span class="count">28</span></label>
+    </div>
+
+    <div class="fs-grp">
+      <h5>Show only</h5>
+      <label class="fs-opt"><span class="cb-line"></span>Stages with attachments missing</label>
+      <label class="fs-opt"><span class="cb-line"></span>Stages with unread comments</label>
+      <label class="fs-opt"><span class="cb-line"></span>Stages I created</label>
+    </div>
+
+  </div>
+
+  <div class="fs-foot">
+    <button class="btn btn-ghost btn-sm">Reset all</button>
+    <button class="btn btn-secondary btn-sm" style="margin-left:auto">Save view</button>
+    <button class="btn btn-primary btn-sm">Apply (23 stages)</button>
+  </div>
+</aside>
+
+<script src="ops-shell.js"></script>
+<script src="stages-bg.js"></script>
+<script>
+renderStagesBg();
+renderOpsShell({active:"stages", crumbs:["Operations","My Stages"]});
+</script>
+</body>
+</html>

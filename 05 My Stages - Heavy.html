@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>My Stages — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=1777375140311" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="My Stages — Heavy Day">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <div class="page-title">My Stages</div>
+          <div class="page-sub tnum">47 stages assigned to you · Tue, Jan 28</div>
+        </div>
+        <div class="page-actions">
+          <div class="segment">
+            <button class="active">Today</button>
+            <button>This Week</button>
+            <button>All Active</button>
+          </div>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+            Filter <span style="background:#1E1B4B;color:#fff;font-size:10px;padding:1px 5px;border-radius:999px;font-weight:600">2</span>
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+            Sort: SLA risk
+          </button>
+        </div>
+      </div>
+
+      <div class="banner error">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <div><strong>3 stages breached SLA.</strong> Action required immediately.</div>
+        <a class="right" href="#">View breaches →</a>
+      </div>
+
+      <div id="queue"></div>
+    </div>
+  </main>
+</div>
+
+<script src="ops-shell.js"></script>
+<script>
+renderOpsShell({active:"stages", crumbs:["Operations","My Stages"]});
+
+const ICON = {
+  bldg: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  reassign:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>',
+  kebab:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  chev:'<polyline points="6 9 12 15 18 9"/>',
+};
+const svg = (p, w=14) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+function row(s) {
+  const fillPct = s.urg === 'breached' ? 100 : s.urg === 'atrisk' ? 88 : s.urg === 'ontrack' ? 35 : s.urg === 'blocked' ? 60 : 0;
+  const fillCls = s.urg === 'ready' ? 'ontrack' : s.urg;
+  const labelCls = s.urg;
+  return `
+  <div class="stage-row">
+    <div class="stage-bar ${s.urg}"></div>
+    <div class="stage-main">
+      <div class="stage-name">${s.stage}</div>
+      <div class="stage-ctx">${s.client} · ${s.svc} · Sub-order ${s.sub}</div>
+    </div>
+    <div class="stage-vendor">
+      <div class="vchip ${s.vendor === 'Internal' ? 'internal' : ''}">
+        ${svg(ICON.bldg, 12)}
+        <span>${s.vendor}</span>
+      </div>
+    </div>
+    <div class="stage-deps">
+      ${svg(ICON.link, 12)} <span class="tnum">Stage ${s.stageN}</span>
+    </div>
+    <div class="stage-sla">
+      <div class="sla-track"><div class="sla-fill ${fillCls}" style="width:${fillPct}%"></div></div>
+      <div class="sla-label">
+        <span class="text ${labelCls} tnum">${s.left}</span>
+        <span class="meta tnum">${s.deadline || ''}</span>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="iconbtn" title="Mark done">${svg(ICON.check)}</button>
+      <button class="iconbtn" title="Upload doc">${svg(ICON.upload)}</button>
+      <button class="iconbtn" title="Reassign">${svg(ICON.reassign)}</button>
+      <button class="iconbtn danger" title="Escalate">${svg(ICON.alert)}</button>
+    </div>
+    <button class="iconbtn" style="width:28px;height:28px">${svg(ICON.kebab)}</button>
+  </div>`;
+}
+
+function group(opts) {
+  return `
+  <div class="group">
+    <div class="group-head ${opts.cls}">
+      <span class="gname">${opts.title}</span>
+      <span class="gcount tnum">${opts.count}</span>
+      <span class="chev">${svg(ICON.chev,14)}</span>
+    </div>
+    <div class="group-body">
+      ${opts.rows.map(row).join('')}
+      ${opts.more ? `<div class="expand-link">${svg(ICON.chev,12)} + ${opts.more} more</div>` : ''}
+    </div>
+  </div>`;
+}
+
+const breached = [
+  {urg:"breached", stage:"Medical Test", client:"TechFlow LLC", svc:"IFZA Employment Visa Outside", sub:"4 of 9", vendor:"Bab Al Falah", stageN:"3 of 6", left:"2d overdue", deadline:"Due Jan 24"},
+  {urg:"breached", stage:"MEA Attestation", client:"Mehta Holdings", svc:"Attestation India to UAE", sub:"1 of 1", vendor:"Top Mark Global", stageN:"3 of 5", left:"1d overdue", deadline:"Due Jan 25"},
+  {urg:"breached", stage:"License Issuance", client:"Al Maktoum Trading", svc:"MEYDAN FZ Business License", sub:"1 of 4", vendor:"Internal", stageN:"5 of 5", left:"3d overdue", deadline:"Due Jan 23"},
+];
+const today = [
+  {urg:"atrisk", stage:"Visa Stamping", client:"Olivia Carter Consulting", svc:"IFZA Employment Visa Inside", sub:"4 of 6", vendor:"Cosmo", stageN:"5 of 6", left:"4h left", deadline:"Today 4pm"},
+  {urg:"atrisk", stage:"Biometrics", client:"Vivek Sethi & Associates", svc:"RAKEZ Biz Saver Plus One — 1 Visa", sub:"5 of 6", vendor:"Twaiba", stageN:"4 of 6", left:"6h left", deadline:"Today 6pm"},
+  {urg:"atrisk", stage:"Emirates ID Processing", client:"Noor Capital", svc:"Mainland 1 Visa Activity License", sub:"4 of 5", vendor:"Twaiba", stageN:"6 of 6", left:"Tomorrow 10am", deadline:""},
+  {urg:"atrisk", stage:"Entry Permit (eVisa)", client:"Aurora Designs FZE", svc:"ANCFZ 2 Visa", sub:"3 of 9", vendor:"Bab Al Falah", stageN:"1 of 6", left:"Tomorrow 5pm", deadline:""},
+];
+const week = [
+  {urg:"atrisk", stage:"Status Change", client:"Allen Wake Studios", svc:"IFZA Inside", sub:"2 of 6", vendor:"Cosmo", stageN:"2 of 6", left:"2d left", deadline:""},
+  {urg:"atrisk", stage:"Notary Attestation", client:"Maliketh Industries", svc:"Attestation India to UAE", sub:"1 of 1", vendor:"Top Mark Global", stageN:"1 of 5", left:"3d left", deadline:""},
+  {urg:"atrisk", stage:"Initial Approval", client:"Bright Path Logistics", svc:"Dubai Mainland Standard", sub:"1 of 1", vendor:"Internal", stageN:"2 of 5", left:"4d left", deadline:""},
+];
+const ontrack = [
+  {urg:"ontrack", stage:"Visa Stamping", client:"Crescent Bay Capital", svc:"SHAMS Standard 1 Visa", sub:"4 of 6", vendor:"Cosmo", stageN:"5 of 6", left:"5d left", deadline:""},
+  {urg:"ontrack", stage:"Application Submission", client:"Falcon Heights Trading", svc:"IFZA 0 Visa", sub:"1 of 4", vendor:"Internal", stageN:"1 of 5", left:"6d left", deadline:""},
+  {urg:"ontrack", stage:"VAT Filing for Small Company", client:"TechFlow LLC", svc:"VAT Service", sub:"1 of 1", vendor:"Billimoria", stageN:"1 of 1", left:"1d left", deadline:""},
+];
+const blocked = [
+  {urg:"blocked", stage:"Visa Stamping", client:"Olivia Carter Consulting", svc:"IFZA Employment Visa Inside", sub:"4 of 6", vendor:"Cosmo", stageN:"5 of 6", left:"Waiting: Biometrics", deadline:"— blocked"},
+  {urg:"blocked", stage:"Emirates ID", client:"Noor Capital", svc:"Mainland 1 Visa", sub:"4 of 5", vendor:"Twaiba", stageN:"6 of 6", left:"Waiting: Visa Stamping", deadline:"— blocked"},
+  {urg:"blocked", stage:"Final Submission", client:"Mehta Holdings", svc:"Liquidation DED Mainland", sub:"5 of 5", vendor:"Internal", stageN:"7 of 7", left:"Waiting: client signature", deadline:"— blocked"},
+];
+const ready = [
+  {urg:"ready", stage:"Entry Permit (eVisa)", client:"Bright Path Logistics", svc:"IFZA 1 Visa", sub:"3 of 6", vendor:"Internal", stageN:"1 of 6", left:"Ready to start", deadline:""},
+  {urg:"ready", stage:"Notary Attestation", client:"Rohan Mehta Ventures", svc:"Attestation India to UAE", sub:"1 of 1", vendor:"Best Attestation Services", stageN:"1 of 5", left:"Ready to start", deadline:""},
+  {urg:"ready", stage:"VAT Registration", client:"Maliketh Industries", svc:"VAT Setup", sub:"1 of 1", vendor:"Internal", stageN:"1 of 1", left:"Ready to start", deadline:""},
+];
+
+document.getElementById('queue').innerHTML = [
+  group({cls:"breached", title:"Breached", count:3, rows:breached}),
+  group({cls:"atrisk", title:"At Risk — Due Today", count:8, rows:today, more:4}),
+  group({cls:"atrisk-soft", title:"At Risk — Due This Week", count:12, rows:week, more:9}),
+  group({cls:"ontrack", title:"On Track", count:15, rows:ontrack, more:12}),
+  group({cls:"blocked", title:"Blocked / Waiting on Others", count:5, rows:blocked, more:2}),
+  group({cls:"ready", title:"Ready to Start", count:4, rows:ready, more:1}),
+  `<div class="group"><div class="group-head done"><span style="color:#9CA3AF">▶</span><span class="gname" style="color:#6B7280">Completed Today</span><span class="gcount tnum" style="background:#E5E7EB;color:#6B7280">6</span></div></div>`,
+].join('');
+</script>
+</body>
+</html>

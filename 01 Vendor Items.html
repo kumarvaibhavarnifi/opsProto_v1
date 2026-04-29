@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Service Catalog · Vendor Items — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Vendor Items">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+      <!-- Page header -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Service Catalog</div>
+          <div class="page-sub">Manage vendor items, services, and workflow templates</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Bulk Import
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            Add Vendor Item
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab active">Vendor Items <span class="count tnum">247</span></div>
+        <div class="tab">Services <span class="count tnum">132</span></div>
+        <div class="tab">Stage Templates <span class="count tnum">18</span></div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filterbar" style="margin-bottom:12px">
+        <div class="search-input" style="width:320px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <input placeholder="Search vendor items..." />
+        </div>
+        <button class="filter-pill active">Vendor <span class="num tnum">2</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill">Country
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill active">Jurisdiction <span class="num tnum">1</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill">Category
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="filter-pill">Currency
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="filter-meta">
+          <span class="tnum">Showing 25 of 247 items</span>
+          <a href="#">Clear filters</a>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card" style="overflow:hidden">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="min-width:280px">
+                <span class="sortable">Item Name
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                </span>
+              </th>
+              <th style="width:160px">Vendor</th>
+              <th style="width:140px">Country / Jurisdiction</th>
+              <th style="width:110px" class="num"><span class="sortable">Govt Fee
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span></th>
+              <th style="width:110px" class="num">Vendor Fee</th>
+              <th style="width:110px" class="num">Arnifi Fee</th>
+              <th style="width:110px" class="num"><span class="sortable">Total
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span></th>
+              <th style="width:90px">SLA</th>
+              <th style="width:110px">Status</th>
+              <th style="width:40px"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="pagination">
+          <span class="tnum">Showing 1–25 of 247</span>
+          <div class="pages">
+            <button class="page-btn disabled">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <span class="page-ellipsis">…</span>
+            <button class="page-btn">10</button>
+            <button class="page-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const ROWS = [
+  // Attestation
+  {n:"Notary Attestation (India)", c:"Attestation · Personal Documents", v:"Best Attestation Services", va:1, ctry:"IN", jur:"All India", g:"INR 250", ve:"INR 450", a:"INR 100", t:"INR 800", sla:"2-3 days", st:"active"},
+  {n:"MOFA Attestation — Personal Documents", c:"Attestation · UAE", v:"Al-Ahram", va:1, ctry:"AE", jur:"Mainland", g:"AED 150", ve:"AED 200", a:"AED 50", t:"AED 400", sla:"2-3 days", st:"active"},
+  {n:"MEA Attestation", c:"Attestation · India to UAE", v:"Best Attestation Services", va:1, ctry:"IN", jur:"Delhi", g:"INR 200", ve:"INR 350", a:"INR 100", t:"INR 650", sla:"2 days", st:"active"},
+  {n:"UAE Embassy Attestation", c:"Attestation · India", v:"ALTAMIMI", va:1, ctry:"IN", jur:"New Delhi", g:"INR 1,400", ve:"INR 600", a:"INR 200", t:"INR 2,200", sla:"9-10 days", st:"price"},
+  {n:"Power of Attorney — Court Notary", c:"Legal · Notary", v:"ALTAMIMI", va:1, ctry:"AE", jur:"Dubai", g:"AED 320", ve:"AED 0", a:"AED 80", t:"AED 400", sla:"1 day", st:"active"},
+  {n:"Power of Attorney — MOJ Notary", c:"Legal · Ministry of Justice", v:"ALTAMIMI", va:1, ctry:"AE", jur:"Mainland", g:"AED 450", ve:"AED 0", a:"AED 100", t:"AED 550", sla:"1-2 days", st:"active"},
+
+  // Visa
+  {n:"IFZA Annual License Registration Fee", c:"Visa · License", v:"IFZA", va:1, ctry:"AE", jur:"IFZA", g:"AED 12,500", ve:"AED 0", a:"AED 1,250", t:"AED 13,750", sla:"4-5 days", st:"active"},
+  {n:"Medical Test (Bab Al Falah)", c:"Visa · Medical", v:"Bab Al Falah", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 322.50", ve:"AED 0", a:"AED 77.50", t:"AED 400", sla:"1 day", st:"active"},
+  {n:"Medical Test (MAF VIP)", c:"Visa · Medical · VIP", v:"MAF", va:1, ctry:"AE", jur:"Dubai", g:"AED 480", ve:"AED 100", a:"AED 120", t:"AED 700", sla:"1 day", st:"active"},
+  {n:"Visa Stamping — Employee (Cosmo)", c:"Visa · Stamping", v:"Cosmo", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 625", ve:"AED 175", a:"AED 100", t:"AED 900", sla:"1 day", st:"active"},
+  {n:"Visa Stamping — Employee (Twaiba)", c:"Visa · Stamping", v:"Twaiba", va:0, ctry:"AE", jur:"Mainland", g:"AED 625", ve:"AED 200", a:"AED 100", t:"AED 925", sla:"1-2 days", st:"inactive"},
+  {n:"Emirates ID Application (Twaiba)", c:"Visa · Emirates ID", v:"Twaiba", va:1, ctry:"AE", jur:"Mainland + Freezone", g:"AED 370", ve:"AED 50", a:"AED 80", t:"AED 500", sla:"4 days", st:"active"},
+  {n:"Entry Permit eVisa", c:"Visa · Entry", v:"Wadi Ascent", va:1, ctry:"AE", jur:"Federal", g:"AED 1,150", ve:"AED 100", a:"AED 250", t:"AED 1,500", sla:"2-3 days", st:"active"},
+
+  // Company Setup
+  {n:"IFZA License Fee", c:"Company Setup · License", v:"IFZA", va:1, ctry:"AE", jur:"IFZA", g:"AED 12,500", ve:"AED 0", a:"AED 1,200", t:"AED 13,700", sla:"4-5 days", st:"active"},
+  {n:"MEYDAN License Fee", c:"Company Setup · License", v:"Meydan FZ", va:1, ctry:"AE", jur:"MEYDAN FZ", g:"AED 11,000", ve:"AED 0", a:"AED 1,150", t:"AED 12,150", sla:"2-3 days", st:"price"},
+  {n:"ADGM Tech Startup License", c:"Company Setup · License", v:"ADGM", va:1, ctry:"AE", jur:"ADGM", g:"USD 700", ve:"USD 0", a:"USD 200", t:"USD 900", sla:"6-7 days", st:"active"},
+  {n:"RAKEZ Annual Fee", c:"Company Setup · License", v:"RAKEZ", va:1, ctry:"AE", jur:"RAKEZ", g:"AED 6,985", ve:"AED 0", a:"AED 1,000", t:"AED 7,985", sla:"4-5 days", st:"active"},
+  {n:"SHAMS License Fee", c:"Company Setup · License", v:"SHAMS", va:1, ctry:"AE", jur:"SHAMS", g:"AED 5,750", ve:"AED 0", a:"AED 950", t:"AED 6,700", sla:"2-3 days", st:"active"},
+
+  // Legal
+  {n:"NDA Drafting", c:"Legal · Drafting", v:"Billimoria", va:1, ctry:"AE", jur:"All UAE", g:"AED 0", ve:"AED 600", a:"AED 300", t:"AED 900", sla:"2-3 days", st:"active"},
+  {n:"Power of Attorney Drafting", c:"Legal · Drafting", v:"Billimoria", va:1, ctry:"AE", jur:"All UAE", g:"AED 0", ve:"AED 350", a:"AED 150", t:"AED 500", sla:"1-2 days", st:"active"},
+  {n:"Service Agreement Drafting", c:"Legal · Drafting", v:"Saqlain", va:1, ctry:"AE", jur:"All UAE", g:"AED 0", ve:"AED 800", a:"AED 350", t:"AED 1,150", sla:"2-3 days", st:"active"},
+  {n:"Lease Agreement Drafting", c:"Legal · Drafting", v:"Alyah", va:0, ctry:"AE", jur:"All UAE", g:"AED 0", ve:"AED 700", a:"AED 250", t:"AED 950", sla:"2-3 days", st:"inactive"},
+
+  // KSA
+  {n:"IQAMA Issuance", c:"KSA Services · Iqama", v:"Fort Gate", va:1, ctry:"SA", jur:"All KSA", g:"SAR 650", ve:"SAR 200", a:"SAR 150", t:"SAR 1,000", sla:"4-5 days", st:"active"},
+  {n:"MISA FIL Application", c:"KSA Services · MISA", v:"Top Mark Global", va:1, ctry:"SA", jur:"Riyadh", g:"SAR 12,000", ve:"SAR 800", a:"SAR 1,200", t:"SAR 14,000", sla:"19-21 days", st:"active"},
+  {n:"GOSI Compliance Setup", c:"KSA Services · GOSI", v:"Baraa Global", va:1, ctry:"SA", jur:"All KSA", g:"SAR 0", ve:"SAR 750", a:"SAR 250", t:"SAR 1,000", sla:"2-3 days", st:"active"},
+];
+
+const flagOf = c => ({AE:"🇦🇪", IN:"🇮🇳", SA:"🇸🇦"})[c] || "🌐";
+const ctryName = c => ({AE:"UAE", IN:"India", SA:"KSA"})[c] || c;
+
+const pillClass = st => ({active:"pill pill-success", inactive:"pill pill-neutral", price:"pill pill-info"})[st];
+const pillLabel = st => ({active:"Active", inactive:"Inactive", price:"Price Updated"})[st];
+
+const tbody = document.getElementById('rows');
+ROWS.forEach((r, i) => {
+  const selected = i === ROWS.length - 2;
+  const tr = document.createElement('tr');
+  if (selected) tr.classList.add('selected');
+  tr.innerHTML = `
+    <td>
+      <div class="cell-primary">${r.n}</div>
+      <div class="cell-sub">${r.c}</div>
+    </td>
+    <td>
+      <span class="vendor-dot ${r.va ? 'dot-active' : 'dot-inactive'}"></span>${r.v}
+    </td>
+    <td>
+      <div class="flag"><span class="flag-emoji">${flagOf(r.ctry)}</span> <span style="font-size:12px;color:#111827">${ctryName(r.ctry)}</span></div>
+      <div class="cell-sub">${r.jur}</div>
+    </td>
+    <td class="num tnum">${r.g}</td>
+    <td class="num tnum">${r.ve}</td>
+    <td class="num tnum">${r.a}</td>
+    <td class="num tnum" style="font-weight:600;color:#111827">${r.t}</td>
+    <td class="tnum" style="color:#374151">${r.sla}</td>
+    <td>
+      <span class="${pillClass(r.st)}"><span class="pdot"></span>${pillLabel(r.st)}</span>
+    </td>
+    <td>
+      <button class="iconbtn" style="width:28px;height:28px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+    </td>`;
+  tbody.appendChild(tr);
+});
+</script>
+
+<script src="svc-shell.js"></script>
+<script>renderSvcShell({crumbs:["Service Catalog","Vendor Items"]});</script>
+</body>
+</html>

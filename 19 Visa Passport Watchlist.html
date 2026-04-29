@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Visa Workspace · Passport Expiry — Arnifi Visa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="visa.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="19 Visa Workspace — Passport Expiry Watchlist">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <div class="page-title">Visa Workspace</div>
+          <div class="page-sub">Proactive passport monitoring across all active clients</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Configure thresholds
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Bulk renewal email
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab">New Orders <span class="count">23</span></div>
+        <div class="tab">Renewals <span class="count">42</span></div>
+        <div class="tab active">Passport Expiry Watchlist <span class="count" style="background:#FEE2E2;color:#991B1B">12</span></div>
+      </div>
+
+      <div class="filterbar">
+        <div class="fb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <span>Search by client, holder, passport number…</span>
+        </div>
+        <div class="segctl">
+          <button>30 days</button>
+          <button>45 days</button>
+          <button class="active">60 days</button>
+          <button>90 days</button>
+        </div>
+        <button class="fb-select"><span class="lbl">Country:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Status:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TOP STATS BANNER                              -->
+      <!-- ============================================ -->
+      <div class="stats-banner">
+        <div class="stat-tile">
+          <div class="lab">Clients Monitored</div>
+          <div class="val">147</div>
+          <div class="ds">across 5 jurisdictions · 224 visa holders</div>
+        </div>
+        <div class="stat-tile warn">
+          <div class="lab">Expiring within 60 days</div>
+          <div class="val">12</div>
+          <div class="ds">9 with email sent · 3 not yet contacted</div>
+        </div>
+        <div class="stat-tile urgent">
+          <div class="lab">Expiring within 30 days · URGENT</div>
+          <div class="val">3</div>
+          <div class="ds">all require manual outreach within 48h</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- WATCHLIST TABLE                              -->
+      <!-- ============================================ -->
+      <div class="watch-table-wrap">
+        <table class="watch-table tnum">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Visa Holder</th>
+              <th>Passport Expiry</th>
+              <th><span class="sort">Days Until <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></th>
+              <th>Country</th>
+              <th>Last Renewal</th>
+              <th>Recommended Action</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- URGENT — top 3 -->
+            <tr class="urgent">
+              <td>Mehta Holdings</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Rohan Mehta</div><div style="font-size:11px;color:#991B1B">URGENT · &lt; 30 days</div></div></div>
+              </td>
+              <td>Feb 14, 2026</td>
+              <td><span class="days-pill urgent">17 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#FF671F 0 33%,#fff 33% 66%,#046A38 66%)"></span>India</span></td>
+              <td>2018 (8y validity)</td>
+              <td><span class="action-chip danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>Initiate renewal order</span></td>
+              <td><span class="watch-status awaiting">Awaiting client</span></td>
+              <td><div class="row-actions-inline"><button class="miniact primary">Initiate renewal</button></div></td>
+            </tr>
+
+            <tr class="urgent">
+              <td>Bright Path Ltd</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Adaeze Okafor</div><div style="font-size:11px;color:#991B1B">URGENT · &lt; 30 days</div></div></div>
+              </td>
+              <td>Feb 22, 2026</td>
+              <td><span class="days-pill urgent">25 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#008751 50%,#fff 50%)"></span>Nigeria</span></td>
+              <td>Never</td>
+              <td><span class="action-chip danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td><div class="row-actions-inline"><button class="miniact primary">Send email</button></div></td>
+            </tr>
+
+            <tr class="urgent">
+              <td>Falcon Heights</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Yusuf Khan</div><div style="font-size:11px;color:#991B1B">URGENT · &lt; 30 days</div></div></div>
+              </td>
+              <td>Feb 25, 2026</td>
+              <td><span class="days-pill urgent">28 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#01411C 50%,#fff 50%)"></span>Pakistan</span></td>
+              <td>2017 (5y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m21 3-9 9-3-3"/></svg>Follow up — email sent 5d ago</span></td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button><button class="miniact primary">Initiate</button></div></td>
+            </tr>
+
+            <!-- 30-60 days -->
+            <tr>
+              <td>Saffron Capital DMCC</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Karim El-Sayed</div><div style="font-size:11px;color:#6B7280">Director</div></div></div>
+              </td>
+              <td>Mar 04, 2026</td>
+              <td><span class="days-pill soon">35 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#CE1126 33%,#fff 33% 66%,#000 66%)"></span>Egypt</span></td>
+              <td>2018 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Pinnacle Trading FZE</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Sunita Iyer</div><div style="font-size:11px;color:#6B7280">Visa holder</div></div></div>
+              </td>
+              <td>Mar 12, 2026</td>
+              <td><span class="days-pill soon">43 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#FF671F 0 33%,#fff 33% 66%,#046A38 66%)"></span>India</span></td>
+              <td>2016 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status awaiting">Awaiting client</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Crescent Bay Co.</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Fatima Al-Zahra</div><div style="font-size:11px;color:#6B7280">Iqama holder</div></div></div>
+              </td>
+              <td>Mar 18, 2026</td>
+              <td><span class="days-pill soon">49 days</span></td>
+              <td><span class="country"><span class="flag" style="background:#006C35"></span>Saudi Arabia</span></td>
+              <td>2019 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Allen Wake Studios</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Daniel Wake</div><div style="font-size:11px;color:#6B7280">Investor</div></div></div>
+              </td>
+              <td>Mar 22, 2026</td>
+              <td><span class="days-pill soon">53 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#012169 33%,#fff 33% 66%,#C8102E 66%)"></span>UK</span></td>
+              <td>2016 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m21 3-9 9-3-3"/></svg>Renewal in progress</span></td>
+              <td><span class="watch-status progress">Renewal in progress</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Open order</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Northwind Logistics</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Aliyah Mensah</div><div style="font-size:11px;color:#6B7280">Operations Mgr.</div></div></div>
+              </td>
+              <td>Mar 28, 2026</td>
+              <td><span class="days-pill soon">59 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to right,#CE1126 33%,#FCD116 33% 66%,#006B3F 66%)"></span>Ghana</span></td>
+              <td>Never</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td><div class="row-actions-inline"><button class="miniact primary">Send email</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Riyadh Trading Co.</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Aamir Al-Sayed</div><div style="font-size:11px;color:#6B7280">Iqama holder</div></div></div>
+              </td>
+              <td>Mar 30, 2026</td>
+              <td><span class="days-pill soon">61 days</span></td>
+              <td><span class="country"><span class="flag" style="background:#006C35"></span>Saudi Arabia</span></td>
+              <td>2018 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Kestrel & Co.</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Hugo Renaud</div><div style="font-size:11px;color:#6B7280">Visa holder</div></div></div>
+              </td>
+              <td>Apr 02, 2026</td>
+              <td><span class="days-pill ok">64 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to right,#0055A4 33%,#fff 33% 66%,#EF4135 66%)"></span>France</span></td>
+              <td>2016 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td><div class="row-actions-inline"><button class="miniact primary">Send email</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Velvet Bloom Boutique</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Nadia Begum</div><div style="font-size:11px;color:#6B7280">Owner</div></div></div>
+              </td>
+              <td>Apr 08, 2026</td>
+              <td><span class="days-pill ok">70 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#006A4E 50%,#F42A41 50%)"></span>Bangladesh</span></td>
+              <td>2017 (5y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status sent">Email sent</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Follow up</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Cardinal Holdings</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Marcus Beaumont</div><div style="font-size:11px;color:#6B7280">CFO</div></div></div>
+              </td>
+              <td>Apr 15, 2026</td>
+              <td><span class="days-pill ok">77 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#FF0000 50%,#fff 50%)"></span>Canada</span></td>
+              <td>Never</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Send renewal email</span></td>
+              <td><span class="watch-status none">Not contacted</span></td>
+              <td><div class="row-actions-inline"><button class="miniact primary">Send email</button></div></td>
+            </tr>
+
+            <tr>
+              <td>Olivia Carter Consulting</td>
+              <td>
+                <div class="pp-icon"><div class="ic">PP</div><div><div style="font-weight:500">Olivia Carter</div><div style="font-size:11px;color:#6B7280">Sole owner</div></div></div>
+              </td>
+              <td>Apr 22, 2026</td>
+              <td><span class="days-pill ok">84 days</span></td>
+              <td><span class="country"><span class="flag" style="background:linear-gradient(to bottom,#012169 33%,#fff 33% 66%,#C8102E 66%)"></span>UK</span></td>
+              <td>2017 (10y validity)</td>
+              <td><span class="action-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m21 3-9 9-3-3"/></svg>Renewal in progress</span></td>
+              <td><span class="watch-status progress">Renewal in progress</span></td>
+              <td><div class="row-actions-inline"><button class="miniact">Open order</button></div></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="visa-shell.js"></script>
+<script>
+  renderVisaShell({ active: 'workspace', crumbs: ['Visa Workspace', 'Passport Expiry Watchlist'] });
+</script>
+</body>
+</html>

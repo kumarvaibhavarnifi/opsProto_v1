@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Audit Trail — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="leadership.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="24 Audit Trail">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Audit Trail</div>
+          <div class="page-sub">Field-level change log across all systems · last 30 days</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export to CSV
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+            Advanced Filters
+            <span style="background:#1E1B4B;color:#fff;font-size:10px;padding:1px 5px;border-radius:999px;font-weight:600">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TOP STATS                                     -->
+      <!-- ============================================ -->
+      <div class="audit-stats">
+        <div class="st">
+          <div class="l">Actions Logged · January</div>
+          <div class="v">1,847 <span class="sub">events</span></div>
+        </div>
+        <div class="vd"></div>
+        <div class="st">
+          <div class="l">Active Users</div>
+          <div class="v">8 <span class="sub">across 6 roles</span></div>
+        </div>
+        <div class="vd"></div>
+        <div class="st">
+          <div class="l">Admin Actions</div>
+          <div class="v">0 <span class="sub">no privilege escalations</span></div>
+        </div>
+        <div class="vd"></div>
+        <div class="st">
+          <div class="l">Status Reversals</div>
+          <div class="v">14 <span class="sub">all manager-approved</span></div>
+        </div>
+        <div class="vd"></div>
+        <div class="st">
+          <div class="l">Deletions</div>
+          <div class="v">3 <span class="sub">soft-delete only</span></div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- FILTER BAR                                    -->
+      <!-- ============================================ -->
+      <div class="audit-filters">
+        <div class="ff">
+          <label class="l">Date Range</label>
+          <input class="fb-input" value="Jan 1 – Jan 28, 2026" readonly style="min-width:180px" />
+        </div>
+        <div class="ff">
+          <label class="l">User</label>
+          <input class="fb-input" value="All users" readonly style="min-width:140px" />
+        </div>
+        <div class="ff">
+          <label class="l">Entity Type</label>
+          <input class="fb-input" value="Sales Order, Stage, Vendor Item" readonly style="min-width:200px" />
+        </div>
+        <div class="ff">
+          <label class="l">Action Type</label>
+          <input class="fb-input" value="All actions" readonly style="min-width:130px" />
+        </div>
+        <div class="ff">
+          <label class="l">Field Changed</label>
+          <input class="fb-input" placeholder="any field…" style="min-width:140px" />
+        </div>
+        <div class="ff" style="flex:1;min-width:240px">
+          <label class="l">Search</label>
+          <input class="fb-input search" placeholder="Order ID, user name, entity ref…" style="width:100%" />
+        </div>
+        <div class="applyset">
+          <button class="btn btn-ghost btn-sm">Reset</button>
+          <button class="btn btn-primary btn-sm">Apply</button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- AUDIT TABLE                                   -->
+      <!-- ============================================ -->
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width:140px">Timestamp</th>
+              <th style="width:160px">User</th>
+              <th style="width:100px">Action</th>
+              <th>Entity</th>
+              <th>Field</th>
+              <th>Change</th>
+              <th style="width:110px">IP</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr class="row-status">
+              <td class="ts"><span class="d">Jan 25</span>4:30:18 PM</td>
+              <td><div class="who"><div class="av av-lr">LR</div><span class="nm">Layla Rahman</span></div></td>
+              <td><span class="act-pill override">Override</span></td>
+              <td><span class="ent">Stage</span> SO-00148 / Stage 3</td>
+              <td class="field">sla_deadline</td>
+              <td><span class="diff-old">2026-01-26</span><span class="diff-arrow">→</span><span class="diff-new">2026-01-30</span></td>
+              <td class="ip">10.0.4.142</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 25</span>4:29:12 PM</td>
+              <td><div class="who"><div class="av av-lr">LR</div><span class="nm">Layla Rahman</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Stage</span> SO-00148 / Stage 3</td>
+              <td class="field">notes</td>
+              <td><span class="diff-new">"Vendor confirmed slip due to MOH backlog…"</span></td>
+              <td class="ip">10.0.4.142</td>
+            </tr>
+
+            <tr class="row-status">
+              <td class="ts"><span class="d">Jan 25</span>2:15:44 PM</td>
+              <td><div class="who"><div class="av av-km">KM</div><span class="nm">Karthik Menon</span></div></td>
+              <td><span class="act-pill override">Override</span></td>
+              <td><span class="ent">Sub-Order</span> SO-00152 / Visa #2</td>
+              <td class="field">assignee_id</td>
+              <td><span class="diff-old">user_017 (auto)</span><span class="diff-arrow">→</span><span class="diff-new">user_004 (Karthik Menon)</span></td>
+              <td class="ip">10.0.4.111</td>
+            </tr>
+
+            <tr class="row-status">
+              <td class="ts"><span class="d">Jan 25</span>10:00:03 AM</td>
+              <td><div class="who"><div class="av av-sk">SK</div><span class="nm">Sana Khan</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Lead</span> Allen Wake Studios</td>
+              <td class="field">stage</td>
+              <td><span class="diff-old">won</span><span class="diff-arrow">→</span><span class="diff-new">negotiating</span></td>
+              <td class="ip">10.0.4.97</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 24</span>3:45:09 PM</td>
+              <td><div class="who"><div class="av av-sk">SK</div><span class="nm">Sana Khan</span></div></td>
+              <td><span class="act-pill created">Created</span></td>
+              <td><span class="ent">Sales Order</span> SO-00157</td>
+              <td class="field">—</td>
+              <td><span class="diff-new">Aurora Designs FZE · DMCC Jump Start · AED 48,780</span></td>
+              <td class="ip">10.0.4.97</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 24</span>11:21:57 AM</td>
+              <td><div class="who"><div class="av av-vk">VJ</div><span class="nm">Vikram Joshi</span></div></td>
+              <td><span class="act-pill override">Override</span></td>
+              <td><span class="ent">Stage × 4</span> Bulk reassignment</td>
+              <td class="field">assignee_id</td>
+              <td><span class="diff-old">user_004 (Sana Khan)</span><span class="diff-arrow">→</span><span class="diff-new">user_009 (Ahmed Hassan)</span></td>
+              <td class="ip">10.0.4.108</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 24</span>9:14:00 AM</td>
+              <td><div class="who"><div class="av av-ri">RI</div><span class="nm">Ripon Islam</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Stage</span> SO-00148 / Stage 3</td>
+              <td class="field">status</td>
+              <td><span class="diff-old">in_progress</span><span class="diff-arrow">→</span><span class="diff-new">paused</span></td>
+              <td class="ip">10.0.4.115</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 23</span>5:55:38 PM</td>
+              <td><div class="who"><div class="av av-fa">FA</div><span class="nm">Fatima Al Bloushi</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Escalation</span> ESC-00041</td>
+              <td class="field">resolution</td>
+              <td><span class="diff-old">open</span><span class="diff-arrow">→</span><span class="diff-new">resolved · vendor_refund_1200_AED</span></td>
+              <td class="ip">10.0.4.131</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 23</span>2:08:14 PM</td>
+              <td><div class="who"><div class="av av-ma">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+              <td><span class="act-pill created">Created</span></td>
+              <td><span class="ent">Escalation</span> ESC-00043</td>
+              <td class="field">—</td>
+              <td><span class="diff-new">Orphan CCR-00037 · AED 12,300 · investigate</span></td>
+              <td class="ip">10.0.4.156</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 23</span>11:03:22 AM</td>
+              <td><div class="who"><div class="av av-ps">PS</div><span class="nm">Priyanka Sharma</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Vendor Item</span> VI-00021 · Medical Test (Bab Al Falah)</td>
+              <td class="field">unit_cost_aed</td>
+              <td><span class="diff-old">340.00</span><span class="diff-arrow">→</span><span class="diff-new">385.00</span></td>
+              <td class="ip">10.0.4.74</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 22</span>4:42:08 PM</td>
+              <td><div class="who"><div class="av av-ri">RI</div><span class="nm">Ripon Islam</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Stage</span> SO-00150 / Stage 3</td>
+              <td class="field">sla_paused</td>
+              <td><span class="diff-old">false</span><span class="diff-arrow">→</span><span class="diff-new">true · client_no_show</span></td>
+              <td class="ip">10.0.4.115</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 22</span>9:30:51 AM</td>
+              <td><div class="who"><div class="av av-sk">SK</div><span class="nm">Sana Khan</span></div></td>
+              <td><span class="act-pill created">Created</span></td>
+              <td><span class="ent">Sales Order</span> SO-00155</td>
+              <td class="field">—</td>
+              <td><span class="diff-new">Crescent Bay Capital · SHAMS + 2 Visa · AED 41,500</span></td>
+              <td class="ip">10.0.4.97</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 21</span>3:15:46 PM</td>
+              <td><div class="who"><div class="av av-fa">FA</div><span class="nm">Fatima Al Bloushi</span></div></td>
+              <td><span class="act-pill override">Override</span></td>
+              <td><span class="ent">Stage</span> SO-00144 / Stage 4</td>
+              <td class="field">vendor_id</td>
+              <td><span class="diff-old">vendor_cosmo</span><span class="diff-arrow">→</span><span class="diff-new">vendor_twaiba · cost_saving_480_AED</span></td>
+              <td class="ip">10.0.4.131</td>
+            </tr>
+
+            <tr class="row-del">
+              <td class="ts"><span class="d">Jan 21</span>11:48:12 AM</td>
+              <td><div class="who"><div class="av av-ps">PS</div><span class="nm">Priyanka Sharma</span></div></td>
+              <td><span class="act-pill deleted">Deleted</span></td>
+              <td><span class="ent">Vendor Item</span> VI-00018 (deprecated)</td>
+              <td class="field">—</td>
+              <td><span class="diff-old">"Old MOH Medical (legacy)"</span> · soft-delete</td>
+              <td class="ip">10.0.4.74</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 21</span>10:14:33 AM</td>
+              <td><div class="who"><div class="av av-rk">RK</div><span class="nm">Rajesh Kumar</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Invoice</span> INV-00109 · Mehta Holdings</td>
+              <td class="field">payment_status</td>
+              <td><span class="diff-old">awaiting</span><span class="diff-arrow">→</span><span class="diff-new">overdue</span></td>
+              <td class="ip">10.0.4.156</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 20</span>5:22:09 PM</td>
+              <td><div class="who"><div class="av av-vk">VJ</div><span class="nm">Vikram Joshi</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Sub-Order</span> SO-00150 / License</td>
+              <td class="field">expected_completion</td>
+              <td><span class="diff-old">2026-01-22</span><span class="diff-arrow">→</span><span class="diff-new">2026-01-24</span></td>
+              <td class="ip">10.0.4.108</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 20</span>2:01:47 PM</td>
+              <td><div class="who"><div class="av av-km">KM</div><span class="nm">Karthik Menon</span></div></td>
+              <td><span class="act-pill created">Created</span></td>
+              <td><span class="ent">Document</span> NDA / Noor Capital</td>
+              <td class="field">—</td>
+              <td><span class="diff-new">Mutual NDA · 5y term · UAE law</span></td>
+              <td class="ip">10.0.4.111</td>
+            </tr>
+
+            <tr class="row-status">
+              <td class="ts"><span class="d">Jan 20</span>11:32:18 AM</td>
+              <td><div class="who"><div class="av av-sk">SK</div><span class="nm">Sana Khan</span></div></td>
+              <td><span class="act-pill status">Status</span></td>
+              <td><span class="ent">Lead</span> Mehta Holdings</td>
+              <td class="field">stage</td>
+              <td><span class="diff-old">qualified</span><span class="diff-arrow">→</span><span class="diff-new">quote_sent</span></td>
+              <td class="ip">10.0.4.97</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 20</span>9:58:06 AM</td>
+              <td><div class="who"><div class="av av-ma">MA</div><span class="nm">Mira Al Zaabi</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Invoice</span> INV-00118</td>
+              <td class="field">amount_aed</td>
+              <td><span class="diff-old">19,900.00</span><span class="diff-arrow">→</span><span class="diff-new">21,450.00</span></td>
+              <td class="ip">10.0.4.156</td>
+            </tr>
+
+            <tr class="row-del">
+              <td class="ts"><span class="d">Jan 19</span>4:18:55 PM</td>
+              <td><div class="who"><div class="av av-ps">PS</div><span class="nm">Priyanka Sharma</span></div></td>
+              <td><span class="act-pill deleted">Deleted</span></td>
+              <td><span class="ent">Stage Template</span> TPL-00007 (legacy)</td>
+              <td class="field">—</td>
+              <td><span class="diff-old">"IFZA legacy onboarding (deprecated 2024)"</span> · soft-delete</td>
+              <td class="ip">10.0.4.74</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 19</span>2:44:21 PM</td>
+              <td><div class="who"><div class="av av-vk">VJ</div><span class="nm">Vikram Joshi</span></div></td>
+              <td><span class="act-pill override">Override</span></td>
+              <td><span class="ent">Sub-Order</span> SO-00149 / Visa #1</td>
+              <td class="field">assignee_id</td>
+              <td><span class="diff-old">user_017 (auto)</span><span class="diff-arrow">→</span><span class="diff-new">user_022 (Sana Khan)</span></td>
+              <td class="ip">10.0.4.108</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 19</span>11:18:33 AM</td>
+              <td><div class="who"><div class="av av-lr">LR</div><span class="nm">Layla Rahman</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Stage</span> SO-00146 / Stage 5</td>
+              <td class="field">required_documents</td>
+              <td><span class="diff-old">[passport, photo]</span><span class="diff-arrow">→</span><span class="diff-new">[passport, photo, salary_cert]</span></td>
+              <td class="ip">10.0.4.142</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 19</span>9:47:02 AM</td>
+              <td><div class="who"><div class="av av-rk">RK</div><span class="nm">Rajesh Kumar</span></div></td>
+              <td><span class="act-pill created">Created</span></td>
+              <td><span class="ent">PI</span> PI-00037 · Rohan Mehta Ventures</td>
+              <td class="field">—</td>
+              <td><span class="diff-new">SAR 18,500 · IQAMA Issuance · Karthik Menon</span></td>
+              <td class="ip">10.0.4.156</td>
+            </tr>
+
+            <tr class="row-del">
+              <td class="ts"><span class="d">Jan 18</span>3:33:47 PM</td>
+              <td><div class="who"><div class="av av-fa">FA</div><span class="nm">Fatima Al Bloushi</span></div></td>
+              <td><span class="act-pill deleted">Deleted</span></td>
+              <td><span class="ent">User</span> user_023 (test_user_legacy)</td>
+              <td class="field">—</td>
+              <td><span class="diff-old">"Test user from migration"</span> · soft-delete</td>
+              <td class="ip">10.0.4.131</td>
+            </tr>
+
+            <tr>
+              <td class="ts"><span class="d">Jan 18</span>10:09:14 AM</td>
+              <td><div class="who"><div class="av av-km">KM</div><span class="nm">Karthik Menon</span></div></td>
+              <td><span class="act-pill updated">Updated</span></td>
+              <td><span class="ent">Document</span> POA / TechFlow LLC</td>
+              <td class="field">notarized</td>
+              <td><span class="diff-old">false</span><span class="diff-arrow">→</span><span class="diff-new">true · MOJ ref 2026-0118-TF</span></td>
+              <td class="ip">10.0.4.111</td>
+            </tr>
+
+          </tbody>
+        </table>
+        <div class="audit-foot">
+          <div>Showing 25 of 1,847 events</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="btn btn-secondary btn-sm">Prev</button>
+            <span class="tnum" style="font-size:11px">Page 1 / 74</span>
+            <button class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="leadership-shell.js"></script>
+<script>renderLeadershipShell({active:"audit", crumbs:["Leadership","Audit Trail"]});</script>
+</body>
+</html>

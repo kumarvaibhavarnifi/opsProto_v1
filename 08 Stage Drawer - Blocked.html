@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stage Detail · Visa Stamping (Blocked) — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=1777375140311" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="Stage Detail — Blocked" id="app-bg"></div>
+
+<div class="drawer-overlay"></div>
+<aside class="drawer lg" role="dialog" aria-label="Stage detail">
+  <div class="drawer-stage-head" style="position:relative">
+    <button class="iconbtn" style="position:absolute;right:12px;top:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button>
+    <div class="drawer-bcrumb">
+      <span>Olivia Carter Consulting</span><span class="sep">/</span>
+      <span class="tnum">SO-00153</span><span class="sep">/</span>
+      <span>IFZA Employment Visa Inside</span><span class="sep">/</span>
+      <span class="cur tnum">Stage 5</span>
+    </div>
+    <div class="drawer-stage-title">Visa Stamping</div>
+    <div class="drawer-stage-pills">
+      <span class="pill pill-neutral"><span class="pdot"></span>Blocked</span>
+      <span class="pill pill-info"><span class="pdot"></span>Waiting on dependencies</span>
+      <span class="chip tnum">Sub-order 4 of 6</span>
+      <span class="chip tnum">Stage 5 of 6</span>
+    </div>
+  </div>
+
+  <div class="drawer-section" style="padding:14px 24px">
+    <div class="banner info" style="margin:0">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+      <div>This stage cannot start until <strong>Stage 4 (Biometrics)</strong> is complete. Vendor will be auto-assigned when ready.</div>
+      <button class="btn btn-secondary btn-sm right">View blocking stage</button>
+    </div>
+  </div>
+
+  <div class="qbar">
+    <button class="btn btn-primary btn-sm" disabled style="opacity:.4;cursor:not-allowed"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Mark Complete</button>
+    <button class="btn btn-secondary btn-sm" disabled style="opacity:.4;cursor:not-allowed">Upload Document</button>
+    <button class="btn btn-secondary btn-sm">Add Comment</button>
+    <button class="btn btn-ghost btn-sm">Reassign</button>
+    <button class="btn btn-ghost btn-sm" style="opacity:.4;cursor:not-allowed">Escalate</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="drawer-section">
+      <h4>Stage Info</h4>
+      <div class="kv">
+        <div><div class="k">Vendor</div><div class="v" style="color:#6B7280">Not yet assigned · default Cosmo</div></div>
+        <div><div class="k">Assigned to</div><div class="v"><span class="avatar" style="width:22px;height:22px;font-size:10px">RI</span> Ripon Islam</div></div>
+        <div><div class="k">Original SLA</div><div class="v tnum">1 day</div></div>
+        <div><div class="k">Earliest Start</div><div class="v tnum">Today + 6h (when Biometrics completes)</div></div>
+        <div><div class="k">Projected Deadline</div><div class="v tnum">Jan 30, ~4 PM</div></div>
+        <div><div class="k">SLA Status</div><div class="v" style="color:#6B7280">Paused — awaiting dependency</div></div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Dependencies</h4>
+      <div class="timeline-mini">
+        <div class="tm-step"><div class="tm-box done"><span class="tm-num">Stage 1</span><span class="tm-label">Entry Permit</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box done"><span class="tm-num">Stage 2</span><span class="tm-label">Status Change</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box done"><span class="tm-num">Stage 3</span><span class="tm-label">Medical Test</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box current-progress"><span class="tm-num">Stage 4 · Active</span><span class="tm-label">Biometrics</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box current-block"><span class="tm-num">Stage 5 · Blocked</span><span class="tm-label">Visa Stamping</span></div><div class="tm-arrow">›</div></div>
+        <div class="tm-step"><div class="tm-box future"><span class="tm-num">Stage 6</span><span class="tm-label">Emirates ID</span></div></div>
+      </div>
+
+      <div class="dep-card" style="margin-top:14px">
+        <div class="dep-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="dep-meta">
+          <div class="dep-title">Blocking dependency · Biometrics</div>
+          <div class="dep-sub">Twaiba · in progress · due in 6 hours · assigned to <strong style="color:#111827">Sana Khan</strong></div>
+        </div>
+        <button class="btn btn-secondary btn-sm">Open</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Required Documents</h4>
+      <div class="doc-row">
+        <div class="doc-icon uploaded"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="doc-name">Passport scan</div>
+        <div class="doc-meta tnum">Uploaded Jan 20 · 2.1 MB</div>
+        <button class="btn btn-ghost btn-sm">View</button>
+      </div>
+      <div class="doc-row">
+        <div class="doc-icon uploaded"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="doc-name">Medical fitness certificate</div>
+        <div class="doc-meta tnum">Auto-generated Jan 26</div>
+        <button class="btn btn-ghost btn-sm">View</button>
+      </div>
+      <div class="doc-row">
+        <div class="doc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/></svg></div>
+        <div class="doc-name">Biometrics confirmation</div>
+        <div class="doc-meta">Will be added when Stage 4 completes</div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Activity Timeline</h4>
+      <div class="act-tl">
+        <div class="act-event system">
+          <div class="act-time tnum">Jan 27 · 9:02 AM</div>
+          <div class="act-text"><strong>System</strong> set status to <strong>Blocked</strong> — predecessor Biometrics not complete</div>
+        </div>
+        <div class="act-event user">
+          <div class="act-time tnum">Jan 26 · 5:48 PM</div>
+          <div class="act-text"><strong>Ripon Islam</strong> queued this stage from Stage 4 completion handoff</div>
+        </div>
+        <div class="act-event system">
+          <div class="act-time tnum">Jan 22 · 11:00 AM</div>
+          <div class="act-text"><strong>System</strong> created stage from template <strong>Visa Inside Country</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Comments</h4>
+      <div class="comment">
+        <div class="avatar">RI</div>
+        <div class="comment-body">
+          <div class="comment-head"><span class="comment-author">Ripon Islam</span><span class="comment-time tnum">Jan 26 · 5:50 PM</span></div>
+          <div class="comment-text">Will pick this up the moment Biometrics clears tomorrow. <strong style="color:#1E1B4B">@Sana Khan</strong> please ping me on completion.</div>
+        </div>
+      </div>
+      <div class="reply" style="margin-top:8px">
+        <textarea placeholder="Write a comment… use @ to mention assignees"></textarea>
+        <div class="reply-foot">
+          <span style="font-size:12px;color:#6B7280">Comments are visible to assignees and managers</span>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" style="padding:0 20px">
+    <div style="font-size:12px;color:#6B7280">SLA paused automatically while blocked</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn btn-ghost">Save Note</button>
+      <button class="btn btn-primary" disabled style="opacity:.4;cursor:not-allowed">Mark Complete</button>
+    </div>
+  </div>
+</aside>
+
+<script src="ops-shell.js"></script>
+<script src="stages-bg.js"></script>
+<script>
+renderStagesBg();
+renderOpsShell({active:"stages", crumbs:["Operations","My Stages"]});
+</script>
+</body>
+</html>

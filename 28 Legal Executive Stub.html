@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Legal Desk — Coming in V2 — Arnifi Legal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="legal.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+<style>
+  .stub-wrap { max-width: 760px; margin: 32px auto; padding: 32px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; }
+  .stub-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F3E8FF; color: #6B21A8; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px; }
+  .stub-h { font-size: 22px; font-weight: 700; color: #111827; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .stub-sub { font-size: 14px; color: #4B5563; line-height: 1.55; margin-bottom: 24px; }
+  .stub-section { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #F1F3F6; }
+  .stub-section:last-of-type { border-bottom: none; }
+  .stub-section h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6B7280; margin: 0 0 10px; }
+  .stub-section p { font-size: 13px; color: #4B5563; line-height: 1.55; margin: 0 0 8px; }
+  .stub-section ul { font-size: 13px; color: #4B5563; line-height: 1.6; padding-left: 20px; margin: 0; }
+  .stub-section ul li { margin-bottom: 4px; }
+  .stub-cta-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .stub-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .stub-cta.primary { background: #6B21A8; color: #fff; }
+  .stub-cta.primary:hover { background: #581C87; }
+  .stub-cta.secondary { background: #fff; color: #111827; border: 1px solid #D1D5DB; }
+  .stub-cta.secondary:hover { background: #F9FAFB; border-color: #6B21A8; color: #6B21A8; }
+  .stub-cta svg { width: 14px; height: 14px; }
+  .req-strip { background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 8px; padding: 12px 16px; }
+  .req-strip-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #92400E; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 8px; }
+  .req-strip-h .pulse { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 0 rgba(245,158,11,.5); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,.5); } 50% { box-shadow: 0 0 0 6px rgba(245,158,11,0); } }
+  .req-strip-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 12px; color: #4B5563; }
+  .req-strip-row + .req-strip-row { border-top: 1px dashed #FCD34D; }
+  .req-strip-row .nm { font-weight: 600; color: #111827; }
+  .req-strip-row .ds { font-size: 11px; color: #6B7280; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="app" data-screen-label="Legal Desk — V2 stub">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <div class="stub-wrap">
+        <span class="stub-tag">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6l9-3 9 3"/><path d="M5 6v6c0 5 3 8 7 9 4-1 7-4 7-9V6"/><path d="M9 12l2 2 4-4"/></svg>
+          V2 Placeholder
+        </span>
+        <h1 class="stub-h">Legal Desk — Coming in V2</h1>
+        <div class="stub-sub">
+          The full Legal Executive workspace (3 screens) was scoped in the original 7-day plan but deferred to V2 to ship the prototype on time. For Journey 8 (Legal receives a client-facing order), the prototype routes through <strong>Order Detail (SO-00148)</strong> with Legal-emphasized fields visible — same data, role-based view shift.
+        </div>
+
+        <div class="stub-section">
+          <h3>Persona Context</h3>
+          <p><strong>Karthik Menon · Legal Executive</strong> — drafts NDAs, agreements, POAs; manages attestations, translations, MOJ notarizations. Receives requests from Sales (client-facing) and from Ops (internal/process).</p>
+          <p>Used 4–6 hours per day. Document-centric workflow with strict deliverable deadlines.</p>
+        </div>
+
+        <div class="stub-section">
+          <h3>Planned V2 Screens</h3>
+          <ul>
+            <li><strong>Legal Desk Home</strong> — New Requests strip + Active Orders table + side panel for compliance alerts</li>
+            <li><strong>Document Editor / Tracker</strong> — version history, sign-off workflow, attestation chain</li>
+            <li><strong>Compliance Calendar</strong> — license renewals, attestation expiry, regulatory deadlines</li>
+          </ul>
+        </div>
+
+        <div class="stub-section">
+          <h3>What Karthik would see today</h3>
+          <div class="req-strip">
+            <div class="req-strip-h"><span class="pulse"></span>New Requests Needing Action (3)</div>
+            <div class="req-strip-row">
+              <div>
+                <div class="nm">NDA Drafting — Noor Capital</div>
+                <div class="ds">Sales POC: Sana Khan · "Need NDA before Friday client meeting"</div>
+              </div>
+              <span style="font-size:11px;color:#92400E;font-weight:600;font-feature-settings:'tnum'">Due in 2d</span>
+            </div>
+            <div class="req-strip-row">
+              <div>
+                <div class="nm">Power of Attorney — TechFlow LLC</div>
+                <div class="ds">Ops POC: Ripon Islam · MOJ notary required for visa file</div>
+              </div>
+              <span style="font-size:11px;color:#065F46;font-weight:600;font-feature-settings:'tnum'">In progress</span>
+            </div>
+            <div class="req-strip-row">
+              <div>
+                <div class="nm">Compliance breach risk — Olivia Carter file</div>
+                <div class="ds">Escalated by Top Mgmt · Emirates ID expiry conflict</div>
+              </div>
+              <span style="font-size:11px;color:#991B1B;font-weight:600;font-feature-settings:'tnum'">Critical</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stub-cta-row">
+          <a href="26 Order Detail.html" class="stub-cta primary">
+            Open SO-00148 (Legal context)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="23 Leadership Console.html" class="stub-cta secondary">
+            See escalations (Director view)
+          </a>
+          <a href="index.html" class="stub-cta secondary">
+            Back to navigator
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="legal-shell.js"></script>
+<script>renderLegalShell({crumbs:["Legal","Legal Desk"]});</script>
+</body>
+</html>

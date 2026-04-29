@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SO-00148 · TechFlow LLC — Arnifi Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="order.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="26 Order Detail — SO-00148 (Ops POC view)">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- STICKY ORDER HEADER                           -->
+      <!-- ============================================ -->
+      <div class="ord-head">
+        <div class="ord-crumbs">
+          <span>Pipeline</span><span class="sep">/</span>
+          <span>Active Orders</span><span class="sep">/</span>
+          <span class="cur">SO-00148</span>
+        </div>
+        <div class="ord-title-row">
+          <div class="ord-title-left">
+            <span class="ord-id-big">SO-00148</span>
+            <span class="ord-pill progress">In Progress</span>
+            <span class="ord-pill client-facing">Client-Facing</span>
+            <span class="ord-pill priority-std">Standard Priority</span>
+            <span style="font-size:12px;color:#6B7280">·</span>
+            <span style="font-size:13px;color:#4B5563"><strong style="color:#991B1B;font-weight:600">1 stage breached</strong> · 3 sub-orders complete · 3 in flight</span>
+          </div>
+          <div class="ord-actions">
+            <button class="btn btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print</button>
+            <button class="btn btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Export</button>
+            <button class="iconbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            <button class="btn-take">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Take Action
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 6-STAT STRIP                                  -->
+      <!-- ============================================ -->
+      <div class="stat-strip">
+        <div class="ss">
+          <div class="ss-l">Client</div>
+          <div class="ss-client">
+            <div class="av">TF</div>
+            <div>
+              <div class="nm">TechFlow LLC</div>
+              <div class="sub">Mainland · UAE</div>
+            </div>
+          </div>
+        </div>
+        <div class="ss">
+          <div class="ss-l">Service</div>
+          <div class="ss-v">IFZA Business License</div>
+          <div class="ss-sub">1 Visa · 1 Year</div>
+        </div>
+        <div class="ss">
+          <div class="ss-l">Total</div>
+          <div class="ss-v tnum">AED 21,450</div>
+          <div class="ss-sub" style="color:#065F46;font-weight:600">Paid in full · Jan 18</div>
+        </div>
+        <div class="ss">
+          <div class="ss-l">Order Date</div>
+          <div class="ss-v tnum">Jan 18, 2026</div>
+          <div class="ss-sub">10 days ago</div>
+        </div>
+        <div class="ss">
+          <div class="ss-l">SLA Consumed</div>
+          <div class="ss-v tnum" style="color:#92400E">85%</div>
+          <div class="ss-sla-bar"><i class="warn" style="width:85%"></i></div>
+        </div>
+        <div class="ss">
+          <div class="ss-l">Department</div>
+          <div class="ss-v">Operations</div>
+          <div class="ss-sub">Owner: Ripon Islam</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TWO-COLUMN BODY                               -->
+      <!-- ============================================ -->
+      <div class="ord-body">
+
+        <!-- ====== LEFT MAIN COLUMN ====== -->
+        <div class="ord-main">
+
+          <!-- SECTION 1: NOTES FROM SALES -->
+          <div class="notes-card">
+            <div class="nh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Notes from Sales POC
+            </div>
+            <div class="nb">Client wants license issued before <strong>Feb 5</strong>. They have a Series A meeting and need company documents for due diligence. Visa needed for the founder (currently in India). <em>Outside-country processing.</em></div>
+            <div class="nf"><div class="av">SK</div>Sana Khan · Sales Executive · Jan 18, 2026 · 11:42 AM</div>
+          </div>
+
+          <!-- SECTION 2: SUB-ORDERS TREE -->
+          <section class="ord-card">
+            <div class="ord-card-head">
+              <div>
+                <div class="ord-card-title">Sub-Orders</div>
+                <div class="ord-card-sub">3 of 6 complete · 1 breached · combo SLA 85% consumed</div>
+              </div>
+              <div style="font-size:11px;color:#6B7280">
+                <span style="display:inline-flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#10B981;border-radius:50%;display:inline-block"></span> Done</span>
+                &nbsp;&nbsp;<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#F59E0B;border-radius:50%;display:inline-block"></span> Active</span>
+                &nbsp;&nbsp;<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#D1D5DB;border-radius:50%;display:inline-block"></span> Pending</span>
+              </div>
+            </div>
+            <div class="ord-card-body tight">
+              <ul class="sub-list">
+
+                <!-- Sub 1: License Fee — done -->
+                <li class="sub-row">
+                  <div class="sub-head">
+                    <span class="sub-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">IFZA Annual License Registration Fee<span class="sub">Sub-order 1 of 6 · 1 stage · Vendor: Internal</span></div>
+                    <div class="sub-progress"><div class="bar"><i style="width:100%"></i></div><span class="frac">1 / 1</span></div>
+                    <div class="sub-sla"><span class="pill done">Closed</span></div>
+                    <span class="sub-status-mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Done</span>
+                  </div>
+                </li>
+
+                <!-- Sub 2: Visa Allocation — done -->
+                <li class="sub-row">
+                  <div class="sub-head">
+                    <span class="sub-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">Visa Allocation<span class="sub">Sub-order 2 of 6 · 1 stage · Vendor: Internal</span></div>
+                    <div class="sub-progress"><div class="bar"><i style="width:100%"></i></div><span class="frac">1 / 1</span></div>
+                    <div class="sub-sla"><span class="pill done">Closed</span></div>
+                    <span class="sub-status-mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Done</span>
+                  </div>
+                </li>
+
+                <!-- Sub 3: Immigration Card — done -->
+                <li class="sub-row">
+                  <div class="sub-head">
+                    <span class="sub-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">Immigration Card<span class="sub">Sub-order 3 of 6 · 1 stage · Vendor: Internal</span></div>
+                    <div class="sub-progress"><div class="bar"><i style="width:100%"></i></div><span class="frac">1 / 1</span></div>
+                    <div class="sub-sla"><span class="pill done">Closed</span></div>
+                    <span class="sub-status-mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Done</span>
+                  </div>
+                </li>
+
+                <!-- Sub 4: Employment Visa Outside — EXPANDED, breached -->
+                <li class="sub-row">
+                  <div class="sub-head expanded">
+                    <span class="sub-chev expanded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">IFZA Employment Visa Outside<span class="sub">Sub-order 4 of 6 · 6 stages · Vendor mix: Bab Al Falah, Cosmo, Twaiba</span></div>
+                    <div class="sub-progress"><div class="bar"><i class="crit" style="width:33%"></i></div><span class="frac">2 / 6</span></div>
+                    <div class="sub-sla"><span class="pill crit">2d overdue</span></div>
+                    <span class="sub-status-mark active">Active</span>
+                  </div>
+                  <div class="sub-body">
+                    <ul class="stage-mini-list">
+                      <!-- Stage 1: Entry Permit — done -->
+                      <li class="stage-mini done">
+                        <div class="stage-mini-dot done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <div class="sm-name">Entry Permit (eVisa) <span class="ord">Stage 1 of 6</span></div>
+                        <span class="sm-vendor">Bab Al Falah</span>
+                        <span class="sm-meta ok">Done · Jan 19</span>
+                      </li>
+                      <!-- Stage 2: Status Change — done -->
+                      <li class="stage-mini done">
+                        <div class="stage-mini-dot done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <div class="sm-name">Status Change <span class="ord">Stage 2 of 6</span></div>
+                        <span class="sm-vendor">Cosmo</span>
+                        <span class="sm-meta ok">Done · Jan 21</span>
+                      </li>
+                      <!-- Stage 3: Medical Test — BREACHED -->
+                      <li class="stage-mini crit">
+                        <div class="stage-mini-dot active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="6"/></svg></div>
+                        <div class="sm-name">Medical Test <span class="ord">Stage 3 of 6</span> <span style="background:#FEE2E2;color:#991B1B;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;letter-spacing:0.04em;text-transform:uppercase">Breached</span></div>
+                        <span class="sm-vendor">Bab Al Falah</span>
+                        <span class="sm-meta crit">2d 4h overdue</span>
+                      </li>
+                      <!-- Stage 4: Biometrics — pending (waiting on 3) -->
+                      <li class="stage-mini">
+                        <div class="stage-mini-dot pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+                        <div class="sm-name">Biometrics <span class="ord">Stage 4 of 6 · waiting on Stage 3</span></div>
+                        <span class="sm-vendor">Twaiba</span>
+                        <span class="sm-meta">Pending</span>
+                      </li>
+                      <!-- Stage 5: Visa Stamping -->
+                      <li class="stage-mini">
+                        <div class="stage-mini-dot pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+                        <div class="sm-name">Visa Stamping <span class="ord">Stage 5 of 6</span></div>
+                        <span class="sm-vendor">Cosmo</span>
+                        <span class="sm-meta">Pending</span>
+                      </li>
+                      <!-- Stage 6: Emirates ID -->
+                      <li class="stage-mini">
+                        <div class="stage-mini-dot pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+                        <div class="sm-name">Emirates ID Processing <span class="ord">Stage 6 of 6</span></div>
+                        <span class="sm-vendor">Twaiba</span>
+                        <span class="sm-meta">Pending</span>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+
+                <!-- Sub 5: Medical Test (atomic) — pending -->
+                <li class="sub-row">
+                  <div class="sub-head">
+                    <span class="sub-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">Medical Test (Standalone)<span class="sub">Sub-order 5 of 6 · 1 stage · Vendor: Bab Al Falah</span></div>
+                    <div class="sub-progress"><div class="bar"><i style="width:0%"></i></div><span class="frac">0 / 1</span></div>
+                    <div class="sub-sla"><span class="pill warn">3h left</span></div>
+                    <span class="sub-status-mark pending">Pending</span>
+                  </div>
+                </li>
+
+                <!-- Sub 6: Emirates ID -->
+                <li class="sub-row">
+                  <div class="sub-head">
+                    <span class="sub-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+                    <div class="sub-name">Emirates ID Application<span class="sub">Sub-order 6 of 6 · 1 stage · Vendor: Twaiba</span></div>
+                    <div class="sub-progress"><div class="bar"><i style="width:0%"></i></div><span class="frac">0 / 1</span></div>
+                    <div class="sub-sla"><span class="pill ok">Not started</span></div>
+                    <span class="sub-status-mark pending">Pending</span>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+          </section>
+
+          <!-- SECTION 3: ACTIVITY TIMELINE -->
+          <section class="ord-card">
+            <div class="ord-card-head">
+              <div>
+                <div class="ord-card-title">Activity</div>
+                <div class="ord-card-sub">15 events since Jan 18</div>
+              </div>
+            </div>
+            <div class="tl-filters">
+              <span class="tl-chip sel">All</span>
+              <span class="tl-chip">Status changes</span>
+              <span class="tl-chip">Comments</span>
+              <span class="tl-chip">Documents</span>
+              <span class="tl-chip">Vendor</span>
+              <span class="tl-chip">Agent (System)</span>
+              <span class="tl-chip">Audit</span>
+            </div>
+            <div class="ord-card-body tight">
+              <div class="timeline">
+
+                <div class="tl-item">
+                  <div class="tl-dot event crit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg></div>
+                  <div class="tl-body">
+                    <span class="ti">SLA Breach</span> <span class="verb">— Stage 3 (Medical Test) breached deadline</span>
+                    <div class="meta"><span class="tag crit">System</span><span>Jan 25 · 2:30 PM</span><span>·</span><span>Auto-escalated to Vikram Joshi (Ops Mgr)</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-green">PS</div>
+                  <div class="tl-body">
+                    <span class="ti">Priyanka Sharma</span> <span class="verb">added a comment</span>
+                    <div class="quote">"Vendor confirmed appointment but client did not show up. Tried to reach contact at TechFlow — left voicemail. @Ripon please follow up tomorrow."</div>
+                    <div class="meta"><span>Jan 24 · 4:15 PM</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                  <div class="tl-body">
+                    <span class="ti">SLA deadline passed</span> <span class="verb">— Medical Test stage</span>
+                    <div class="meta"><span class="tag sys">System</span><span>Jan 24 · 10:14 AM</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-ind">RI</div>
+                  <div class="tl-body">
+                    <span class="ti">Ripon Islam</span> <span class="verb">started Stage 3 — Medical Test</span>
+                    <div class="meta"><span>Jan 23 · 10:14 AM</span><span>·</span><span>SLA: 1 day</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                  <div class="tl-body">
+                    <span class="ti">Vendor assigned</span> <span class="verb">— Bab Al Falah selected for Medical Test (default — cheapest)</span>
+                    <div class="meta"><span class="tag sys">System</span><span>Jan 23 · 10:00 AM</span><span>·</span><span>AED 385 unit cost</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-ind">RI</div>
+                  <div class="tl-body">
+                    <span class="ti">Ripon Islam</span> <span class="verb">completed Stage 2 — Status Change</span>
+                    <div class="meta"><span>Jan 21 · 4:42 PM</span><span>·</span><span>Vendor: Cosmo · 2d 1h elapsed</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-ind">RI</div>
+                  <div class="tl-body">
+                    <span class="ti">Ripon Islam</span> <span class="verb">uploaded</span> <strong>passport-founder.pdf</strong> <span class="verb">to Sub-order 4</span>
+                    <div class="meta"><span>Jan 20 · 11:20 AM</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-ind">RI</div>
+                  <div class="tl-body">
+                    <span class="ti">Ripon Islam</span> <span class="verb">completed Stage 1 — Entry Permit (eVisa)</span>
+                    <div class="meta"><span>Jan 19 · 3:08 PM</span><span>·</span><span>Vendor: Bab Al Falah · 1d 4h elapsed</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-purple">VJ</div>
+                  <div class="tl-body">
+                    <span class="ti">Vikram Joshi</span> <span class="verb">approved auto-assignment of Operations sub-orders to</span> <strong>Ripon Islam</strong>
+                    <div class="meta"><span class="tag audit">Audit</span><span>Jan 19 · 9:14 AM</span><span>·</span><span>Round-robin · capacity 6/9</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-fin">MA</div>
+                  <div class="tl-body">
+                    <span class="ti">Mira Al Zaabi</span> <span class="verb">received payment</span> <strong>AED 21,450</strong> <span class="verb">— matched to Proforma PI-00021</span>
+                    <div class="meta"><span>Jan 18 · 5:55 PM</span><span>·</span><span>Bank ref: 4456-1098 · Reconciled</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-fin">MA</div>
+                  <div class="tl-body">
+                    <span class="ti">Mira Al Zaabi</span> <span class="verb">issued</span> <strong>Proforma PI-00021</strong> <span class="verb">to client</span>
+                    <div class="meta"><span>Jan 18 · 2:08 PM</span><span>·</span><span>AED 21,450 · sent to founder@techflow.io</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-red">SK</div>
+                  <div class="tl-body">
+                    <span class="ti">Sana Khan</span> <span class="verb">handed off lead to Operations</span>
+                    <div class="meta"><span class="tag audit">Audit</span><span>Jan 18 · 11:42 AM</span><span>·</span><span>Ops POC: Ripon Islam</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-red">SK</div>
+                  <div class="tl-body">
+                    <span class="ti">Sana Khan</span> <span class="verb">marked lead as</span> <strong>Won</strong>
+                    <div class="meta"><span class="tag audit">Audit</span><span>Jan 18 · 11:38 AM</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-red">SK</div>
+                  <div class="tl-body">
+                    <span class="ti">Sana Khan</span> <span class="verb">attached signed estimate</span> <strong>EST-00033</strong>
+                    <div class="meta"><span>Jan 18 · 11:22 AM</span></div>
+                  </div>
+                </div>
+
+                <div class="tl-item">
+                  <div class="tl-dot user bg-red">SK</div>
+                  <div class="tl-body">
+                    <span class="ti">Sana Khan</span> <span class="verb">created Sales Order</span> <strong>SO-00148</strong>
+                    <div class="meta"><span class="tag audit">Audit</span><span>Jan 18 · 10:14 AM</span><span>·</span><span>From lead "TechFlow LLC"</span></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: DOCUMENTS -->
+          <section class="ord-card">
+            <div class="ord-card-head">
+              <div>
+                <div class="ord-card-title">Documents</div>
+                <div class="ord-card-sub">12 files · last upload Jan 21 by Ripon Islam</div>
+              </div>
+              <button class="btn btn-secondary btn-sm">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                Upload
+              </button>
+            </div>
+            <div class="ord-card-body">
+              <div class="doc-grid">
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">passport-founder.pdf</div>
+                    <div class="doc-sub">Ripon Islam · Jan 20 · 1.2 MB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon img">JPG</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">photo-white-bg.jpg</div>
+                    <div class="doc-sub">Ripon Islam · Jan 20 · 480 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">EST-00033-techflow.pdf</div>
+                    <div class="doc-sub">Sana Khan · Jan 18 · 230 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">PI-00021-proforma.pdf</div>
+                    <div class="doc-sub">Mira Al Zaabi · Jan 18 · 198 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">entry-permit-stage1.pdf</div>
+                    <div class="doc-sub">Bab Al Falah · Jan 19 · 340 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">status-change-stage2.pdf</div>
+                    <div class="doc-sub">Cosmo · Jan 21 · 290 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon doc">DOC</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">moa-techflow-draft.docx</div>
+                    <div class="doc-sub">Karthik Menon · Jan 18 · 88 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">moa-techflow-signed.pdf</div>
+                    <div class="doc-sub">Karthik Menon · Jan 19 · 1.4 MB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon img">PNG</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">trade-name-approval.png</div>
+                    <div class="doc-sub">Sana Khan · Jan 18 · 156 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon xls">XLS</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">visa-allocation-techflow.xlsx</div>
+                    <div class="doc-sub">Ripon Islam · Jan 19 · 64 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon pdf">PDF</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">payment-receipt-bank.pdf</div>
+                    <div class="doc-sub">Mira Al Zaabi · Jan 18 · 110 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-card">
+                  <div class="doc-icon img">JPG</div>
+                  <div class="doc-meta">
+                    <div class="doc-name">address-proof-india.jpg</div>
+                    <div class="doc-sub">Sana Khan · Jan 18 · 720 KB</div>
+                  </div>
+                  <div class="doc-kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="doc-dropzone">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  Drop files here or click to upload
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: COMMENTS -->
+          <section class="ord-card">
+            <div class="ord-card-head">
+              <div>
+                <div class="ord-card-title">Comments</div>
+                <div class="ord-card-sub">3 comments · most recent 3 days ago</div>
+              </div>
+            </div>
+            <div class="ord-card-body tight">
+              <div class="comm-list">
+
+                <div class="comm-item">
+                  <div class="comm-av" style="background:#BE185D">SK</div>
+                  <div class="comm-body">
+                    <div class="top">
+                      <span class="nm">Sana Khan</span><span class="role">Sales Executive</span><span class="ts">Jan 18 · 11:42 AM</span>
+                    </div>
+                    <div class="txt">Handing off to Ops. Founder is currently in India — outside-country processing. <span class="mention">@Ripon Islam</span> please prioritize Entry Permit; client has Series A meeting on Feb 5 and needs license issued before that.</div>
+                    <div class="actrow"><a href="#">Reply</a><a href="#">Pin</a></div>
+                  </div>
+                </div>
+
+                <div class="comm-item">
+                  <div class="comm-av" style="background:#1E1B4B">RI</div>
+                  <div class="comm-body">
+                    <div class="top">
+                      <span class="nm">Ripon Islam</span><span class="role">Ops Executive</span><span class="ts">Jan 22 · 2:15 PM</span>
+                    </div>
+                    <div class="txt">Stages 1–2 done on schedule. Medical Test booked at Bab Al Falah for Jan 23 morning slot. Client confirmed availability via WhatsApp.</div>
+                    <div class="actrow"><a href="#">Reply</a><a href="#">Pin</a></div>
+                  </div>
+                </div>
+
+                <div class="comm-item">
+                  <div class="comm-av" style="background:#047857">PS</div>
+                  <div class="comm-body">
+                    <div class="top">
+                      <span class="nm">Priyanka Sharma</span><span class="role">Service Ops Manager</span><span class="ts">Jan 24 · 4:15 PM</span>
+                    </div>
+                    <div class="txt">Vendor confirmed appointment but client did not show up. Tried to reach contact at TechFlow — left voicemail. <span class="mention">@Ripon</span> please follow up tomorrow. <span class="mention">@Sana Khan</span> can you reach the client directly?</div>
+                    <div class="actrow"><a href="#">Reply</a><a href="#">Pin</a></div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="comm-reply">
+                <textarea placeholder="Write a comment… use @ to mention teammates"></textarea>
+                <div class="comm-reply-foot">
+                  <div class="opts">
+                    <label><input type="checkbox" checked /> Mention assignee</label>
+                    <label><input type="checkbox" /> Notify Sales POC</label>
+                  </div>
+                  <button class="send">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    Send
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ====== RIGHT RAIL ====== -->
+        <aside class="ord-rail">
+
+          <!-- CARD 1: CLIENT INFO -->
+          <div class="rail-card">
+            <div class="rail-head">
+              <div class="rail-title">Client Info</div>
+              <a href="#" class="rail-edit">Edit</a>
+            </div>
+            <div class="client-block">
+              <div class="av">TF</div>
+              <div>
+                <div class="nm">TechFlow LLC</div>
+                <div class="sub">UAE Mainland · Tech</div>
+              </div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><span class="k">Contact</span><span class="v">Aarav Sharma</span></div>
+              <div class="kv-row"><span class="k">Email</span><span class="v">founder@techflow.io</span></div>
+              <div class="kv-row"><span class="k">Phone</span><span class="v">+971 50 442 8810</span></div>
+              <div class="kv-row"><span class="k">Nationality</span><span class="v"><span class="flag in"></span>Indian</span></div>
+              <div class="kv-row"><span class="k">City</span><span class="v">Bangalore (visiting Dubai)</span></div>
+              <div class="kv-row"><span class="k">TRN</span><span class="v tnum">100348492100003</span></div>
+            </div>
+            <a href="#" class="rail-link">View full client profile →</a>
+          </div>
+
+          <!-- CARD 2: TEAM -->
+          <div class="rail-card">
+            <div class="rail-head">
+              <div class="rail-title">Team On This Order</div>
+            </div>
+            <div class="team-list">
+              <div class="team-row">
+                <div class="av" style="background:#BE185D">SK</div>
+                <div class="info">
+                  <div class="nm">Sana Khan</div>
+                  <div class="role">Sales POC</div>
+                </div>
+                <span class="stat handoff">Handoff complete</span>
+              </div>
+              <div class="team-row">
+                <div class="av" style="background:#1E1B4B">RI</div>
+                <div class="info">
+                  <div class="nm">Ripon Islam</div>
+                  <div class="role">Ops POC</div>
+                </div>
+                <span class="stat owner">Current owner</span>
+              </div>
+              <div class="team-row">
+                <div class="av" style="background:#6B21A8">KM</div>
+                <div class="info">
+                  <div class="nm">Karthik Menon</div>
+                  <div class="role">Visa lead</div>
+                </div>
+                <span class="stat lead">Sub-order 4</span>
+              </div>
+              <div class="team-row">
+                <div class="av" style="background:#047857">LR</div>
+                <div class="info">
+                  <div class="nm">Layla Rahman</div>
+                  <div class="role">Manager</div>
+                </div>
+                <span class="stat esc">Escalation</span>
+              </div>
+            </div>
+            <button class="btn-msg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Message all
+            </button>
+          </div>
+
+          <!-- CARD 3: FINANCE -->
+          <div class="rail-card">
+            <div class="rail-head">
+              <div class="rail-title">Finance</div>
+              <a href="#" class="rail-edit">Detail →</a>
+            </div>
+            <div class="fin-row">
+              <div class="lab">Estimate<span class="ref">EST-00033</span></div>
+              <div class="val">
+                <span class="tnum">AED 21,450</span>
+                <svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+            <div class="fin-row">
+              <div class="lab">Proforma<span class="ref">PI-00021 · Jan 18</span></div>
+              <div class="val">
+                <span class="tnum">AED 21,450</span>
+                <svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+            <div class="fin-row">
+              <div class="lab">Invoice<span class="ref">To be generated on completion</span></div>
+              <div class="val" style="color:#9CA3AF">
+                <span class="tnum">—</span>
+                <svg class="ck gen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+              </div>
+            </div>
+            <div class="fin-row">
+              <div class="lab">Payment received<span class="ref">Jan 18 · bank ref 4456-1098</span></div>
+              <div class="val" style="color:#065F46"><span class="tnum">AED 21,450</span></div>
+            </div>
+            <div class="fin-row total">
+              <div class="lab">Outstanding</div>
+              <div class="val"><span class="tnum">AED 0</span></div>
+            </div>
+          </div>
+
+          <!-- CARD 4: ORDER HIERARCHY -->
+          <div class="rail-card">
+            <div class="rail-head">
+              <div class="rail-title">Order Hierarchy</div>
+            </div>
+            <div class="tree-mini">
+              <div class="tree-line cur">
+                <span class="typ so">SO</span>
+                <span class="nm">SO-00148 · TechFlow LLC</span>
+                <span class="stat active"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">1</span>
+                <span class="nm">License Fee</span>
+                <span class="stat done"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">2</span>
+                <span class="nm">Visa Allocation</span>
+                <span class="stat done"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">3</span>
+                <span class="nm">Immigration Card</span>
+                <span class="stat done"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">4</span>
+                <span class="nm">Employment Visa Outside</span>
+                <span class="stat crit"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">5</span>
+                <span class="nm">Medical Test (atomic)</span>
+                <span class="stat pending"></span>
+              </div>
+              <div class="tree-line">
+                <span class="ind">└─</span>
+                <span class="typ sub">6</span>
+                <span class="nm">Emirates ID Application</span>
+                <span class="stat pending"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 5: CRITICAL DATES -->
+          <div class="rail-card">
+            <div class="rail-head">
+              <div class="rail-title">Critical Dates</div>
+            </div>
+            <div class="dates-list">
+              <div class="date-row"><span class="lab">Order Date</span><span class="v">Jan 18, 2026</span></div>
+              <div class="date-row"><span class="lab">Original ETA</span><span class="v">Feb 12, 2026</span></div>
+              <div class="date-row warn"><span class="lab">Current Projected</span><span class="v">Feb 14, 2026</span></div>
+              <div class="date-row crit">
+                <span class="lab">License Required By <span class="badge-warn">At risk</span></span>
+                <span class="v">Feb 5, 2026</span>
+              </div>
+              <div class="date-row"><span class="lab">Visa Stamping ETA</span><span class="v">Feb 8, 2026</span></div>
+              <div class="date-row"><span class="lab">Emirates ID ETA</span><span class="v">Feb 13, 2026</span></div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="ops-shell.js"></script>
+<script>renderOpsShell({active:"stages", crumbs:["Pipeline","Active Orders","SO-00148"]});</script>
+</body>
+</html>

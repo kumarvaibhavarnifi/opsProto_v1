@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Finance Desk · Billimoria Pipeline — Arnifi Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="finance.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="22 Finance Desk — Billimoria Pipeline">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Finance Desk</div>
+          <div class="page-sub">Billimoria CT &amp; VAT pipeline · 12 active items · Tue, Jan 28, 2026</div>
+        </div>
+        <div class="page-actions">
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Q1 2026
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+            New Filing
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- TABS                                          -->
+      <!-- ============================================ -->
+      <div class="tabs">
+        <div class="tab">General Finance WIP <span class="count">47</span></div>
+        <div class="tab active">Billimoria Pipeline <span class="count">12</span></div>
+        <div class="tab">SGC Pipeline <span class="count">8</span></div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BILLIMORIA CONTRACT STRIP                     -->
+      <!-- ============================================ -->
+      <div class="contract-strip">
+        <div class="vlogo">BLM</div>
+        <div class="vbloc">
+          <div class="vname">Billimoria &amp; Co. — Tax &amp; Audit Partner</div>
+          <div class="vmeta">Master Services Agreement · signed Apr 12, 2025 · POC: Jehan Billimoria · jehan@billimoria.ae</div>
+        </div>
+        <div class="vdiv"></div>
+        <div class="vstat">
+          <div class="l">Contract Ends</div>
+          <div class="v">Dec 31, 2026</div>
+        </div>
+        <div class="vdiv"></div>
+        <div class="vstat">
+          <div class="l">Monthly Retainer</div>
+          <div class="v">AED 12,500</div>
+        </div>
+        <div class="vdiv"></div>
+        <div class="vstat">
+          <div class="l">YTD Spend</div>
+          <div class="v">AED 87,500</div>
+        </div>
+        <div class="vdiv"></div>
+        <div class="scope">
+          <span class="sc">CT</span>
+          <span class="sc">VAT</span>
+          <span class="sc">Audit</span>
+          <span class="sc">Bookkeeping</span>
+        </div>
+        <a href="#" class="vlink">View contract →</a>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- STATS                                         -->
+      <!-- ============================================ -->
+      <div class="fin-stats">
+        <div class="fin-stat">
+          <div class="lab">Active filings</div>
+          <div class="val tnum">12</div>
+          <div class="delta">across 9 clients</div>
+        </div>
+        <div class="fin-stat warn">
+          <div class="lab">Pending sign-off</div>
+          <div class="val tnum">3</div>
+          <div class="delta down">avg 4d wait</div>
+        </div>
+        <div class="fin-stat warn">
+          <div class="lab">Awaiting client docs</div>
+          <div class="val tnum">2</div>
+          <div class="delta">audits blocked</div>
+        </div>
+        <div class="fin-stat danger">
+          <div class="lab">Exceptions flagged</div>
+          <div class="val tnum">1</div>
+          <div class="delta down">VAT input mismatch</div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- FILTER BAR                                    -->
+      <!-- ============================================ -->
+      <div class="filterbar">
+        <div class="fb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <span>Search by client, period, filing reference…</span>
+        </div>
+        <button class="fb-select"><span class="lbl">Service:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Period:</span> Q4 2025 + Q1 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Approval:</span> All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="fb-select"><span class="lbl">Assignee:</span> Mira Al Zaabi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 2-COLUMN: TABLE + RECON PANEL                 -->
+      <!-- ============================================ -->
+      <div class="fin-grid">
+
+        <!-- ====== LEFT: BILLIMORIA TABLE ====== -->
+        <div class="fin-table-wrap">
+          <table class="fin-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Period</th>
+                <th>Filed Date</th>
+                <th>Approval Status</th>
+                <th>Notes</th>
+                <th class="num"></th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- 1. TechFlow LLC — CT Q4 25 — Approved -->
+              <tr>
+                <td><span class="client-nm">TechFlow LLC</span><span class="sub">SO-00148 · TRN 1003-...</span></td>
+                <td><span class="svc-name">Corporate Tax Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>Jan 12</div><div class="ds">via FTA portal</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst paid">Billimoria Approved</span>
+                    <span class="sub">Signed off by Jehan B. on Jan 13</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Filed via FTA portal. No adjustments needed.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 2. Mehta Holdings — VAT — Pending sign-off -->
+              <tr class="row-warn">
+                <td><span class="client-nm">Mehta Holdings</span><span class="sub">SO-00150 · TRN 1004-...</span></td>
+                <td><span class="svc-name">VAT Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>Jan 18</div><div class="ds">submitted</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst signoff">Pending Sign-off</span>
+                    <span class="sub">Awaiting Billimoria review · 3d</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Standard quarterly filing. Submitted draft to Billimoria for review on Jan 18.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact primary">Follow-up</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 3. Aurora Designs — Audit — Awaiting docs -->
+              <tr class="row-warn">
+                <td><span class="client-nm">Aurora Designs FZE</span><span class="sub">SO-00157 · ANCFZ</span></td>
+                <td><span class="svc-name">Annual Audit</span></td>
+                <td><span class="period-chip">FY 2024-25</span></td>
+                <td class="due"><div>—</div><div class="ds">not started</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst docs">Awaiting Documents</span>
+                    <span class="sub">Client has not provided required files</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Missing: bank statements (Apr–Dec 24), salary register, fixed-asset schedule.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact primary">Request docs</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 4. Noor Capital — CT — Approved -->
+              <tr>
+                <td><span class="client-nm">Noor Capital</span><span class="sub">SO-00152 · DMCC</span></td>
+                <td><span class="svc-name">Corporate Tax Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>Jan 20</div><div class="ds">via FTA portal</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst paid">Billimoria Approved</span>
+                    <span class="sub">Submitted with adjustments</span>
+                  </div>
+                </td>
+                <td class="notes-cell">2 adjustments: depreciation schedule restated, FX gain reclassified.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 5. Allen Wake — VAT Dec — Approved -->
+              <tr>
+                <td><span class="client-nm">Allen Wake Studios</span><span class="sub">SO-00149 · IFZA</span></td>
+                <td><span class="svc-name">VAT Filing</span></td>
+                <td><span class="period-chip">Dec 2025</span></td>
+                <td class="due"><div>Jan 22</div><div class="ds">via FTA portal</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst paid">Billimoria Approved</span>
+                    <span class="sub">Standard monthly filing</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Routine monthly filing. Output VAT 4,820 / Input VAT 1,210.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 6. Maliketh — Audit — In Progress -->
+              <tr>
+                <td><span class="client-nm">Maliketh Industries</span><span class="sub">SO-00156 · Mainland</span></td>
+                <td><span class="svc-name">Annual Audit</span></td>
+                <td><span class="period-chip">FY 2024-25</span></td>
+                <td class="due"><div>—</div><div class="ds">in field work</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst progress">In Progress</span>
+                    <span class="sub">Field work ongoing — Week 2 of 4</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Team on-site through Feb 7. Inventory count completed Jan 23.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">Update</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 7. Olivia Carter — Bookkeeping Dec — Approved -->
+              <tr>
+                <td><span class="client-nm">Olivia Carter Consulting</span><span class="sub">SO-00151 · RAKEZ</span></td>
+                <td><span class="svc-name">Bookkeeping</span></td>
+                <td><span class="period-chip">Dec 2025</span></td>
+                <td class="due"><div>Jan 14</div><div class="ds">closed</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst paid">Billimoria Approved</span>
+                    <span class="sub">Monthly cycle complete</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Monthly close. 47 entries posted, bank reconciliation done.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 8. Vivek Sethi — VAT — Exception flagged -->
+              <tr class="row-danger">
+                <td><span class="client-nm">Vivek Sethi &amp; Associates</span><span class="sub">SO-00154 · RAKEZ</span></td>
+                <td><span class="svc-name">VAT Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>—</div><div class="ds">on hold</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst flag">Exception Flagged</span>
+                    <span class="sub">Input VAT discrepancy — needs reconciliation</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Input VAT in books (AED 6,420) ≠ FTA portal claim (AED 8,890). Difference traced to 3 vendor invoices missing TRN.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact danger">Resolve</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 9. Crescent Bay — CT — Pending sign-off -->
+              <tr class="row-warn">
+                <td><span class="client-nm">Crescent Bay Capital</span><span class="sub">SO-00155 · SHAMS</span></td>
+                <td><span class="svc-name">Corporate Tax Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>Jan 24</div><div class="ds">submitted</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst signoff">Pending Sign-off</span>
+                    <span class="sub">Awaiting partner sign-off · 4d</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Drafted Jan 23, internal review Jan 24. With Jehan since Jan 24.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact primary">Follow-up</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 10. Bright Path — Bookkeeping — Approved -->
+              <tr>
+                <td><span class="client-nm">Bright Path Logistics</span><span class="sub">SO-00158 · JAFZA</span></td>
+                <td><span class="svc-name">Bookkeeping</span></td>
+                <td><span class="period-chip">Dec 2025</span></td>
+                <td class="due"><div>Jan 16</div><div class="ds">closed</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst paid">Billimoria Approved</span>
+                    <span class="sub">Reconciled to Zoho</span>
+                  </div>
+                </td>
+                <td class="notes-cell">112 entries. Reconciled to Zoho Books, FX rates locked at month-end.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">View</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 11. Falcon Heights — VAT Q4 — Pending sign-off -->
+              <tr class="row-warn">
+                <td><span class="client-nm">Falcon Heights Trading</span><span class="sub">SO-00159 · Innovation City</span></td>
+                <td><span class="svc-name">VAT Filing</span></td>
+                <td><span class="period-chip">Q4 2025</span></td>
+                <td class="due"><div>Jan 26</div><div class="ds">submitted</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst signoff">Pending Sign-off</span>
+                    <span class="sub">Awaiting Billimoria review · 2d</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Routine quarterly filing. No adjustments expected.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">Follow-up</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+              <!-- 12. Al Maktoum — Audit — Awaiting docs -->
+              <tr class="row-warn">
+                <td><span class="client-nm">Al Maktoum Trading</span><span class="sub">SO-00160 · Mainland UAE</span></td>
+                <td><span class="svc-name">Annual Audit</span></td>
+                <td><span class="period-chip">FY 2024-25</span></td>
+                <td class="due"><div>—</div><div class="ds">not started</div></td>
+                <td>
+                  <div class="approval-cell">
+                    <span class="fst docs">Awaiting Documents</span>
+                    <span class="sub">Client signature on engagement letter pending</span>
+                  </div>
+                </td>
+                <td class="notes-cell">Engagement letter sent Jan 19 — not yet signed. Following up via Sales POC Sana Khan.</td>
+                <td class="actions"><div class="row-actions-inline"><button class="miniact">Email client</button><button class="kebab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></td>
+              </tr>
+
+            </tbody>
+          </table>
+          <div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6B7280;border-top:1px solid #E5E7EB;background:#FAFBFC">
+            <div>Showing 12 of 12 active items</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <a href="#" style="color:#4338CA;text-decoration:none;font-weight:500">View 28 archived filings →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== RIGHT: BILLIMORIA RECON PANEL ====== -->
+        <aside class="recon-panel">
+          <div class="recon-head">
+            <div class="recon-title">Billimoria Reconciliation</div>
+            <div class="recon-sub">Items needing attention</div>
+          </div>
+
+          <!-- Warn: 3 pending sign-off -->
+          <div class="alert-card warn">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">3 filings pending Billimoria sign-off</div>
+              <div class="ac">Average wait: 3.5 days. Oldest:</div>
+              <ul class="mini-list">
+                <li>Crescent Bay <code>CT Q4 2025</code> · 4d</li>
+                <li>Mehta Holdings <code>VAT Q4 2025</code> · 3d</li>
+                <li>Falcon Heights <code>VAT Q4 2025</code> · 2d</li>
+              </ul>
+              <div class="actrow">
+                <button class="miniact primary">Send batch reminder</button>
+                <button class="miniact">Email Jehan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warn: 2 audits awaiting docs -->
+          <div class="alert-card warn">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" x2="15" y1="13" y2="13"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">2 audits awaiting client documents</div>
+              <ul class="mini-list">
+                <li>Aurora Designs FZE — bank stmts, salary register, FA schedule</li>
+                <li>Al Maktoum Trading — engagement letter signature</li>
+              </ul>
+              <div class="actrow">
+                <button class="miniact primary">Email clients</button>
+                <button class="miniact">Loop Sales POC</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Urgent: 1 exception flagged -->
+          <div class="alert-card urgent">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">1 VAT filing exception flagged</div>
+              <div class="ac">Vivek Sethi Q4 2025 — input VAT mismatch of <code>AED 2,470</code>. Three vendor invoices missing TRN.</div>
+              <div class="actrow">
+                <button class="miniact danger">Resolve now</button>
+                <button class="miniact">Open ticket</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info: contract renewal reminder -->
+          <div class="alert-card info">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">Contract renewal in 11 months</div>
+              <div class="ac">Master Services Agreement expires <code>Dec 31, 2026</code>. Initiate renewal review by Q3 2026.</div>
+              <div class="actrow">
+                <button class="miniact">Set reminder</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success: 4 cleared this week -->
+          <div class="alert-card success">
+            <div class="ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="ab">
+              <div class="at">4 filings cleared this week</div>
+              <div class="ac">TechFlow CT, Noor Capital CT, Allen Wake VAT, Olivia Carter Bookkeeping — all approved by Billimoria.</div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="finance-shell.js"></script>
+<script>renderFinanceShell({active:"desk", crumbs:["Finance","Desk","Billimoria Pipeline"]});</script>
+</body>
+</html>

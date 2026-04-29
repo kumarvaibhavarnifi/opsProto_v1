@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arnifi Internal Ops — Prototype Navigator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 13px; color: #374151; background: #F9FAFB; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .tnum { font-feature-settings: 'tnum'; font-variant-numeric: tabular-nums; }
+
+  /* Layout */
+  .idx-shell { max-width: 1280px; margin: 0 auto; padding: 32px 28px 64px; }
+
+  /* ---------- Hero ---------- */
+  .idx-hero { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 28px 32px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+  .idx-hero .left .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .idx-hero .left .brand-mark { width: 28px; height: 28px; background: #1E1B4B; border-radius: 7px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: -0.01em; }
+  .idx-hero .left .brand-name { font-size: 13px; font-weight: 600; color: #111827; letter-spacing: 0.01em; }
+  .idx-hero .left .brand-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #EEF2FF; color: #4338CA; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+  .idx-hero h1 { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.2; }
+  .idx-hero .sub { font-size: 14px; color: #4B5563; line-height: 1.55; max-width: 680px; }
+
+  .idx-stats { display: flex; gap: 20px; padding: 16px 20px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; }
+  .idx-stat { display: flex; flex-direction: column; gap: 2px; }
+  .idx-stat .v { font-size: 22px; font-weight: 700; color: #111827; font-feature-settings: 'tnum'; line-height: 1; letter-spacing: -0.01em; }
+  .idx-stat .l { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; }
+  .idx-stat .vd { width: 1px; background: #E2E8F0; align-self: stretch; }
+
+  /* ---------- Section heading ---------- */
+  .idx-section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 12px; padding: 0 4px; }
+  .idx-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #6B7280; }
+  .idx-section-meta { font-size: 12px; color: #9CA3AF; }
+
+  /* ---------- Demo path card ---------- */
+  .demo-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .demo-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+  .demo-card-top h2 { font-size: 18px; font-weight: 700; color: #111827; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .demo-card-top .ds { font-size: 13px; color: #6B7280; line-height: 1.55; max-width: 580px; }
+  .start-btn { background: #1E1B4B; color: #fff; height: 42px; padding: 0 20px; border-radius: 8px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex-shrink: 0; }
+  .start-btn:hover { background: #2D2A5C; }
+  .start-btn svg { width: 16px; height: 16px; }
+
+  /* The 8-step flow strip */
+  .flow-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; position: relative; padding-top: 6px; }
+  .flow-step { padding: 14px 12px 16px; border: 1px solid #E5E7EB; background: #fff; position: relative; cursor: pointer; transition: background 0.15s, border-color 0.15s; min-width: 0; }
+  .flow-step:first-child { border-radius: 8px 0 0 8px; }
+  .flow-step:last-child { border-radius: 0 8px 8px 0; }
+  .flow-step + .flow-step { border-left: none; }
+  .flow-step:hover { background: #F8FAFC; border-color: #1E1B4B; z-index: 2; }
+  .flow-step:hover + .flow-step { border-left: 1px solid #1E1B4B; }
+  .fs-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #EEF2FF; color: #4338CA; font-size: 11px; font-weight: 700; margin-bottom: 8px; font-feature-settings: 'tnum'; }
+  .flow-step:hover .fs-num { background: #1E1B4B; color: #fff; }
+  .fs-name { font-size: 12px; font-weight: 600; color: #111827; line-height: 1.3; margin-bottom: 4px; }
+  .fs-actor { font-size: 10px; color: #6B7280; line-height: 1.3; }
+  .fs-actor .pers { font-weight: 600; color: #4B5563; }
+
+  /* Connector arrows between steps */
+  .flow-step::after { content: ''; position: absolute; right: -7px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background: #fff; border: 1px solid #E5E7EB; border-radius: 50%; display: grid; place-items: center; z-index: 3; }
+  .flow-step:last-child::after { display: none; }
+  .flow-step::before { content: '›'; position: absolute; right: -3px; top: 50%; transform: translate(0, -50%); color: #6B7280; font-size: 14px; font-weight: 700; line-height: 1; z-index: 4; }
+  .flow-step:last-child::before { display: none; }
+
+  .demo-foot { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed #E5E7EB; font-size: 12px; color: #6B7280; flex-wrap: wrap; }
+  .demo-foot .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .demo-foot .lg .dot { width: 8px; height: 8px; border-radius: 50%; background: #4338CA; }
+
+  /* ---------- Persona grid ---------- */
+  .persona-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .persona-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+  .pcard-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #F1F3F6; }
+  .pcard-av { width: 38px; height: 38px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; letter-spacing: -0.01em; }
+  .pcard-av.svc { background: #1E1B4B; }
+  .pcard-av.ops { background: #1E1B4B; }
+  .pcard-av.sales { background: #BE185D; }
+  .pcard-av.smgr { background: #4338CA; }
+  .pcard-av.visa { background: #0E7490; }
+  .pcard-av.legal { background: #6B21A8; }
+  .pcard-av.fin { background: #065F46; }
+  .pcard-av.lead { background: #1F2937; }
+  .pcard-av.cross { background: linear-gradient(135deg, #1E1B4B 0%, #BE185D 100%); }
+  .pcard-info { flex: 1; min-width: 0; }
+  .pcard-role { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #4338CA; }
+  .pcard-name { font-size: 15px; font-weight: 600; color: #111827; margin-top: 2px; line-height: 1.2; }
+  .pcard-sub { font-size: 11px; color: #6B7280; margin-top: 2px; }
+  .pcard-count { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #F1F3F6; color: #4B5563; font-weight: 600; font-feature-settings: 'tnum'; flex-shrink: 0; white-space: nowrap; }
+
+  .pcard-blurb { padding: 12px 18px 6px; font-size: 12px; color: #4B5563; line-height: 1.5; border-bottom: 1px solid #F1F3F6; background: #FAFBFC; }
+
+  .screen-list { padding: 6px 0; }
+  .screen-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 10px 18px; border-bottom: 1px solid #F8FAFC; transition: background 0.12s; }
+  .screen-row:last-child { border-bottom: none; }
+  .screen-row:hover { background: #F8FAFC; }
+  .screen-row .num { font-size: 11px; font-weight: 600; color: #9CA3AF; font-feature-settings: 'tnum'; letter-spacing: 0.04em; }
+  .screen-row .nm { font-size: 13px; font-weight: 500; color: #111827; line-height: 1.3; }
+  .screen-row .nm .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #F1F3F6; color: #4B5563; font-weight: 600; margin-left: 6px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .screen-row .nm .tag.modal { background: #F3E8FF; color: #6B21A8; }
+  .screen-row .nm .tag.drawer { background: #DBEAFE; color: #1E40AF; }
+  .screen-row .nm .tag.featured { background: #1E1B4B; color: #fff; }
+  .screen-row .arrow { color: #C7D2FE; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity 0.12s, transform 0.12s; }
+  .screen-row:hover .arrow { opacity: 1; transform: translateX(4px); color: #4338CA; }
+
+  /* ---------- Footer note ---------- */
+  .idx-foot { margin-top: 36px; padding: 18px 22px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .idx-foot svg { width: 18px; height: 18px; color: #92400E; flex-shrink: 0; margin-top: 1px; }
+  .idx-foot .txt { font-size: 12px; color: #92400E; line-height: 1.55; }
+  .idx-foot .txt b { font-weight: 600; }
+  .idx-foot .txt code { font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace; font-size: 11px; padding: 1px 5px; background: rgba(146,64,14,0.1); border-radius: 3px; }
+</style>
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="idx-shell">
+
+  <!-- ============================================ -->
+  <!-- HERO                                          -->
+  <!-- ============================================ -->
+  <header class="idx-hero">
+    <div class="left">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-name">Arnifi Ops</div>
+        <span class="brand-tag">Internal · Prototype</span>
+      </div>
+      <h1>Arnifi Internal Operations Platform</h1>
+      <div class="sub">High-density operational tool for Arnifi staff to execute corporate setup, visa, legal, finance, and KSA government services across UAE and Saudi Arabia. Eight personas, hierarchical orders (Sales Order → Sub-Orders → Stages), SLA-driven, vendor-routed.</div>
+    </div>
+    <div class="idx-stats">
+      <div class="idx-stat"><span class="v tnum">26</span><span class="l">Screens</span></div>
+      <div class="vd"></div>
+      <div class="idx-stat"><span class="v tnum">7</span><span class="l">Personas</span></div>
+      <div class="vd"></div>
+      <div class="idx-stat"><span class="v tnum">8</span><span class="l">Demo Path</span></div>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- DEMO PATH                                     -->
+  <!-- ============================================ -->
+  <div class="idx-section-head">
+    <div class="idx-section-title">Guided Demo · Cross-Persona Story</div>
+    <div class="idx-section-meta">Walk one Sales Order from capture to executive escalation in 8 clicks</div>
+  </div>
+
+  <section class="demo-card">
+    <div class="demo-card-top">
+      <div>
+        <h2>The TechFlow LLC story</h2>
+        <div class="ds">A lead lands with Sales, gets handed off to Operations, hits a vendor SLA breach, surfaces in the Manager queue, gets escalated to Leadership, and is investigated through Order Detail and downstream Finance + Audit views. One sales order — five personas — eight screens.</div>
+      </div>
+      <a href="10 My Pipeline.html" class="start-btn">
+        Start the demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+
+    <div class="flow-strip">
+      <a class="flow-step" href="10 My Pipeline.html">
+        <div class="fs-num">1</div>
+        <div class="fs-name">My Pipeline</div>
+        <div class="fs-actor"><span class="pers">Sana Khan</span> · Sales</div>
+      </a>
+      <a class="flow-step" href="11 Lead Detail Drawer.html">
+        <div class="fs-num">2</div>
+        <div class="fs-name">Lead Drawer</div>
+        <div class="fs-actor">Mehta Holdings · qualifying</div>
+      </a>
+      <a class="flow-step" href="13 Sales-Ops Handoff - Confirmed.html">
+        <div class="fs-num">3</div>
+        <div class="fs-name">Handoff to Ops</div>
+        <div class="fs-actor">Allen Wake · won</div>
+      </a>
+      <a class="flow-step" href="05 My Stages - Heavy.html">
+        <div class="fs-num">4</div>
+        <div class="fs-name">My Stages</div>
+        <div class="fs-actor"><span class="pers">Ripon Islam</span> · Ops</div>
+      </a>
+      <a class="flow-step" href="07 Stage Drawer - Breached.html">
+        <div class="fs-num">5</div>
+        <div class="fs-name">Stage Drawer</div>
+        <div class="fs-actor">Medical Test · breached</div>
+      </a>
+      <a class="flow-step" href="23 Leadership Console.html">
+        <div class="fs-num">6</div>
+        <div class="fs-name">Leadership</div>
+        <div class="fs-actor"><span class="pers">Fatima A.</span> · Director</div>
+      </a>
+      <a class="flow-step" href="26 Order Detail.html">
+        <div class="fs-num">7</div>
+        <div class="fs-name">Order Detail</div>
+        <div class="fs-actor">SO-00148 · cross-role</div>
+      </a>
+      <a class="flow-step" href="24 Audit Trail.html">
+        <div class="fs-num">8</div>
+        <div class="fs-name">Audit Trail</div>
+        <div class="fs-actor">Field-level events</div>
+      </a>
+    </div>
+
+    <div class="demo-foot">
+      <span class="lg"><span class="dot"></span>Click any step to jump in</span>
+      <span style="color:#D1D5DB">·</span>
+      <span>From step 7 you can branch to <a href="21 Finance Desk - General WIP.html" style="color:#4338CA;font-weight:500;text-decoration:none">Finance Desk →</a> or <a href="25 SLA Compliance Detail.html" style="color:#4338CA;font-weight:500;text-decoration:none">SLA detail →</a></span>
+      <span style="margin-left:auto;font-style:italic">~5 minutes end-to-end</span>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PERSONA GRID                                  -->
+  <!-- ============================================ -->
+  <div class="idx-section-head">
+    <div class="idx-section-title">Browse by Persona</div>
+    <div class="idx-section-meta">All 26 screens grouped by who uses them</div>
+  </div>
+
+  <div class="persona-grid">
+
+    <!-- ===== Service Operations Manager ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av svc">PS</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Service Operations Manager</div>
+          <div class="pcard-name">Priyanka Sharma</div>
+          <div class="pcard-sub">Catalog owner · vendor &amp; service templates</div>
+        </div>
+        <div class="pcard-count tnum">4 screens</div>
+      </div>
+      <div class="pcard-blurb">Maintains the master catalog of vendor items, services, and stage templates that everything else inherits from.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="01 Vendor Items.html">
+          <span class="num">01</span>
+          <span class="nm">Vendor Items</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="02 Services.html">
+          <span class="num">02</span>
+          <span class="nm">Services</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="03 Stage Templates.html">
+          <span class="num">03</span>
+          <span class="nm">Stage Templates</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="04 Vendor Item Edit Drawer.html">
+          <span class="num">04</span>
+          <span class="nm">Vendor Item Edit <span class="tag drawer">Drawer</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Operations Executive ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av ops">RI</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Operations Executive</div>
+          <div class="pcard-name">Ripon Islam</div>
+          <div class="pcard-sub">Daily stage execution · 15–40 stages/day</div>
+        </div>
+        <div class="pcard-count tnum">5 screens</div>
+      </div>
+      <div class="pcard-blurb">The highest-frequency persona on the platform. Opens at start of day, sees stages by SLA urgency, executes work.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="05 My Stages - Heavy.html">
+          <span class="num">05</span>
+          <span class="nm">My Stages — Heavy Day <span class="tag featured">Featured</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="06 My Stages - Light.html">
+          <span class="num">06</span>
+          <span class="nm">My Stages — Light Day</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="07 Stage Drawer - Breached.html">
+          <span class="num">07</span>
+          <span class="nm">Stage Drawer — Breached <span class="tag drawer">Drawer</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="08 Stage Drawer - Blocked.html">
+          <span class="num">08</span>
+          <span class="nm">Stage Drawer — Blocked <span class="tag drawer">Drawer</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="09 Filter Sidebar.html">
+          <span class="num">09</span>
+          <span class="nm">Filter Sidebar <span class="tag drawer">Overlay</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Sales Executive ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av sales">SK</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Sales Executive</div>
+          <div class="pcard-name">Sana Khan</div>
+          <div class="pcard-sub">Lead capture · qualification · handoff</div>
+        </div>
+        <div class="pcard-count tnum">5 screens</div>
+      </div>
+      <div class="pcard-blurb">Captures inbound leads, qualifies, sends quotes, closes. Hands off to Ops with completeness checklist.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="10 My Pipeline.html">
+          <span class="num">10</span>
+          <span class="nm">My Pipeline (Kanban) <span class="tag featured">Featured</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="11 Lead Detail Drawer.html">
+          <span class="num">11</span>
+          <span class="nm">Lead Detail <span class="tag drawer">Drawer</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="12 Sales-Ops Handoff - Incomplete.html">
+          <span class="num">12</span>
+          <span class="nm">Handoff — Incomplete <span class="tag modal">Modal</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="13 Sales-Ops Handoff - Confirmed.html">
+          <span class="num">13</span>
+          <span class="nm">Handoff — Confirmed <span class="tag modal">Modal</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="14 New Lead Quick Capture.html">
+          <span class="num">14</span>
+          <span class="nm">New Lead Quick-Capture <span class="tag modal">Modal</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Sales Manager ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av smgr">RM</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Sales Manager</div>
+          <div class="pcard-name">Rohit Malhotra</div>
+          <div class="pcard-sub">Team performance · lead routing · pipeline value</div>
+        </div>
+        <div class="pcard-count tnum">2 screens</div>
+      </div>
+      <div class="pcard-blurb">Oversees 4–8 Sales Execs. Watches inbound flow, conv rates, intervenes on stuck deals.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="15 Sales Manager Console.html">
+          <span class="num">15</span>
+          <span class="nm">Sales Manager Console</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="16 Bulk Assign Modal.html">
+          <span class="num">16</span>
+          <span class="nm">Bulk Assign Leads <span class="tag modal">Modal</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Visa Executive ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av visa">PS</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Visa Executive</div>
+          <div class="pcard-name">Priya Sharma</div>
+          <div class="pcard-sub">New visas · renewals · passport watchlist</div>
+        </div>
+        <div class="pcard-count tnum">4 screens</div>
+      </div>
+      <div class="pcard-blurb">Two distinct workflows: new visa orders + ongoing renewals (Iqama, passport monitoring). Calendar-driven.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="17 Visa New Orders.html">
+          <span class="num">17</span>
+          <span class="nm">New Orders (with Health Strips)</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="18 Visa Renewals Calendar.html">
+          <span class="num">18</span>
+          <span class="nm">Renewals — Calendar View</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="19 Visa Passport Watchlist.html">
+          <span class="num">19</span>
+          <span class="nm">Passport Expiry Watchlist</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="20 Visa Raise Handoff Issue.html">
+          <span class="num">20</span>
+          <span class="nm">Raise Handoff Issue <span class="tag modal">Modal</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Finance Executive ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av fin">MA</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Finance Executive</div>
+          <div class="pcard-name">Mira Al Zaabi</div>
+          <div class="pcard-sub">Invoices · PIs · Billimoria pipeline · reconciliation</div>
+        </div>
+        <div class="pcard-count tnum">2 screens</div>
+      </div>
+      <div class="pcard-blurb">Processes invoices, manages Billimoria + SGC sub-pipelines, reconciles payments, hunts orphan CCRs.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="21 Finance Desk - General WIP.html">
+          <span class="num">21</span>
+          <span class="nm">Finance Desk — General WIP</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="22 Finance Desk - Billimoria Pipeline.html">
+          <span class="num">22</span>
+          <span class="nm">Finance Desk — Billimoria Pipeline</span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Top Management ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av lead">FA</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Top Management</div>
+          <div class="pcard-name">Fatima Al Bloushi</div>
+          <div class="pcard-sub">Director of Operations · executive view</div>
+        </div>
+        <div class="pcard-count tnum">3 screens</div>
+      </div>
+      <div class="pcard-blurb">The one place executive-style dashboards live. Real-time KPIs, escalation tracker, full audit trail.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="23 Leadership Console.html">
+          <span class="num">23</span>
+          <span class="nm">Leadership Console <span class="tag featured">Featured</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="24 Audit Trail.html">
+          <span class="num">24</span>
+          <span class="nm">Audit Trail (field-level)</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="screen-row" href="25 SLA Compliance Detail.html">
+          <span class="num">25</span>
+          <span class="nm">SLA Compliance Detail (drill-in)</span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- ===== Cross-persona ===== -->
+    <article class="persona-card">
+      <div class="pcard-head">
+        <div class="pcard-av cross">SO</div>
+        <div class="pcard-info">
+          <div class="pcard-role">Cross-Persona</div>
+          <div class="pcard-name">Order Detail</div>
+          <div class="pcard-sub">Single design · role-based field visibility</div>
+        </div>
+        <div class="pcard-count tnum">1 screen</div>
+      </div>
+      <div class="pcard-blurb">Used by every persona with different prominence per role. Currently rendered in the Ops POC variant — most complete state.</div>
+      <div class="screen-list">
+        <a class="screen-row" href="26 Order Detail.html">
+          <span class="num">26</span>
+          <span class="nm">Order Detail — SO-00148 (TechFlow) <span class="tag featured">Featured</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- FOOTER NOTE                                   -->
+  <!-- ============================================ -->
+  <div class="idx-foot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>
+    <div class="txt">
+      <b>Prototype scope:</b> static screens, no backing data. Sidebar nav and most cross-page links are not yet wired — the <b>Guided Demo</b> path above is the only walkable end-to-end flow until the next interactivity pass. Items remaining from the original 7-day plan: <b>Design System Reference</b>, <b>Ops Manager (3 screens)</b>, <b>Legal Executive (3 screens)</b>. Files numbered <code>01–26</code>; supporting shells in <code>*-shell.js</code> + <code>*.css</code>.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

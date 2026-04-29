@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bulk Assign Leads — Arnifi Sales Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shell.css?v=4" />
+<link rel="stylesheet" href="manager.css?v=1" />
+<script src="demo-data.js"></script>
+<script src="app-state.js"></script>
+<script src="interactivity.js"></script>
+</head>
+<body>
+
+<div class="app" data-screen-label="16 Bulk Assign Leads (modal)">
+  <div id="sidebar-mount"></div>
+  <main class="main">
+    <div id="topbar-mount"></div>
+    <div class="content">
+
+      <!-- ============================================ -->
+      <!-- PAGE HEADER                                  -->
+      <!-- ============================================ -->
+      <div class="page-head">
+        <div>
+          <div class="page-title">Sales Console</div>
+          <div class="page-sub">Team performance · January 2026</div>
+        </div>
+        <div class="page-actions">
+          <button class="datefilter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Jan 1 – Jan 28, 2026
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            Bulk Assign Leads
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BAND 1 — INBOUND TRAY                        -->
+      <!-- ============================================ -->
+      <div class="tray atrisk">
+        <div class="tray-head">
+          <div class="tray-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            Inbound Leads Needing Assignment <span class="ct">(5)</span>
+          </div>
+          <div class="tray-actions">
+            <a>View all</a>
+            <a>Assignment rules</a>
+          </div>
+        </div>
+        <div class="tray-rail">
+
+          <!-- Card 1 -->
+          <div class="lead-card">
+            <div class="lead-card-top">
+              <div>
+                <div class="lead-card-name">TechFlow LLC</div>
+                <div class="lead-card-src"><span class="src-dot ws"></span>Website form</div>
+              </div>
+              <span class="lead-card-age">5m</span>
+            </div>
+            <button class="lead-assign">
+              <span class="placeholder">Assign to…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="lead-card">
+            <div class="lead-card-top">
+              <div>
+                <div class="lead-card-name">Olivia Carter</div>
+                <div class="lead-card-src"><span class="src-dot ref"></span>Referral · Mehta</div>
+              </div>
+              <span class="lead-card-age">2h</span>
+            </div>
+            <button class="lead-assign">
+              <span class="placeholder">Assign to…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="lead-card">
+            <div class="lead-card-top">
+              <div>
+                <div class="lead-card-name">Bright Path Ltd</div>
+                <div class="lead-card-src"><span class="src-dot fb"></span>Facebook ad</div>
+              </div>
+              <span class="lead-card-age">4h</span>
+            </div>
+            <button class="lead-assign">
+              <span class="placeholder">Assign to…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Card 4 — at risk -->
+          <div class="lead-card risk">
+            <div class="lead-card-top">
+              <div>
+                <div class="lead-card-name">Crescent Bay Co.</div>
+                <div class="lead-card-src"><span class="src-dot li"></span>LinkedIn DM</div>
+              </div>
+              <span class="lead-card-age risk">1d · SLA</span>
+            </div>
+            <button class="lead-assign">
+              <span class="placeholder">Assign to…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Card 5 — at risk -->
+          <div class="lead-card risk">
+            <div class="lead-card-top">
+              <div>
+                <div class="lead-card-name">Falcon Heights</div>
+                <div class="lead-card-src"><span class="src-dot ws"></span>Website form</div>
+              </div>
+              <span class="lead-card-age risk">1d · SLA</span>
+            </div>
+            <button class="lead-assign">
+              <span class="placeholder">Assign to…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Bulk action card -->
+          <div class="bulk-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m21 3-9 9-3-3"/></svg>
+            <div class="bk-title">Round-robin to all execs</div>
+            <div class="bk-sub">Distribute 5 leads evenly across 6 execs</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BAND 2 — TEAM PERFORMANCE                    -->
+      <!-- ============================================ -->
+      <div class="section-head">
+        <div class="section-title">Team Performance</div>
+        <div class="section-meta">6 execs · sorted by Active Leads</div>
+      </div>
+
+      <div class="team-table-wrap">
+        <table class="team-table tnum">
+          <thead>
+            <tr>
+              <th class="sortable">Sales Exec</th>
+              <th class="num sortable sorted"><span class="sortmark">Active Leads <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></th>
+              <th class="num sortable">Won (Jan)</th>
+              <th class="num sortable">Conv %</th>
+              <th class="num sortable">Avg Days to Close</th>
+              <th class="num sortable">Pipeline Value</th>
+              <th class="num sortable">SLA Breaches</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- Vikram Joshi — top -->
+            <tr>
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-vk">VJ</div>
+                  <div>
+                    <div class="nm">Vikram Joshi</div>
+                    <div class="role">Senior Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">18</td>
+              <td class="num">5</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 76%; background: #4338CA;"></i></div>
+                  <span class="pct">28%</span>
+                </div>
+              </td>
+              <td class="num">14d</td>
+              <td class="num">AED 320,000</td>
+              <td class="num"><span class="breach-pill zero">0</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+            <!-- Sana Khan — 1 breach -->
+            <tr class="row-warn">
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-sk">SK</div>
+                  <div>
+                    <div class="nm">Sana Khan</div>
+                    <div class="role">Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">12</td>
+              <td class="num">7</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 100%; background: #10B981;"></i></div>
+                  <span class="pct">37%</span>
+                </div>
+              </td>
+              <td class="num">11d</td>
+              <td class="num">AED 280,000</td>
+              <td class="num"><span class="breach-pill one">1</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+            <!-- Anya Patel -->
+            <tr>
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-ap">AP</div>
+                  <div>
+                    <div class="nm">Anya Patel</div>
+                    <div class="role">Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">15</td>
+              <td class="num">6</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 68%; background: #4338CA;"></i></div>
+                  <span class="pct">25%</span>
+                </div>
+              </td>
+              <td class="num">13d</td>
+              <td class="num">AED 270,000</td>
+              <td class="num"><span class="breach-pill zero">0</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+            <!-- Layla Rahman -->
+            <tr>
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-lr">LR</div>
+                  <div>
+                    <div class="nm">Layla Rahman</div>
+                    <div class="role">Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">9</td>
+              <td class="num">4</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 84%; background: #4338CA;"></i></div>
+                  <span class="pct">31%</span>
+                </div>
+              </td>
+              <td class="num">18d</td>
+              <td class="num">AED 195,000</td>
+              <td class="num"><span class="breach-pill zero">0</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+            <!-- Faisal Akhtar -->
+            <tr>
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-fa">FA</div>
+                  <div>
+                    <div class="nm">Faisal Akhtar</div>
+                    <div class="role">Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">8</td>
+              <td class="num">3</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 60%; background: #4338CA;"></i></div>
+                  <span class="pct">22%</span>
+                </div>
+              </td>
+              <td class="num">16d</td>
+              <td class="num">AED 142,000</td>
+              <td class="num"><span class="breach-pill zero">0</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+            <!-- Omar Sheikh — 2 breaches, danger -->
+            <tr class="row-danger">
+              <td>
+                <div class="exec-cell">
+                  <div class="av av-os">OS</div>
+                  <div>
+                    <div class="nm">Omar Sheikh</div>
+                    <div class="role">Junior Sales Exec</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num">7</td>
+              <td class="num">2</td>
+              <td class="num">
+                <div class="convbar">
+                  <div class="bar"><i style="width: 48%; background: #F59E0B;"></i></div>
+                  <span class="pct">18%</span>
+                </div>
+              </td>
+              <td class="num">21d</td>
+              <td class="num">AED 110,000</td>
+              <td class="num"><span class="breach-pill two">2</span></td>
+              <td class="num"><a class="detail-link">View detail →</a></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- BAND 3 — PIPELINE KPI CARDS                  -->
+      <!-- ============================================ -->
+      <div class="section-head">
+        <div class="section-title">Pipeline Snapshot</div>
+        <div class="section-meta">vs December 2025</div>
+      </div>
+
+      <div class="kpi-grid">
+
+        <!-- Total pipeline -->
+        <div class="kpi">
+          <div class="kpi-label">Total Pipeline</div>
+          <div class="kpi-row">
+            <div class="kpi-val">AED 1,175,000</div>
+            <span class="kpi-delta up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              12%
+            </span>
+          </div>
+          <div class="kpi-spark">
+            <span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:62%"></span><span style="height:58%"></span><span style="height:70%"></span><span style="height:68%"></span><span style="height:82%"></span><span style="height:78%"></span><span style="height:90%"></span><span style="height:88%"></span><span style="height:100%"></span>
+          </div>
+          <div class="kpi-foot"><span>69 active leads</span><span>vs AED 1.05M</span></div>
+        </div>
+
+        <!-- Closed -->
+        <div class="kpi">
+          <div class="kpi-label">Closed This Month</div>
+          <div class="kpi-row">
+            <div class="kpi-val">AED 320,000</div>
+            <span class="kpi-delta up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              8%
+            </span>
+          </div>
+          <div class="kpi-spark">
+            <span style="height:30%"></span><span style="height:45%"></span><span style="height:38%"></span><span style="height:52%"></span><span style="height:58%"></span><span style="height:65%"></span><span style="height:55%"></span><span style="height:72%"></span><span style="height:68%"></span><span style="height:80%"></span><span style="height:78%"></span><span style="height:92%"></span>
+          </div>
+          <div class="kpi-foot"><span>27 deals won</span><span>vs AED 296K</span></div>
+        </div>
+
+        <!-- At-risk pipeline -->
+        <div class="kpi warn">
+          <div class="kpi-label">At-Risk Pipeline</div>
+          <div class="kpi-row">
+            <div class="kpi-val">AED 187,000</div>
+            <span class="kpi-delta up-warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+              25%
+            </span>
+          </div>
+          <div class="kpi-spark">
+            <span style="height:20%"></span><span style="height:25%"></span><span style="height:30%"></span><span style="height:28%"></span><span style="height:42%"></span><span style="height:38%"></span><span style="height:50%"></span><span style="height:55%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span>
+          </div>
+          <div class="kpi-foot"><span>11 stalled deals · 3 SLA breaches</span><span>vs AED 150K</span></div>
+        </div>
+
+      </div>
+
+      <!-- ============================================ -->
+      <!-- UPSELL TRACKER                                -->
+      <!-- ============================================ -->
+      <div class="section-head">
+        <div class="section-title">Upsell Opportunities</div>
+        <div class="section-meta">7 clients flagged · refreshed 2h ago</div>
+      </div>
+
+      <div class="upsell-table-wrap">
+        <table class="upsell-table tnum">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Original Service</th>
+              <th>Months Since Last Order</th>
+              <th>Suggested Upsell</th>
+              <th>POC</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mehta Holdings</td>
+              <td class="svc">IFZA Trade Licence</td>
+              <td class="months">11 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Licence Renewal + VAT Filing
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-sk">SK</div><div class="nm">Sana Khan</div></div></td>
+              <td><span class="status-pill contacted">Contacted</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Allen Wake Studios</td>
+              <td class="svc">IFZA Business Setup</td>
+              <td class="months">3 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Corporate Tax Registration
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-sk">SK</div><div class="nm">Sana Khan</div></div></td>
+              <td><span class="status-pill interested">Interested</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Pinnacle Trading FZE</td>
+              <td class="svc">DMCC Setup</td>
+              <td class="months">8 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Bank Account Opening
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-vk">VJ</div><div class="nm">Vikram Joshi</div></div></td>
+              <td><span class="status-pill queued">Queued</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Saffron Capital DMCC</td>
+              <td class="svc">DMCC Trade Licence</td>
+              <td class="months">14 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Licence Renewal + Visa Renewal
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-lr">LR</div><div class="nm">Layla Rahman</div></div></td>
+              <td><span class="status-pill contacted">Contacted</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Kestrel & Co.</td>
+              <td class="svc">Mainland LLC</td>
+              <td class="months">6 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Employee Visa (3 staff)
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-ap">AP</div><div class="nm">Anya Patel</div></div></td>
+              <td><span class="status-pill interested">Interested</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Northwind Logistics</td>
+              <td class="svc">JAFZA Setup</td>
+              <td class="months">9 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                PRO Services Retainer
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-vk">VJ</div><div class="nm">Vikram Joshi</div></div></td>
+              <td><span class="status-pill queued">Queued</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+            <tr>
+              <td>Velvet Bloom Boutique</td>
+              <td class="svc">Mainland LLC</td>
+              <td class="months">12 months</td>
+              <td><span class="upsell-suggest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                Licence Renewal + Bookkeeping
+              </span></td>
+              <td><div class="poc-chip"><div class="av av-os">OS</div><div class="nm">Omar Sheikh</div></div></td>
+              <td><span class="status-pill declined">Declined</span></td>
+              <td><a class="detail-link">Open →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ============================================ -->
+<!-- BULK ASSIGN MODAL                            -->
+<!-- ============================================ -->
+<div class="modal-overlay">
+  <div class="modal">
+
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Bulk Assign Inbound Leads</div>
+        <div class="modal-sub">5 unassigned leads · 6 active execs</div>
+      </div>
+      <button class="modal-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Strategy -->
+      <div class="field-group">
+        <h5>Assignment Strategy</h5>
+        <div class="strat-grid">
+          <label class="strat-card">
+            <span class="radio"></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m21 3-9 9-3-3"/></svg>
+            <div class="nm">Round-robin</div>
+            <div class="ds">Distribute evenly across all active execs</div>
+          </label>
+          <label class="strat-card sel">
+            <span class="radio"></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
+            <div class="nm">Load-balanced</div>
+            <div class="ds">Send fewer leads to execs with high active counts</div>
+          </label>
+          <label class="strat-card">
+            <span class="radio"></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div class="nm">By geography</div>
+            <div class="ds">Match lead country with exec coverage zone</div>
+          </label>
+          <label class="strat-card">
+            <span class="radio"></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+            <div class="nm">Manual</div>
+            <div class="ds">Drag and drop each lead onto an exec</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Settings toggles -->
+      <div class="field-group">
+        <h5>Settings</h5>
+        <div class="tog-row">
+          <div class="tog-text">
+            Skip execs already over 15 active leads
+            <div class="sub">Vikram Joshi (18) will be excluded</div>
+          </div>
+          <div class="tog on"></div>
+        </div>
+        <div class="tog-row">
+          <div class="tog-text">
+            Weight by conversion rate
+            <div class="sub">Higher-converting execs receive proportionally more leads</div>
+          </div>
+          <div class="tog on"></div>
+        </div>
+        <div class="tog-row">
+          <div class="tog-text">
+            Notify execs by email after assignment
+            <div class="sub">Send a summary of newly assigned leads</div>
+          </div>
+          <div class="tog"></div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="field-group">
+        <h5>Preview</h5>
+        <div class="preview-box">
+          <div class="preview-box-head">5 leads will be assigned</div>
+          <div class="preview-rows">
+            <div class="preview-row">
+              <div class="nm"><div class="av av-sk">SK</div>Sana Khan<span style="color:#6B7280">· 37% conv · 12 active</span></div>
+              <div class="ct">2 leads</div>
+            </div>
+            <div class="preview-row">
+              <div class="nm"><div class="av av-lr">LR</div>Layla Rahman<span style="color:#6B7280">· 31% conv · 9 active</span></div>
+              <div class="ct">1 lead</div>
+            </div>
+            <div class="preview-row">
+              <div class="nm"><div class="av av-ap">AP</div>Anya Patel<span style="color:#6B7280">· 25% conv · 15 active</span></div>
+              <div class="ct">1 lead</div>
+            </div>
+            <div class="preview-row">
+              <div class="nm"><div class="av av-os">OS</div>Omar Sheikh<span style="color:#6B7280">· 18% conv · 7 active</span></div>
+              <div class="ct">1 lead</div>
+            </div>
+            <div class="preview-row" style="opacity:0.55">
+              <div class="nm"><div class="av av-vk">VJ</div>Vikram Joshi<span style="color:#991B1B">· skipped — over 15 active leads</span></div>
+              <div class="ct" style="color:#9CA3AF">0 leads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-foot">
+      <div class="preview-text">Estimated SLA risk: <b>0 breaches</b> after assignment</div>
+      <div class="actions">
+        <button class="btn btn-secondary">Cancel</button>
+        <button class="btn btn-primary">Assign 5 Leads</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="manager-shell.js"></script>
+<script>
+  renderManagerShell({ active: 'console', crumbs: ['Sales Console'] });
+</script>
+</body>
+</html>
